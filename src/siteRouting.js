@@ -15,6 +15,11 @@ export const portfolioRoutes = Object.freeze([
   'media',
 ]);
 
+export const contentSectionAnchors = Object.freeze([
+  'available-resources',
+  'partnerships',
+]);
+
 function normalizePath(pathname = '/') {
   const normalized = pathname.replace(/\/+$/, '');
   return normalized || '/';
@@ -29,6 +34,7 @@ export function getSiteRoute(pathname = '/', hash = '') {
 
   const hashRoute = hash.replace(/^#/, '').toLowerCase();
   if (hashRoute === 'media') return 'content';
+  if (contentSectionAnchors.includes(hashRoute)) return 'content';
   return portfolioRoutes.includes(hashRoute) ? hashRoute : 'home';
 }
 

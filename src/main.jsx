@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
-import { getSiteRoute, isAcceleratorRoute } from './siteRouting';
+import { contentSectionAnchors, getSiteRoute, isAcceleratorRoute } from './siteRouting';
 import {
   applyFirstCaseStudy,
   beamCashCaseStudy,
@@ -59,6 +59,28 @@ const pageNotes = {
 
 function getRoute() {
   return getSiteRoute(window.location.pathname, window.location.hash);
+}
+
+function getContentSectionAnchor() {
+  const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+  return contentSectionAnchors.includes(hash) ? hash : null;
+}
+
+function scrollToContentSection(anchor, behavior = 'smooth') {
+  const scroll = () => {
+    document.getElementById(anchor)?.scrollIntoView({
+      behavior,
+      block: 'start',
+    });
+  };
+
+  const frameId = window.requestAnimationFrame(scroll);
+  const timeoutId = window.setTimeout(scroll, 120);
+
+  return () => {
+    window.cancelAnimationFrame(frameId);
+    window.clearTimeout(timeoutId);
+  };
 }
 
 const pageMetadata = {
@@ -203,16 +225,27 @@ function App() {
   useEffect(() => {
     const onHashChange = () => {
       const nextRoute = getRoute();
+      const sectionAnchor = getContentSectionAnchor();
       setRoute((currentRoute) => {
-        if (currentRoute !== nextRoute) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (currentRoute !== nextRoute || !sectionAnchor) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
         }
         return nextRoute;
       });
+      if (sectionAnchor) {
+        scrollToContentSection(sectionAnchor, 'auto');
+      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    const sectionAnchor = getContentSectionAnchor();
+    if (route !== 'content' || !sectionAnchor) return undefined;
+
+    return scrollToContentSection(sectionAnchor, 'auto');
+  }, [route]);
 
   useProductPageMotion(route);
   usePageMetadata(route);
@@ -276,7 +309,7 @@ function ExternalProgramRedirect() {
 }
 
 function Navbar({ activeRoute }) {
-  const navActiveRoute = ['beamcash', 'webpilot', 'writeguard', 'applyfirst'].includes(activeRoute) ? 'projects' : activeRoute;
+  const navActiveRoute = ['beamcash', 'webpilot', 'writeguard', 'applyfirst', 'curio'].includes(activeRoute) ? 'projects' : activeRoute;
   const onAcceleratorRoute = isAcceleratorRoute(activeRoute);
 
   return (
@@ -294,6 +327,14 @@ function Navbar({ activeRoute }) {
               key={item.label}
               className={navActiveRoute === item.href.slice(1) ? 'active' : ''}
               href={onAcceleratorRoute ? `/${item.href}` : item.href}
+              onClick={(event) => {
+                const targetRoute = item.href.slice(1);
+                if (!onAcceleratorRoute && activeRoute === targetRoute) {
+                  event.preventDefault();
+                  window.history.pushState(null, '', item.href);
+                  window.scrollTo({ top: 0, behavior: 'auto' });
+                }
+              }}
             >
               {item.label}
             </a>
@@ -1135,31 +1176,29 @@ function ContentAudienceActions({ actionProof }) {
   );
 }
 
-function ContentHero({ analytics, demographics }) {
-  const primaryMetrics = [
+function ContentHero({ analytics }) {
+  const snapshotLead = {
+    value: analytics.recent30d.impressionsDisplay,
+    label: 'Latest 30 days',
+    detail: `${analytics.recent30d.impressions.toLocaleString()} impressions. ${analytics.recent30d.period}`,
+  };
+  const supportMetrics = [
     {
       value: analytics.followers.display,
       label: 'Followers',
       note: analytics.followers.period,
-      period: analytics.followers.period,
       exact: `${analytics.followers.value} ${analytics.followers.label}`,
-    },
-    {
-      value: analytics.recent30d.impressionsDisplay,
-      label: 'Impressions',
-      period: analytics.recent30d.period,
-      exact: `${analytics.recent30d.impressions.toLocaleString()} impressions`,
     },
     {
       value: analytics.recent30d.engagementsDisplay,
       label: 'Engagements',
-      period: analytics.recent30d.period,
+      note: 'Latest 30 days',
       exact: `${analytics.recent30d.engagements.toLocaleString()} engagements`,
     },
     {
       value: analytics.recent30d.newFollowersDisplay,
       label: 'New followers',
-      period: analytics.recent30d.period,
+      note: 'Latest 30 days',
       exact: `${analytics.recent30d.newFollowers.toLocaleString()} new followers`,
     },
   ];
@@ -1170,9 +1209,10 @@ function ContentHero({ analytics, demographics }) {
         <p className="eyebrow">Content</p>
         <h1>Seeing and learning in tech.</h1>
         <p>
-          Posts from early-career tech as I live it: engineering work,
-          recruiting systems, conferences, community, and product experiments.
-          Some stay as reflections; others become tools, planners, or sessions.
+          I write from the middle of early-career tech: what I notice while
+          building, recruiting, speaking, organizing, and growing as an
+          engineer. Some posts stay as reflections; others become tools,
+          planners, or sessions people can use.
         </p>
         <div className="content-hero-actions">
           <a className="button primary" href="https://www.linkedin.com/in/kellychen0921/recent-activity/all/" target="_blank" rel="noreferrer">
@@ -1186,53 +1226,34 @@ function ContentHero({ analytics, demographics }) {
       <div className="content-hero-kit" aria-label="Verified LinkedIn audience and performance snapshot">
         <div className="content-hero-proof-head">
           <span className="content-hero-kicker">LinkedIn snapshot</span>
-          <strong>Early-career tech audience proof.</strong>
+          <strong>Verified audience and performance.</strong>
           <small className="content-hero-period">
             Exported Sep. 13, 2026 · Latest 30 days: {analytics.recent30d.period}
           </small>
         </div>
-        <div className="content-hero-metrics">
-          {primaryMetrics.map((metric) => (
-            <article key={`${metric.value}-${metric.label}`} title={`${metric.exact}. ${metric.period}`}>
-              <strong>{metric.value}</strong>
-              <span>{metric.label}</span>
-            </article>
-          ))}
-        </div>
-        <div className="content-hero-proof-lines">
-          <span title={`Latest 90 days: ${analytics.recent90d.impressions.toLocaleString()} impressions, ${analytics.recent90d.engagements.toLocaleString()} engagements, ${analytics.recent90d.newFollowers.toLocaleString()} new followers. ${analytics.recent90d.period}`}>
-            <b>90 days</b>
-            <strong>{analytics.recent90d.impressionsDisplay}</strong>
-            <small>
-              impressions · {analytics.recent90d.engagementsDisplay} engagements ·{' '}
-              {analytics.recent90d.newFollowersDisplay} new followers
-            </small>
-          </span>
-          <span title={`12 months: ${analytics.annual.membersReached.toLocaleString()} unique members reached and ${analytics.annual.impressions.toLocaleString()} impressions. ${analytics.annual.period}`}>
-            <b>12 months</b>
-            <strong>{analytics.annual.membersReachedDisplay}</strong>
-            <small>
-              unique reach · {analytics.annual.impressionsDisplay} impressions
-            </small>
-          </span>
-        </div>
-        <div className="content-hero-audience" aria-label="LinkedIn audience demographics from September 13 2026 export">
-          <strong>Audience snapshot</strong>
-          <div className="content-audience-bars">
-            {demographics.proofPoints.map((point) => (
-              <span
-                className="content-audience-bar"
-                key={point.label}
-                style={{ '--bar-value': point.value }}
-                title={point.exactLabel}
-              >
-                <i aria-hidden="true" />
-                <b>{point.value}</b>
-                <em>{point.label}</em>
-              </span>
+        <div className="content-snapshot-card">
+          <article className="content-snapshot-lead" title={snapshotLead.detail}>
+            <span>{snapshotLead.label}</span>
+            <strong>{snapshotLead.value}</strong>
+            <p>impressions from recent LinkedIn content.</p>
+          </article>
+          <dl className="content-snapshot-support">
+            {supportMetrics.map((metric) => (
+              <div key={`${metric.value}-${metric.label}`} title={`${metric.exact}. ${metric.note}`}>
+                <dt>{metric.label}</dt>
+                <dd>{metric.value}</dd>
+                <small>{metric.note}</small>
+              </div>
             ))}
-          </div>
-          <small>{demographics.supportLine}</small>
+          </dl>
+        </div>
+        <div className="content-snapshot-context">
+          <p
+            title={`Latest 90 days: ${analytics.recent90d.impressions.toLocaleString()} impressions, ${analytics.recent90d.engagements.toLocaleString()} engagements, ${analytics.recent90d.newFollowers.toLocaleString()} new followers. 12 months: ${analytics.annual.membersReached.toLocaleString()} unique members reached and ${analytics.annual.impressions.toLocaleString()} impressions.`}
+          >
+            Longer-range proof is tracked in the same Sep. 13 export.
+          </p>
+          <p>Audience details and post examples continue below.</p>
         </div>
       </div>
     </section>
