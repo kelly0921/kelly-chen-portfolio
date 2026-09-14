@@ -10,19 +10,19 @@ import {
   communityConferenceMoments,
   communityResources,
   conferencePlannerProduct,
-  contentAudienceProfile,
-  contentCredibility,
+  contentAnalytics,
+  contentAudienceActions,
+  contentAudienceDemographics,
+  contentCredibilityContexts,
   contentFeaturedItems,
-  contentPipeline,
   contentPartnerships,
-  contentPostToToolRows,
   contentResourceGroups,
-  contentThemes,
   curioCaseStudy,
   experiences,
   availableTopics,
   audiencePathways,
   currentFocusNotes,
+  homepageAffiliationContexts,
   navItems,
   personalityNotes,
   projectActions,
@@ -128,6 +128,12 @@ function useProductPageMotion(route) {
       '.content-desk',
       '.content-ready-item',
       '.content-pipeline-item',
+      '.content-hero',
+      '.media-kit-row',
+      '.content-proof-card',
+      '.content-runway-row',
+      '.collab-offer',
+      '.collab-note',
       '.speaking-moment',
       '.community-moment',
     ].join(', ');
@@ -328,9 +334,17 @@ function HomePage() {
               Connect
             </a>
           </div>
-          <ImpactStrip />
+          <HeroInterestLinks />
         </div>
         <PersonalSnapshot />
+      </section>
+
+      <section className="home-affiliation-section">
+        <ContentCredibilityStrip
+          contexts={homepageAffiliationContexts}
+          label="Experience & affiliations"
+          variant="home"
+        />
       </section>
 
       <section className="section-shell current-focus-section">
@@ -351,11 +365,11 @@ function AudiencePathways() {
   return (
     <section className="audience-pathways section-shell" aria-labelledby="audience-pathways-title">
       <div className="audience-pathways-copy">
-        <p className="eyebrow">Start Here</p>
+        <p className="eyebrow">Route Map</p>
         <h2 id="audience-pathways-title">Explore by Interest</h2>
         <p>
-          A quick way to find the parts of my work that match what you are here
-          to understand, use, or build on.
+          Choose the path that matches what you want to understand, try, or bring
+          into a room.
         </p>
       </div>
       <div className="audience-pathway-list">
@@ -1060,90 +1074,281 @@ function ProjectCaseStudyPage({ caseStudy }) {
 function MediaPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Content"
-        title="Content & Resources"
-        body="Notes, tools, and resources from what I am learning across software engineering, building, speaking, mentoring, and community work."
+      <ContentHero
+        analytics={contentAnalytics}
+        demographics={contentAudienceDemographics}
       />
-      <section className="section-shell content-editorial-section">
-        <ContentDesk themes={contentThemes} tools={contentResourceGroups} product={conferencePlannerProduct} />
+      <section className="section-shell content-logo-section">
+        <ContentCredibilityStrip
+          contexts={contentCredibilityContexts}
+          label="Content grounded in"
+          variant="content"
+        />
+      </section>
+      <section className="section-shell content-action-section">
+        <ContentAudienceActions actionProof={contentAudienceActions} />
       </section>
       <section className="section-shell content-featured-section">
         <FeaturedContentList items={contentFeaturedItems} />
       </section>
-      <section className="section-shell content-product-section">
-        <ContentPostToTools rows={contentPostToToolRows} />
-      </section>
-      <section className="section-shell content-audience-section">
-        <ContentAudienceKit profile={contentAudienceProfile} credibility={contentCredibility} />
-      </section>
-      <section className="section-shell content-pipeline-section">
-        <ContentPipeline items={contentPipeline} />
+      <section className="section-shell content-editorial-section" id="available-resources">
+        <ContentDesk
+          tools={contentResourceGroups}
+          product={conferencePlannerProduct}
+        />
       </section>
       <section className="section-shell content-partnership-section" id="partnerships">
         <ContentPartnerships partnerships={contentPartnerships} />
       </section>
-      <PageCTA
-        eyebrow="Selective collaborations"
-        title="Have Something Genuinely Useful for This Audience?"
-        body="Reach out if the idea fits students, emerging engineers, builders, or technical communities, and still gives people something useful even before any partnership layer."
-        href="mailto:kellychenmeiyi@gmail.com?subject=Content%20collaboration"
-        label="Start the Conversation"
-      />
     </>
   );
 }
 
-function ContentDesk({ themes, tools, product }) {
-  const primaryTool = tools[0];
+function ContentAudienceActions({ actionProof }) {
+  return (
+    <div className="audience-action-proof reveal">
+      <div className="audience-action-total">
+        <strong>{actionProof.total.value}</strong>
+        <span>{actionProof.total.label}</span>
+        <p>{actionProof.total.context}</p>
+      </div>
+      <div className="audience-action-detail">
+        <div className="audience-action-heading">
+          <h2>{actionProof.title}</h2>
+          <p>{actionProof.description}</p>
+        </div>
+        <div className="audience-action-list" aria-label="Verified audience actions">
+          {actionProof.items.map((item) => (
+            <article key={item.label} title={item.detail}>
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
+        <div className="audience-action-footnote">
+          <span>{actionProof.liveEvents}</span>
+          <small>{actionProof.note}</small>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ContentHero({ analytics, demographics }) {
+  const primaryMetrics = [
+    {
+      value: analytics.followers.display,
+      label: 'Followers',
+      note: analytics.followers.period,
+      period: analytics.followers.period,
+      exact: `${analytics.followers.value} ${analytics.followers.label}`,
+    },
+    {
+      value: analytics.recent30d.impressionsDisplay,
+      label: 'Impressions',
+      period: analytics.recent30d.period,
+      exact: `${analytics.recent30d.impressions.toLocaleString()} impressions`,
+    },
+    {
+      value: analytics.recent30d.engagementsDisplay,
+      label: 'Engagements',
+      period: analytics.recent30d.period,
+      exact: `${analytics.recent30d.engagements.toLocaleString()} engagements`,
+    },
+    {
+      value: analytics.recent30d.newFollowersDisplay,
+      label: 'New followers',
+      period: analytics.recent30d.period,
+      exact: `${analytics.recent30d.newFollowers.toLocaleString()} new followers`,
+    },
+  ];
 
   return (
-    <div className="content-desk">
-      <div className="content-desk-intro">
-        <p className="eyebrow">What I talk about</p>
-        <h2>Useful Notes From Building, Working, and Organizing</h2>
+    <section className="section-shell content-hero reveal">
+      <div className="content-hero-copy">
+        <p className="eyebrow">Content</p>
+        <h1>Seeing and learning in tech.</h1>
         <p>
-          I share what I am noticing in technical work, early-career decisions,
-          product experiments, conferences, and communities. The best ideas become
-          resources people can actually use.
+          Posts from early-career tech as I live it: engineering work,
+          recruiting systems, conferences, community, and product experiments.
+          Some stay as reflections; others become tools, planners, or sessions.
         </p>
-        <div className="content-theme-chips" aria-label="Content themes">
-          {themes.map((theme) => (
-            <span className={`content-theme-chip content-tone-${theme.tone}`} key={theme.label}>
-              {theme.title}
+        <div className="content-hero-actions">
+          <a className="button primary" href="https://www.linkedin.com/in/kellychen0921/recent-activity/all/" target="_blank" rel="noreferrer">
+            Read LinkedIn Posts
+          </a>
+          <a className="button secondary" href="#available-resources">
+            See What Is Available
+          </a>
+        </div>
+      </div>
+      <div className="content-hero-kit" aria-label="Verified LinkedIn audience and performance snapshot">
+        <div className="content-hero-proof-head">
+          <span className="content-hero-kicker">LinkedIn snapshot</span>
+          <strong>Early-career tech audience proof.</strong>
+          <small className="content-hero-period">
+            Exported Sep. 13, 2026 · Latest 30 days: {analytics.recent30d.period}
+          </small>
+        </div>
+        <div className="content-hero-metrics">
+          {primaryMetrics.map((metric) => (
+            <article key={`${metric.value}-${metric.label}`} title={`${metric.exact}. ${metric.period}`}>
+              <strong>{metric.value}</strong>
+              <span>{metric.label}</span>
+            </article>
+          ))}
+        </div>
+        <div className="content-hero-proof-lines">
+          <span title={`Latest 90 days: ${analytics.recent90d.impressions.toLocaleString()} impressions, ${analytics.recent90d.engagements.toLocaleString()} engagements, ${analytics.recent90d.newFollowers.toLocaleString()} new followers. ${analytics.recent90d.period}`}>
+            <b>90 days</b>
+            <strong>{analytics.recent90d.impressionsDisplay}</strong>
+            <small>
+              impressions · {analytics.recent90d.engagementsDisplay} engagements ·{' '}
+              {analytics.recent90d.newFollowersDisplay} new followers
+            </small>
+          </span>
+          <span title={`12 months: ${analytics.annual.membersReached.toLocaleString()} unique members reached and ${analytics.annual.impressions.toLocaleString()} impressions. ${analytics.annual.period}`}>
+            <b>12 months</b>
+            <strong>{analytics.annual.membersReachedDisplay}</strong>
+            <small>
+              unique reach · {analytics.annual.impressionsDisplay} impressions
+            </small>
+          </span>
+        </div>
+        <div className="content-hero-audience" aria-label="LinkedIn audience demographics from September 13 2026 export">
+          <strong>Audience snapshot</strong>
+          <div className="content-audience-bars">
+            {demographics.proofPoints.map((point) => (
+              <span
+                className="content-audience-bar"
+                key={point.label}
+                style={{ '--bar-value': point.value }}
+                title={point.exactLabel}
+              >
+                <i aria-hidden="true" />
+                <b>{point.value}</b>
+                <em>{point.label}</em>
+              </span>
+            ))}
+          </div>
+          <small>{demographics.supportLine}</small>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContentCredibilityStrip({ contexts, label = 'Experience & affiliations', variant = 'content' }) {
+  const logoLoop = Array.from({ length: 3 }, () => contexts).flat();
+
+  return (
+    <div className={`content-credibility-strip content-credibility-${variant} reveal`} aria-label={`${label} logos`}>
+      <div className="content-affiliation-label">
+        <span>{label}</span>
+      </div>
+      <div className="content-logo-marquee" aria-label="Contexts behind Kelly's content">
+        <div className="content-logo-track">
+          {logoLoop.map((context, index) => (
+            <span
+              aria-hidden={index >= contexts.length}
+              className="content-logo-item"
+              data-logo={context.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
+              key={`${context.label}-${index}`}
+              style={{ '--logo-index': index % contexts.length }}
+            >
+              <img
+                src={context.logo}
+                alt={index < contexts.length ? `${context.label} logo` : ''}
+                loading="eager"
+              />
             </span>
           ))}
         </div>
       </div>
+    </div>
+  );
+}
 
-      <div className="content-ready-list" aria-label="Ready and requestable resources">
-        <p className="content-ready-kicker">Current resource layer</p>
-        {primaryTool ? (
-          <article className="content-ready-item content-tone-blue">
-            <span>{primaryTool.status}</span>
-            <h3>{primaryTool.title}</h3>
-            <p>{primaryTool.description}</p>
-            <a className="text-link" href={primaryTool.href} target="_blank" rel="noreferrer">
-              {primaryTool.ctaLabel}
-            </a>
-          </article>
-        ) : null}
-        <article className="content-ready-item content-tone-teal">
-          <span>{product.label}</span>
-          <h3>{product.title}</h3>
-          <p>{product.description}</p>
-          <div className="content-ready-actions">
-            <a className="text-link" href={product.primaryCta.href}>
-              {product.primaryCta.label}
-            </a>
-            <a className="text-link muted-link" href={product.secondaryCta.href}>
-              {product.secondaryCta.label}
-            </a>
-          </div>
-        </article>
-        <p className="content-desk-note">
-          I only show resources here when there is a real next step.
+function ContentDesk({ tools, product }) {
+  const primaryTool = tools[0];
+  const readyItems = [
+    primaryTool
+      ? {
+          tone: 'blue',
+          status: primaryTool.status,
+          title: primaryTool.title,
+          description: primaryTool.description,
+          image: primaryTool.image,
+          imageAlt: primaryTool.imageAlt,
+          forLabel: primaryTool.forLabel,
+          proof: primaryTool.proof,
+          actions: [{ label: primaryTool.ctaLabel, href: primaryTool.href }],
+        }
+      : null,
+    {
+      tone: 'teal',
+      status: product.label,
+      title: product.title,
+      description: product.description,
+      image: product.image,
+      imageAlt: product.imageAlt,
+      forLabel: product.forLabel,
+      proof: product.proof,
+      actions: [product.primaryCta, product.secondaryCta],
+    },
+  ].filter(Boolean);
+
+  return (
+    <div className="content-desk media-kit-row content-ready-now">
+      <div className="content-desk-intro media-kit-intro content-ready-heading">
+        <h2>Available Now</h2>
+        <p>
+          Live places to join, request, or test the work behind the posts.
         </p>
+      </div>
+
+      <div className="content-overview-board" aria-label="Available content resources">
+        <div className="content-ready-shelf" aria-label="Ready resources and beta products">
+          {readyItems.map((item, index) => (
+            <article className={`content-ready-item content-tone-${item.tone}`} key={item.title}>
+              <a
+                className="content-ready-media"
+                href={item.actions[0].href}
+                target={item.actions[0].href.startsWith('http') ? '_blank' : undefined}
+                rel={item.actions[0].href.startsWith('http') ? 'noreferrer' : undefined}
+                aria-label={`Open ${item.title}`}
+              >
+                {item.image ? <img src={item.image} alt={item.imageAlt} loading="lazy" /> : null}
+              </a>
+              <div className="content-ready-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </div>
+              <div className="content-ready-copy">
+                <span>{item.status}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <div className="content-ready-proof">
+                  <span>{item.forLabel}</span>
+                  <small>{item.proof}</small>
+                </div>
+                <div className="content-ready-actions">
+                  {item.actions.map((action, index) => (
+                    <a
+                      className={index === 0 ? 'button secondary' : 'text-link muted-link'}
+                      href={action.href}
+                      key={action.label}
+                      target={action.href.startsWith('http') ? '_blank' : undefined}
+                      rel={action.href.startsWith('http') ? 'noreferrer' : undefined}
+                    >
+                      {action.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -1153,58 +1358,64 @@ function FeaturedContentList({ items }) {
   return (
     <div className="featured-content">
       <div className="featured-content-heading">
-        <p className="eyebrow">Published samples</p>
-        <h2>See the Actual Content</h2>
+        <h2>See the Actual Content.</h2>
         <p>
-          Real post screenshots belong here so visitors can see the format,
-          voice, and proof. I do not use recreated LinkedIn graphics or guessed
-          performance numbers.
+          A mix of posts that drive discovery, help people make decisions, and
+          show what I'm learning and building along the way.
         </p>
+        <small className="featured-content-source">
+          Post performance verified from LinkedIn analytics on Sep. 13, 2026.
+        </small>
       </div>
       <div className="featured-content-list">
-        {items.map((item) => (
-          <article className={`featured-content-item content-tone-${item.tone}`} key={item.title}>
+        {items.map((item, index) => (
+          <article
+            className={`featured-content-item content-proof-card content-tone-${item.tone}${item.image ? ' has-post-image' : ' has-writing-proof'}${item.imageShape ? ` image-${item.imageShape}` : ''}`}
+            key={item.title}
+          >
             <div className="featured-content-visual">
               {item.image ? (
                 <a href={item.href} target="_blank" rel="noreferrer" aria-label={`Open ${item.title}`}>
                   <img src={item.image} alt={item.imageAlt} loading="lazy" />
                 </a>
               ) : (
-                <div className="content-screenshot-needed" aria-label="LinkedIn post screenshot needed">
-                  <span>{item.slot}</span>
-                  <strong>Real LinkedIn screenshot needed</strong>
-                  <p>Add a cropped screenshot and exact post URL before this becomes a published proof card.</p>
-                </div>
+                <a className="content-writing-proof" href={item.href} target="_blank" rel="noreferrer" aria-label={`Open ${item.title}`}>
+                  <b>{String(index + 1).padStart(2, '0')}</b>
+                  <span>{item.slot} proof</span>
+                  <blockquote>{item.previewText}</blockquote>
+                  {item.sample ? <p>{item.sample}</p> : null}
+                  <small>Open original post</small>
+                </a>
               )}
             </div>
             <div className="featured-content-copy">
               <div className="featured-content-meta">
                 <span>{item.theme}</span>
                 <em>{item.format}</em>
-                {item.publishedDate ? <time>{item.publishedDate}</time> : <em>Date Needed</em>}
+                {item.publishedDate ? <time>{item.publishedDate}</time> : null}
               </div>
               <h3>{item.title}</h3>
               <p className="featured-content-reason">
-                <strong>What this demonstrates:</strong> {item.demonstrates}
+                <strong>Demonstrates</strong> {item.demonstrates}
               </p>
               {item.performance?.length ? (
                 <div className="featured-performance" aria-label="Verified content performance">
                   {item.performance.map((metric) => (
-                    <span key={metric.label}>
+                    <span key={metric.label} title={`${metric.exactValue} ${metric.label}`}>
                       <strong>{metric.value}</strong> {metric.label}
                     </span>
                   ))}
-                  {item.performanceLastUpdated ? <small>Updated {item.performanceLastUpdated}</small> : null}
                 </div>
               ) : null}
+              {item.performanceNote ? (
+                <small className="featured-performance-note">
+                  {item.performanceNote}
+                </small>
+              ) : null}
               <div className="featured-content-footer">
-                {item.href ? (
-                  <a className="text-link" href={item.href} target="_blank" rel="noreferrer">
-                    {item.ctaLabel}
-                  </a>
-                ) : (
-                  <span>Exact post URL needed</span>
-                )}
+                <a className="button secondary featured-post-cta" href={item.href} target="_blank" rel="noreferrer">
+                  {item.ctaLabel}
+                </a>
               </div>
             </div>
           </article>
@@ -1218,35 +1429,28 @@ function ContentPostToTools({ rows }) {
   return (
     <div className="content-tool-bridge">
       <div className="content-section-intro">
-        <p className="eyebrow">From Posts to Practical Tools</p>
-        <h2>How Public Notes Become Usable Systems</h2>
+        <p className="eyebrow">Proof of follow-through</p>
+        <h2>From posts to tools.</h2>
         <p>
-          The content is not only commentary. The strongest posts become apps,
-          planning resources, workshops, and concrete student workflows.
+          The strongest topics move beyond the feed into beta products,
+          planning resources, and session formats.
         </p>
       </div>
       <div className="content-tool-rows">
         {rows.map((row) => (
-          <article className={`content-tool-row content-tone-${row.tone}`} key={row.toolTitle}>
-            <div className="tool-row-post">
-              <span>{row.postLabel}</span>
-              {row.postScreenshot ? (
-                <img src={row.postScreenshot} alt={row.postImageAlt} loading="lazy" />
-              ) : (
-                <div className="tool-row-placeholder">Post screenshot</div>
-              )}
-              <strong>{row.postTitle}</strong>
-            </div>
+          <article className={`content-tool-row content-runway-row content-tone-${row.tone}`} key={row.toolTitle}>
             <div className="tool-row-product">
               <span>{row.toolLabel}</span>
               <figure>
                 <img src={row.toolImage} alt={row.toolImageAlt} loading="lazy" />
               </figure>
-              <h3>{row.toolTitle}</h3>
             </div>
             <div className="tool-row-result">
-              <span>{row.resultTitle}</span>
+              <span>{row.postLabel}</span>
+              <h3>{row.toolTitle}</h3>
+              <p className="tool-row-source">{row.postSummary}</p>
               <p>{row.result}</p>
+              <small>{row.resultTitle}</small>
               <a className="text-link" href={row.href} target={row.href.startsWith('http') ? '_blank' : undefined} rel={row.href.startsWith('http') ? 'noreferrer' : undefined}>
                 {row.ctaLabel}
               </a>
@@ -1275,15 +1479,17 @@ function ContentAudienceKit({ profile, credibility }) {
           ))}
         </div>
         {hasMetrics ? (
-          <div className="audience-metric-grid">
+          <div className="audience-metric-panel">
             {profile.metrics
               .filter((metric) => metric.value)
               .map((metric) => (
                 <article key={metric.label}>
                   <strong>{metric.value}</strong>
                   <span>{metric.label}</span>
+                  <small>{metric.period}</small>
                 </article>
               ))}
+            {profile.metricsNote ? <p>{profile.metricsNote}</p> : null}
           </div>
         ) : null}
       </div>
@@ -1340,30 +1546,46 @@ function ContentPipeline({ items }) {
 function ContentPartnerships({ partnerships }) {
   return (
     <div className="content-partnerships">
-      <div className="content-section-intro">
-        <p className="eyebrow">Partnerships and collaborations</p>
+      <div className="content-section-intro partnership-intro">
         <h2>{partnerships.title}</h2>
-        <p>{partnerships.description}</p>
+        <div className="partnership-intro-side">
+          <p>{partnerships.description}</p>
+        </div>
       </div>
       <div className="partnership-body">
-        <div className="partnership-options">
-          {partnerships.options.map((option) => (
-            <article className={`partnership-option content-tone-${option.tone}`} key={option.title}>
-              <span>{option.label}</span>
-              <h3>{option.title}</h3>
-              <p>{option.description}</p>
+        <div className="partnership-brief" aria-label="Collaboration fit">
+          {partnerships.brief.map((item) => (
+            <article className="partnership-brief-item" key={item.label}>
+              <span>{item.label}</span>
+              <p>{item.text}</p>
             </article>
           ))}
         </div>
-        <aside className="partnership-principles">
-          <span>{partnerships.philosophyLabel}</span>
-          <p>{partnerships.philosophy}</p>
-          <ul>
-            {partnerships.principles.map((principle) => (
-              <li key={principle}>{principle}</li>
-            ))}
-          </ul>
-        </aside>
+        <div className="partnership-offer-board">
+          <div className="partnership-offer-heading">
+            <span>Ways to collaborate</span>
+            <strong>{partnerships.offerHeading}</strong>
+          </div>
+          <div className="partnership-options" aria-label="Partnership deliverables">
+          {partnerships.options.map((option, index) => (
+            <article className={`partnership-option collab-offer content-tone-${option.tone}`} key={option.title}>
+              <b className="partnership-option-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </b>
+              <div>
+                <span>{option.label}</span>
+                <h3>{option.title}</h3>
+                <p>{option.description}</p>
+              </div>
+            </article>
+          ))}
+          </div>
+        </div>
+      </div>
+      <div className="partnership-footer-cta">
+        <a className="partnership-cta" href="mailto:kellychenmeiyi@gmail.com?subject=Content%20collaboration">
+          Start a Collaboration
+        </a>
       </div>
     </div>
   );
@@ -1399,21 +1621,21 @@ function PersonalSnapshot() {
   );
 }
 
-function ImpactStrip() {
+function HeroInterestLinks() {
   return (
-    <div className="impact-strip" aria-label="Portfolio highlights">
-      <span>
-        <strong>Current</strong>
-        Bloomberg - Fixed Income Private Securities
-      </span>
-      <span>
-        <strong>Fintech</strong>
-        Bloomberg + JPMorganChase + Visa
-      </span>
-      <span>
-        <strong>Community</strong>
-        Rewriting the Code + Girls Who Code + CodePath
-      </span>
+    <div className="hero-interest-links" aria-label="Portfolio directions">
+      <a href="#experience" className="hero-interest-link hero-interest-engineering">
+        Engineering work
+      </a>
+      <a href="#projects" className="hero-interest-link hero-interest-product">
+        Product experiments
+      </a>
+      <a href="#content" className="hero-interest-link hero-interest-resources">
+        Student resources
+      </a>
+      <a href="#community" className="hero-interest-link hero-interest-community">
+        Community building
+      </a>
     </div>
   );
 }
@@ -1493,12 +1715,13 @@ function SignatureMark({ variant }) {
 function CurrentFocus({ items }) {
   return (
     <div className="focus-canvas">
-      <div className="focus-canvas-copy">
+      <div className="focus-canvas-intro">
         <p>
-          The current through-line is technical systems, practical product
-          validation, and access work that turns useful paths into something
-          easier to act on.
+          The work I am carrying right now, across engineering, product feedback,
+          and student access.
         </p>
+      </div>
+      <div className="focus-canvas-copy">
         <div className="focus-thread-list">
           {items.map((item) => (
             <HighlightCard key={item.title} {...item} />

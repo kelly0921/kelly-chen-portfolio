@@ -128,10 +128,16 @@ Related work should feel visually connected without forcing everything into one 
 
 ## Content Direction
 
-The Content section should feel like a resource desk/public archive, not a blog index. It should focus on useful resources and selected public highlights rather than displaying blog cards. The near-term structure is:
+The Content page should prove Kelly's public voice and usefulness, not describe a content strategy. Avoid "one-page kit," generic media-kit, archive, or resource-layer framing unless the page is actually giving the visitor a finished artifact to use.
 
-- LinkedIn Notes: short-form ideas, reflections, opportunity sharing, and event lessons.
-- Newsletter Ideas: stronger posts expanded into Substack-style posts.
-- Resource Library: practical guides, opportunity lists, and repeat-use resources.
+Use this public structure:
 
-Future monetization can be considered after the archive has a clear audience and consistent value. Good future options are a paid newsletter tier, premium resource packs, templates, or workshops, but the public site should first make the free writing/resource value clear.
+- Actual writing first: exact hooks, excerpts or real LinkedIn screenshots, dates, format, direct post links, and a short note on what the sample demonstrates.
+- Verified analytics should be dated and period-specific. Keep 30-day, 90-day, and 12-month metrics visually distinct, and never relabel LinkedIn's "new followers" metric as net growth.
+- Available now: only live apps, beta resources, or download/request paths that visitors can act on.
+- From post to product: a small number of examples showing how repeated audience questions become ApplyFirst, the Conference Leverage Planner, workshops, or other practical outputs.
+- Collaboration: concrete deliverables such as opportunity explainers, conference prep content, workshop resources, and selective product education.
+
+Because Kelly is still in a growth stage, the page should signal potential without pretending everything is finished. Public copy should be clean and confident; unfinished ideas, missing screenshots, raw outlines, launch plans, and internal strategy notes belong in docs, not on the live site.
+
+Avoid dumping every content idea onto the page. Each visible item needs a clear job: prove the writing voice, drive people to a usable product/resource, or explain a concrete collaboration deliverable.

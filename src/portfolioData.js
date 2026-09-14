@@ -80,29 +80,29 @@ export const audiencePathways = [
   {
     label: 'Engineering Work',
     tone: 'blue',
-    title: 'See how the systems come together',
-    description: 'Experience, resume, and case studies across fintech, AI workflows, and MVP architecture.',
+    title: 'Follow the technical thread',
+    description: 'Experience and case studies across fintech systems, AI workflows, and MVP architecture.',
     href: '#experience',
   },
   {
     label: 'Product / Beta',
     tone: 'teal',
-    title: 'Explore the active builds',
-    description: 'BeamCash, WebPilot, Tandem, ApplyFirst, and SkanPay with clear next steps for feedback or access.',
+    title: 'Try or evaluate a build',
+    description: 'BeamCash, ApplyFirst, SkanPay, WebPilot, and other product experiments shaped around real user friction.',
     href: '#projects',
   },
   {
     label: 'Student Resources',
     tone: 'gold',
-    title: 'Find practical opportunity resources',
-    description: 'ApplyFirst, conference guides, beta resources, and future tools for early-career paths.',
+    title: 'Use the opportunity work',
+    description: 'ApplyFirst, conference planning resources, and practical guides for early-career decisions.',
     href: '#content',
   },
   {
     label: 'Speaking / Partners',
     tone: 'indigo',
-    title: 'Start a conversation or event',
-    description: 'Workshops, talks, community programs, and partnerships around leverage and access.',
+    title: 'Bring the work into the room',
+    description: 'Talks, workshops, community programs, and partner-ready sessions around access and technical growth.',
     href: '#speaking',
   },
 ];
@@ -2007,67 +2007,137 @@ export const contentThemes = [
 
 export const contentFeaturedItems = [
   {
-    slot: 'Opportunity access',
+    slot: 'Discovery',
     tone: 'teal',
-    theme: 'Opportunity Access',
-    format: 'LinkedIn post / resource seed',
-    publishedDate: null,
-    title: 'Where conference funding actually comes from',
-    image: null,
-    imageAlt: '',
+    theme: 'ON MY RADAR / Opportunity Discovery',
+    format: 'LinkedIn Post',
+    publishedDate: 'September 4, 2026',
+    title: '10 U.S. early-career opportunities worth checking now',
+    image: '/assets/content/recruiting-radar-post-media.png',
+    imageAlt:
+      'Recruiting Radar graphic summarizing 10 U.S. early-career opportunities and recruiting sessions.',
+    previewText: '10 U.S. early-career opportunities worth checking now',
+    sample:
+      'A real ON MY RADAR post with recruiter sessions, internship programs, funding, deadlines, and a practical follow-up tip.',
     demonstrates:
-      'Turns hidden funding paths into a practical map students can act on before they pay out of pocket.',
-    href: null,
-    ctaLabel: 'Open Exact Post',
-    performance: [],
-    performanceLastUpdated: null,
+      'Timely early-career posts work best when they combine discovery, deadlines, context, and a next move students can act on.',
+    href: 'https://www.linkedin.com/posts/kellychen0921_applyfirstfinds-internships-earlycareers-share-7501712366179393536-tzRY',
+    ctaLabel: 'Read the LinkedIn Post',
+    performance: [
+      { value: '41.1K', exactValue: '41,128', label: 'impressions' },
+      { value: '28.4K', exactValue: '28,433', label: 'members reached' },
+      { value: '241', exactValue: '241', label: 'saves' },
+      { value: '+56', exactValue: '56', label: 'followers gained' },
+    ],
+    performanceNote:
+      'Verified from the Sep. 13, 2026 LinkedIn single-post export.',
+    performanceLastUpdated: 'Sep. 13, 2026',
   },
   {
-    slot: 'Firsthand conference and community insight',
-    tone: 'gold',
-    theme: 'Conference Strategy',
-    format: 'LinkedIn series post',
-    publishedDate: null,
-    title: 'Conferences are not an equal playing field.',
-    image: null,
-    imageAlt: '',
-    demonstrates:
-      'Uses real student-stage nuance to explain why the same conference can have different ROI for different people.',
-    href: null,
-    ctaLabel: 'Open Exact Post',
-    performance: [],
-    performanceLastUpdated: null,
-  },
-  {
-    slot: 'Engineering and career judgment',
+    slot: 'Firsthand',
     tone: 'blue',
-    format: 'LinkedIn note',
-    publishedDate: null,
-    title: 'In 2026, your resume is being read by a robot. Your interview might be, too.',
+    theme: 'Firsthand Program Perspective',
+    format: 'LinkedIn Post',
+    publishedDate: 'March 26, 2026',
+    title: 'CodePath Opportunities, From Firsthand Experience',
     image: null,
     imageAlt: '',
+    previewText: 'CodePath Opportunities, From Firsthand Experience',
+    sample:
+      'A program opportunity post grounded in my real CodePath experience and community context.',
     demonstrates:
-      'Connects AI hiring shifts to systems thinking, technical judgment, and how emerging engineers communicate trust.',
-    href: 'https://www.linkedin.com/posts/kellychen0921_techconferences-aifirst-softwareengineering-activity-7435678179350167552-whFW',
-    ctaLabel: 'Open Exact Post',
-    performance: [],
-    performanceLastUpdated: null,
+      'I can explain programs I genuinely know and make institutional opportunities useful to an early-career audience.',
+    href: 'https://www.linkedin.com/posts/kellychen0921_codepath-softwareengineering-technicalinterview-share-7442960498746253312-i0GH',
+    ctaLabel: 'View on LinkedIn',
+    performance: [
+      { value: '27.3K', exactValue: '27,306', label: 'impressions' },
+      { value: '274', exactValue: '274', label: 'profile viewers' },
+      { value: '148', exactValue: '148', label: 'saves' },
+      { value: '+49', exactValue: '49', label: 'followers gained' },
+    ],
+    performanceNote:
+      'Organic post. Metrics verified from the Sep. 13, 2026 LinkedIn single-post export.',
+    performanceLastUpdated: 'Sep. 13, 2026',
   },
   {
-    slot: 'Building in public and resource creation',
-    tone: 'indigo',
-    theme: 'Resource Creation',
-    format: 'LinkedIn post / toolkit source',
-    publishedDate: null,
-    title: 'Is a tech conference worth $1,200 of your own money?',
+    slot: 'Judgment',
+    tone: 'gold',
+    theme: 'Opportunity Navigation / Judgment',
+    format: 'LinkedIn Post',
+    publishedDate: 'June 23, 2026',
+    title: 'TechCongress + Hack Your Summer',
     image: null,
     imageAlt: '',
+    previewText: 'TechCongress + Hack Your Summer',
+    sample:
+      'A comparison of two public-interest tech paths for students deciding where their work might fit.',
     demonstrates:
-      'Shows how a public post can become a downloadable planner, tracker, or workshop takeaway.',
-    href: null,
-    ctaLabel: 'Open Exact Post',
-    performance: [],
-    performanceLastUpdated: null,
+      'Strong content is not only finding opportunities; it is explaining tradeoffs and helping readers decide what fits.',
+    href: 'https://www.linkedin.com/posts/kellychen0921_techcongress-a-congressional-innovation-share-7474567560928264192-VmNf',
+    ctaLabel: 'View on LinkedIn',
+    performance: [
+      { value: '18.7K', exactValue: '18,696', label: 'impressions' },
+      { value: '249', exactValue: '249', label: 'saves' },
+      { value: '69', exactValue: '69', label: 'sends' },
+      { value: '+71', exactValue: '71', label: 'followers gained' },
+    ],
+    performanceNote:
+      'Saves and sends matter here because the post helped readers compare paths.',
+    performanceLastUpdated: 'Sep. 13, 2026',
+  },
+  {
+    slot: 'Access',
+    tone: 'teal',
+    theme: 'Conference Access',
+    format: 'LinkedIn Post',
+    publishedDate: 'August 4, 2026',
+    title: 'Citadel GHC Travel Grant',
+    image: null,
+    imageAlt: '',
+    previewText: 'Citadel GHC Travel Grant',
+    sample:
+      'A conference-access post helping students find and act on funding for Grace Hopper Celebration.',
+    demonstrates:
+      'Useful opportunity content can turn a specific program into something students save, send, and revisit.',
+    href: 'https://www.linkedin.com/posts/kellychen0921_apply-for-the-grace-hopper-celebration-grant-share-7490403207614128130-teEb',
+    ctaLabel: 'View on LinkedIn',
+    performance: [
+      { value: '17.9K', exactValue: '17,905', label: 'impressions' },
+      { value: '175', exactValue: '175', label: 'saves' },
+      { value: '80', exactValue: '80', label: 'sends' },
+      { value: '+46', exactValue: '46', label: 'followers gained' },
+    ],
+    performanceNote:
+      'Organic post. No paid partnership is implied by this sample.',
+    performanceLastUpdated: 'Sep. 13, 2026',
+  },
+  {
+    slot: 'Engineer story',
+    tone: 'indigo',
+    theme: 'Engineer Story + Community',
+    format: 'LinkedIn Post',
+    publishedDate: 'September 2, 2026',
+    title: 'One Year Into Full-Time Software Engineering',
+    image: '/assets/content/one-year-swe-qa-post-media.png',
+    imageShape: 'square',
+    imageAlt:
+      'One Year Q&A graphic for a student and early-career software engineering discussion.',
+    previewText: 'One Year Into Full-Time Software Engineering',
+    sample:
+      'A personal engineering reflection on what changes after the first full-time year.',
+    demonstrates:
+      'People engage with my lived experience as an early-career engineer, not only opportunity lists.',
+    href: 'https://www.linkedin.com/posts/kellychen0921_softwareengineering-earlycareer-techcareers-ugcPost-7501011850495479809-hG-c',
+    ctaLabel: 'View on LinkedIn',
+    performance: [
+      { value: '4.6K', exactValue: '4,600', label: 'impressions' },
+      { value: '68', exactValue: '68', label: 'profile viewers' },
+      { value: '25', exactValue: '25', label: 'link engagements' },
+      { value: '7', exactValue: '7', label: 'comments' },
+    ],
+    performanceNote:
+      'This card is about personal credibility and engineering voice, not maximum reach.',
+    performanceLastUpdated: 'Sep. 13, 2026',
   },
 ];
 
@@ -2075,16 +2145,18 @@ export const contentPostToToolRows = [
   {
     tone: 'gold',
     postLabel: 'Opportunity post',
-    postTitle: 'Where conference funding actually comes from',
+    postTitle: 'Conference strategy posts',
     postScreenshot: null,
     postImageAlt: '',
+    postSummary:
+      'Public notes about timing, eligibility, funding, and access become inputs for tools students can use before deadlines sneak up.',
     toolLabel: 'ApplyFirst',
     toolTitle: 'Opportunity intelligence students can act on earlier',
     toolImage: '/assets/project-applyfirst-programs-desktop.png',
     toolImageAlt: 'ApplyFirst opportunity directory with searchable programs and filters.',
     resultTitle: 'Student use case',
     result:
-      'A student moves from finding one post too late to tracking recurring programs, eligibility, timing, and next actions in one place.',
+      'A student can track recurring programs, eligibility, timing, and next actions in one place.',
     href: 'https://applyfirst-careers.pages.dev/',
     ctaLabel: 'Join ApplyFirst Waitlist',
   },
@@ -2094,29 +2166,250 @@ export const contentPostToToolRows = [
     postTitle: 'Is a conference worth it this year?',
     postScreenshot: null,
     postImageAlt: '',
+    postSummary:
+      'Conference posts become a practical planning resource instead of staying as scattered advice in the feed.',
     toolLabel: 'Conference Leverage Planner',
     toolTitle: 'A planning system for rooms, sponsors, funding, and follow-up',
     toolImage: '/assets/conference-leverage-planner/01-full-strategy-cover.png',
     toolImageAlt: 'Conference Leverage Planner cover preview.',
     resultTitle: 'Speaking or workshop proof',
     result:
-      'The same thinking can become a practical session with a takeaway checklist, funding map, or sponsor-list exercise.',
+      'The same thinking can support a session with a checklist, funding map, or sponsor-list exercise.',
     href: 'mailto:kellychenmeiyi@gmail.com?subject=Conference%20Leverage%20Planner',
     ctaLabel: 'Request Planner Preview',
   },
 ];
 
+export const contentAnalytics = {
+  source: 'LinkedIn Aggregate Analytics',
+  exportedOn: '2026-09-13',
+  coverageStart: '2025-09-14',
+  coverageEnd: '2026-09-13',
+  followers: {
+    value: 4627,
+    display: '4,627',
+    label: 'LinkedIn followers',
+    asOf: '2026-09-13',
+    period: 'As of Sep. 13, 2026',
+  },
+  recent30d: {
+    start: '2026-08-15',
+    end: '2026-09-13',
+    period: 'Aug. 15-Sep. 13, 2026',
+    impressions: 127393,
+    impressionsDisplay: '127K+',
+    engagements: 3590,
+    engagementsDisplay: '3.59K',
+    newFollowers: 567,
+    newFollowersDisplay: '+567',
+  },
+  recent90d: {
+    start: '2026-06-16',
+    end: '2026-09-13',
+    period: 'Jun. 16-Sep. 13, 2026',
+    impressions: 199229,
+    impressionsDisplay: '199K',
+    engagements: 6886,
+    engagementsDisplay: '6.9K',
+    newFollowers: 1321,
+    newFollowersDisplay: '+1,321',
+  },
+  annual: {
+    start: '2025-09-14',
+    end: '2026-09-13',
+    period: 'Sep. 14, 2025-Sep. 13, 2026',
+    impressions: 368420,
+    impressionsDisplay: '368K+',
+    membersReached: 138584,
+    membersReachedDisplay: '138K+',
+    engagements: 12163,
+    engagementsDisplay: '12.2K',
+    newFollowers: 2911,
+    newFollowersDisplay: '+2,911',
+  },
+};
+
+export const contentCredibilityContexts = [
+  {
+    label: 'Bloomberg',
+    detail: 'Current software engineering work',
+    logo: '/assets/company-bloomberg.png',
+  },
+  {
+    label: 'CodePath',
+    detail: 'Tech Fellow and teaching context',
+    logo: '/assets/company-codepath-rail.png',
+  },
+  {
+    label: 'Rewriting the Code',
+    detail: 'NYC Summer Tech Hub leader',
+    logo: '/assets/company-rtc.png',
+  },
+  {
+    label: 'Girls Who Code',
+    detail: 'Community leadership and organizing',
+    logo: '/assets/company-gwc-rail.png',
+  },
+];
+
+export const homepageAffiliationContexts = [
+  {
+    label: 'Bloomberg',
+    detail: 'Current software engineering work',
+    logo: '/assets/company-bloomberg.png',
+  },
+  {
+    label: 'JPMorganChase',
+    detail: 'Software engineering internship',
+    logo: '/assets/company-jpmc.png',
+  },
+  {
+    label: 'Visa',
+    detail: 'Software engineering internship',
+    logo: '/assets/company-visa.png',
+  },
+  {
+    label: 'Oracle',
+    detail: 'Engineering internship',
+    logo: '/assets/company-oracle.png',
+  },
+  {
+    label: 'CodePath',
+    detail: 'Tech Fellow and teaching context',
+    logo: '/assets/company-codepath-rail.png',
+  },
+  {
+    label: 'Rewriting the Code',
+    detail: 'NYC Summer Tech Hub leader',
+    logo: '/assets/company-rtc.png',
+  },
+  {
+    label: 'Girls Who Code',
+    detail: 'Community leadership and organizing',
+    logo: '/assets/company-gwc-rail.png',
+  },
+];
+
+export const contentAudienceDemographics = {
+  source: 'LinkedIn Audience Demographics',
+  exportedOn: '2026-09-13',
+  proofPoints: [
+    {
+      value: '39%',
+      label: 'Entry-level seniority',
+      exactLabel: '39% Entry seniority',
+    },
+    {
+      value: '16%',
+      label: 'Software Engineer title',
+      exactLabel: '16% of followers list Software Engineer as their job title',
+    },
+    {
+      value: '30%',
+      label: 'Software Development',
+      exactLabel: '30% Software Development industry',
+    },
+    {
+      value: '21%',
+      label: 'NYC Metro',
+      exactLabel: '21% New York City Metropolitan Area',
+    },
+  ],
+  supportLine:
+    '22% Senior seniority · 8% SF Bay Area · 26% at 10,001+ employee organizations',
+};
+
+export const contentAudienceActions = {
+  eyebrow: 'Audience action',
+  title: 'People take the next step.',
+  description:
+    'The stronger signal is what happens after people see the work: students apply, join beta flows, and raise their hand for resources.',
+  total: {
+    value: '69',
+    label: 'Applications + Signups',
+    context:
+      'Across the Recruiting Season Accelerator, ApplyFirst, and Conference Playbook interest flow.',
+  },
+  items: [
+    {
+      value: '26',
+      label: 'Recruiting Accelerator applications',
+      detail: 'Applications reviewed for the first cohort; 8 main mentorship seats.',
+    },
+    {
+      value: '32',
+      label: 'ApplyFirst unique sign-ups',
+      detail: 'External waitlist and beta-interest sign-ups after removing tests and duplicates.',
+    },
+    {
+      value: '11',
+      label: 'Conference Playbook sign-ups',
+      detail: 'Early-access interest submissions for the conference resource system.',
+    },
+  ],
+  liveEvents:
+    'Separate from that: 22+ registrations for current community sessions.',
+  note:
+    'These are verified application and sign-up actions, not a unique-person count. Event registrations are tracked separately because those forms are still live.',
+};
+
 export const contentAudienceProfile = {
   summary:
-    'The audience I write for is mostly students, emerging engineers, builders, and community organizers who want practical ways to make technical, career, and opportunity decisions less confusing.',
+    'I write for students, emerging engineers, builders, and community organizers who want practical ways to make technical, career, and opportunity decisions less confusing.',
+  growthModel: [
+    {
+      label: 'Notice',
+      tone: 'blue',
+      title: 'Notice the friction',
+      description:
+        'Recruiting rooms, conference access, AI hiring, opportunity timing, and product gaps.',
+    },
+    {
+      label: 'Publish',
+      tone: 'gold',
+      title: 'Test the thinking publicly',
+      description:
+        'Posts that make the question, tradeoff, or next move easier to see.',
+    },
+    {
+      label: 'Package',
+      tone: 'teal',
+      title: 'Package what helps',
+      description:
+        'The ideas that keep resonating become ApplyFirst, planner resources, or sessions.',
+    },
+  ],
   platforms: [
     {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/kellychen0921/recent-activity/all/',
     },
   ],
-  metrics: [],
-  lastUpdated: null,
+  metrics: [
+    {
+      value: '4,627',
+      label: 'LinkedIn followers',
+      period: 'As of Sep. 13, 2026',
+    },
+    {
+      value: '127K+',
+      label: 'Latest 30 days impressions',
+      period: 'Aug. 15-Sep. 13, 2026',
+    },
+    {
+      value: '3.59K',
+      label: 'Latest 30 days engagements',
+      period: 'Aug. 15-Sep. 13, 2026',
+    },
+    {
+      value: '+567',
+      label: 'Latest 30 days new followers',
+      period: 'Aug. 15-Sep. 13, 2026',
+    },
+  ],
+  metricsNote:
+    'Metrics are shown from the LinkedIn Aggregate Analytics export dated Sep. 13, 2026.',
+  lastUpdated: 'September 13, 2026',
   audienceGroups: [
     {
       label: 'Students',
@@ -2146,7 +2439,7 @@ export const contentCredibility = [
   {
     label: 'Engineer',
     tone: 'blue',
-    title: 'Grounded in Real Technical Work',
+    title: 'Grounded in Technical Work',
     description:
       'The content sits next to software engineering experience, fintech context, and technical projects rather than being a separate creator persona.',
     href: '#experience',
@@ -2164,7 +2457,7 @@ export const contentCredibility = [
   {
     label: 'Organizer',
     tone: 'indigo',
-    title: 'Backed by Community Work',
+    title: 'Informed by Community Work',
     description:
       'Girls Who Code, Rewriting the Code, conference trips, and student programming keep the resource work grounded in real community needs.',
     href: '#community',
@@ -2173,7 +2466,7 @@ export const contentCredibility = [
   {
     label: 'Speaker',
     tone: 'rose',
-    title: 'Built For Live Rooms Too',
+    title: 'Built for Live Rooms Too',
     description:
       'The same themes show up in workshops, talks, and events around career leverage, technical growth, and opportunity access.',
     href: '#speaking',
@@ -2183,10 +2476,15 @@ export const contentCredibility = [
 
 export const contentResourceGroups = [
   {
-    status: 'Live app / private beta',
+    status: 'Live App / Private Beta',
     title: 'ApplyFirst',
     description:
-      'A live early-career opportunity app for programs, fellowships, scholarships, and high-signal resources students often find too late.',
+      'A private-beta directory for early programs, fellowships, scholarships, and resources students often find too late.',
+    image: '/assets/project-applyfirst-programs-desktop.png',
+    imageAlt:
+      'ApplyFirst opportunity directory showing searchable programs and saved status.',
+    forLabel: 'For Students Tracking Opportunity Timing',
+    proof: '32 unique external waitlist and beta-interest sign-ups.',
     href: 'https://applyfirst-careers.pages.dev/',
     ctaLabel: 'Join Waitlist',
     items: [
@@ -2218,9 +2516,9 @@ export const contentPipeline = [
   },
   {
     tone: 'blue',
-    title: 'Sponsor List Reading Guide',
+    title: 'Conference Leverage Planner Launch',
     description:
-      'A practical way to read conference sponsors, prioritize conversations, and prepare better questions.',
+      'A clearer preview and request or download path for the beta planner once the final files and delivery flow are ready.',
   },
   {
     tone: 'rose',
@@ -2237,57 +2535,94 @@ export const contentPipeline = [
 ];
 
 export const contentPartnerships = {
-  title: 'Concrete Ways to Work Together',
+  title: 'Work Together',
   description:
-    'The best collaborations here should create a useful artifact: a post, guide, workshop, checklist, product explainer, or event takeaway people can actually use.',
+    'Content, sessions, and resources for early-career tech.',
   philosophyLabel: 'Collaboration filter',
   philosophy:
-    'I care most about fit, usefulness, and honest context. If the deliverable would not help my audience without the partnership label, it is probably not the right collaboration.',
+    'The strongest fit teaches something concrete first. Distribution comes after the work is useful.',
+  offerHeading: 'Build one useful thing people can read, use, or bring into a room.',
+  brief: [
+    {
+      label: 'Fit',
+      text: 'Developer tools, education programs, conferences, and early-career communities.',
+    },
+    {
+      label: 'Bring',
+      text: 'A program, tool, event, or student question worth explaining clearly.',
+    },
+    {
+      label: 'Filter',
+      text: 'Teach something useful first. Distribution comes after.',
+    },
+  ],
+  goals: [
+    'Grow practical systems for early-career opportunity access.',
+    'Turn strong public notes into resources, sessions, and product feedback loops.',
+  ],
+  asks: [
+    'Bring a program, tool, event, or student question worth explaining clearly.',
+    'Collaborate on one useful artifact before asking for broad promotion.',
+  ],
+  fit:
+    'Best fit: developer tools, education programs, student opportunities, technical communities, conferences, and early-career resources.',
+  pricing:
+    'Scoped around the goal, deliverable, timeline, usage rights, and whether the work involves writing, speaking, facilitation, or resource design.',
   options: [
     {
-      label: 'Programs',
+      label: 'Opportunity Education',
       tone: 'gold',
-      title: 'Program and Opportunity Education',
+      title: 'Opportunity Explainer',
       description:
-        'Explain a fellowship, scholarship, student program, or early-career opportunity through a practical post, resource note, or application checklist.',
+        'Make a program, fellowship, or resource easier to understand and act on.',
     },
     {
-      label: 'Events',
+      label: 'Event Content',
       tone: 'teal',
-      title: 'Event and Conference Content',
+      title: 'Conference Content',
       description:
-        'Create pre-event prep, sponsor-list guidance, attendee takeaways, recap notes, or community content around a conference or technical event.',
+        'Create prep, recap, or attendee guidance with a practical takeaway.',
     },
     {
-      label: 'Workshop',
+      label: 'Workshop Resource',
       tone: 'indigo',
-      title: 'Workshop Plus Takeaway Resource',
+      title: 'Session Plus Takeaway',
       description:
-        'Pair a practical session with a worksheet, checklist, tracker, or follow-up guide so attendees leave with something concrete.',
+        'Pair a practical session with a checklist, tracker, or worksheet.',
     },
     {
-      label: 'Products',
-      tone: 'blue',
-      title: 'Selective Product Education',
+      label: 'Product Education',
+      tone: 'rose',
+      title: 'Product Education',
       description:
-        'Translate a relevant tool, product, or workflow into a clear student/builder use case, with honest tradeoffs and no forced endorsement.',
+        'Explain a tool through real workflows, use cases, and honest context.',
     },
   ],
   principles: [
-    'The topic should fit what I would naturally discuss.',
-    'The audience should get real value, not just a promotion.',
-    'My voice and honest judgment need to stay intact.',
-    'No employer or organization endorsement is implied.',
+    'Useful education comes first.',
+    'Paid relationships should be disclosed.',
+    'No forced positive verdicts or hidden rankings.',
+    'Independent work does not imply employer or organization endorsement.',
+  ],
+  process: [
+    'Share the goal and audience.',
+    'Define the useful artifact.',
+    'Align on disclosure and usage rights.',
+    'Publish or deliver when audience-ready.',
   ],
 };
 
 export const conferencePlannerProduct = {
-  label: 'Beta resource bundle',
+  label: 'Beta Resource Bundle',
   title: 'Conference Leverage Planner',
   description:
-    'A beta strategy kit for students deciding whether a conference is worth it, finding funding paths, reading sponsor intent, and following up well.',
+    'A beta planner for deciding whether a conference is worth it, finding funding paths, reading sponsor intent, and following up well.',
+  image: '/assets/conference-leverage-planner/01-full-strategy-cover.png',
+  imageAlt: 'Conference Leverage Planner cover preview.',
+  forLabel: 'For Conference Planning And Funding Strategy',
+  proof: '11 early-access interest submissions.',
   primaryCta: {
-    label: 'Request Beta Bundle',
+    label: 'Request Beta Planner',
     href: 'mailto:kellychenmeiyi@gmail.com?subject=Conference%20Leverage%20Planner%20Full%20Bundle',
   },
   secondaryCta: {
