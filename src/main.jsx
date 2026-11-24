@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 import { contentSectionAnchors, getSiteRoute, isAcceleratorRoute } from './siteRouting';
@@ -49,7 +49,7 @@ const pageNotes = {
   },
   Community: {
     label: 'Access notes',
-    text: 'The organizing work behind opportunity, confidence, and belonging.',
+    text: 'Now: small-group mentorship, open Q&As, and opportunity systems students can act on.',
   },
   Content: {
     label: 'Share notes',
@@ -355,6 +355,9 @@ function HomePage() {
       <section className="hero section-shell">
         <div className="hero-copy reveal">
           <p className="eyebrow">Software engineer / builder / community voice</p>
+          <figure className="hero-mobile-hello" aria-hidden="true">
+            <img src="/assets/kelly-home-hello.png" alt="" />
+          </figure>
           <h1>
             Hi, I'm <span className="hero-name">Kelly Chen</span>
           </h1>
@@ -406,21 +409,30 @@ function AudiencePathways() {
   return (
     <section className="audience-pathways section-shell" aria-labelledby="audience-pathways-title">
       <div className="audience-pathways-copy">
-        <p className="eyebrow">Route Map</p>
+        <p className="eyebrow">Four Ways In</p>
         <h2 id="audience-pathways-title">Explore by Interest</h2>
         <p>
-          Choose the path that matches what you want to understand, try, or bring
-          into a room.
+          My work tends to meet at four places. Start with the one that brought
+          you here.
         </p>
       </div>
       <div className="audience-pathway-list">
         {audiencePathways.map((pathway) => (
           <a className={`audience-pathway-row audience-pathway-${pathway.tone}`} href={pathway.href} key={pathway.label}>
-            <span>{pathway.label}</span>
-            <div>
+            <figure className="audience-pathway-character" aria-hidden="true">
+              <img src={pathway.character} alt="" />
+              <span className="audience-pathway-motion">
+                <i />
+                <i />
+                <i />
+              </span>
+            </figure>
+            <div className="audience-pathway-text">
+              <span>{pathway.label}</span>
               <strong>{pathway.title}</strong>
               <p>{pathway.description}</p>
             </div>
+            <span className="audience-pathway-arrow" aria-hidden="true">&rarr;</span>
           </a>
         ))}
       </div>
@@ -434,7 +446,7 @@ function ExperiencePage() {
       <PageHero
         eyebrow="Experience"
         title="Work History"
-        body="A timeline of software engineering, fintech, data, production systems, and e-commerce work."
+        body="A timeline of software engineering work across fintech, data, production systems, and commerce."
       />
       <section className="section-shell two-column">
         <div className="timeline">
@@ -484,36 +496,35 @@ function ProjectsPage() {
 
 function SpeakingPage() {
   const upcomingEvents = speakingEvents.filter((event) => event.status === 'Upcoming');
-  const pastEvents = speakingEvents.filter((event) => event.status !== 'Upcoming');
+  const pastEvents = speakingEvents.filter(
+    (event) => event.status !== 'Upcoming' && event.featured !== false,
+  );
 
   return (
     <>
-      <PageHero
-        eyebrow="Speaking"
-        title="Speaking & Events"
-        body="Workshops, virtual talks, flash sessions, and conversations that help students and communities turn effort into leverage, direction, and practical next steps."
-      />
+      <SpeakingHero />
+      <SpeakingCredibility />
       {upcomingEvents.length ? (
         <section className="section-shell">
           <SectionHeading eyebrow="Next" title="Upcoming Talk" />
           <div className="event-grid event-grid-featured">
-            {upcomingEvents.map((event) => (
-              <EventCard key={event.event} {...event} />
+            {upcomingEvents.map((event, index) => (
+              <EventCard key={event.event} index={index} {...event} />
             ))}
           </div>
         </section>
       ) : null}
-      <section className="section-shell">
-        <SectionHeading eyebrow="Speaker Archive" title="Past Talks" />
-        <div className="event-grid">
-          {pastEvents.map((event) => (
-            <EventCard key={event.event} {...event} />
+      <section className="section-shell speaking-talks-section">
+        <SectionHeading eyebrow="Speaking archive" title="Selected Talks & Sessions" />
+        <div className="event-grid" aria-label="Selected speaking engagements" tabIndex="0">
+          {pastEvents.map((event, index) => (
+            <EventCard key={event.event} index={index} {...event} />
           ))}
         </div>
       </section>
       {speakingMoments.length ? (
-        <section className="section-shell">
-          <SectionHeading eyebrow="Moments" title="Speaking Moments" />
+        <section className="section-shell speaking-proof-section">
+          <SectionHeading eyebrow="In practice" title="Rooms, Workshops, and Conversations" />
           <div className="speaking-moment-grid">
             {speakingMoments.map((moment) => (
               <SpeakingMoment key={moment.src} {...moment} />
@@ -522,10 +533,10 @@ function SpeakingPage() {
         </section>
       ) : null}
       <section className="section-shell topic-section">
-        <SectionHeading eyebrow="Available Topics" title="What I Can Speak About" />
+        <SectionHeading eyebrow="Session territory" title="What I Can Bring to the Room" />
         <p className="section-lede topic-lede">
-          I design talks to leave people with a clearer strategy, a useful framework,
-          and something they can act on after the room ends.
+          Each session is shaped around the audience and leaves people with a
+          framework, a clearer decision, or something they can use next.
         </p>
         <div className="topic-grid">
           {availableTopics.map((topic) => (
@@ -535,12 +546,69 @@ function SpeakingPage() {
       </section>
       <PageCTA
         eyebrow="Speaking inquiries"
-        title="Bring This Talk to Your Room"
-        body="Reach out for workshops, panels, student events, and community rooms around women in tech, fintech, student opportunities, AI-assisted building, and early-career pathways."
+        title="Bring a Useful Conversation into the Room"
+        body="Reach out for workshops, panels, student events, and community sessions around technical growth, opportunity access, fintech, and AI-assisted building."
         href="https://www.linkedin.com/in/kellychen0921/"
-        label="Start a Speaking Idea"
+        label="Start a Speaking Conversation"
       />
     </>
+  );
+}
+
+function SpeakingCredibility() {
+  return (
+    <section className="speaking-credibility section-shell" aria-labelledby="speaking-proof-title">
+      <div className="speaking-credibility-heading">
+        <p className="eyebrow">Speaking proof</p>
+        <h2 id="speaking-proof-title">Proof across formats.</h2>
+      </div>
+      <dl aria-label="Verified speaking and audience statistics">
+        <div>
+          <dt>2026 engagements</dt>
+          <dd>5</dd>
+        </div>
+        <div>
+          <dt>Community-session registrations</dt>
+          <dd>22+</dd>
+        </div>
+        <div title={`${contentAnalytics.annual.membersReached.toLocaleString()} unique LinkedIn members reached`}>
+          <dt>Unique members reached in 12 months</dt>
+          <dd>{contentAnalytics.annual.membersReachedDisplay}</dd>
+        </div>
+      </dl>
+      <p className="speaking-credibility-stages">
+        <span>Rooms include</span>
+        ACM NYCWiC · Women in Tech Global Conference · NCWIT · community Q&amp;As
+      </p>
+      <small>LinkedIn audience reach: {contentAnalytics.annual.period}</small>
+    </section>
+  );
+}
+
+function SpeakingHero() {
+  return (
+    <section className="speaking-editorial-hero section-shell" aria-labelledby="speaking-hero-title">
+      <img
+        className="speaking-hero-image"
+        src="/assets/speaking-conferences-careers-presenting.jpg"
+        alt="Kelly Chen presenting From Conferences to Careers to a student audience."
+      />
+      <div className="speaking-hero-shade" aria-hidden="true" />
+      <div className="speaking-hero-copy">
+        <p className="eyebrow">Speaking · workshops · panels</p>
+        <h1 id="speaking-hero-title">Practical ideas for rooms that want a next step.</h1>
+        <p>
+          I turn lessons from engineering, building, and community work into
+          conference talks, workshops, and candid Q&amp;As people can use afterward.
+        </p>
+        <div className="speaking-hero-footer">
+          <a className="button primary" href="mailto:kellychenmeiyi@gmail.com?subject=Speaking%20conversation">
+            Plan a Session
+          </a>
+          <span>Workshops · panels · virtual talks · student events</span>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -551,33 +619,50 @@ function CommunityPage() {
     { label: 'LinkedIn reach', value: '2.6k+' },
     { label: 'Funded conference access', value: '15' },
   ];
-  const currentCommunityWork = communityWork.filter((item) => item.type === 'Ongoing focus');
-  const pastCommunityWork = communityWork.filter((item) => item.type !== 'Ongoing focus');
+  const activeCommunityWork = communityWork.filter(
+    (item) => item.type === 'Ongoing focus' || item.type === 'Recent program',
+  );
+  const featuredPastTitles = new Set([
+    'Girls Who Code College Loop at Lehigh',
+    'NYC Summer Tech Hub Leader',
+  ]);
+  const pastCommunityWork = communityWork.filter(
+    (item) => !activeCommunityWork.includes(item) && !featuredPastTitles.has(item.title),
+  );
 
   return (
     <>
       <PageHero
         eyebrow="Community"
-        title="Community Building"
-        body="Leadership, organizing, and access work that helps students find information, support, and spaces that feel meant for them."
+        title="Community & Access"
+        body="Recent mentorship and community sessions, plus the organizing work that has helped students find useful rooms, support, and opportunity earlier."
       />
       <section className="section-shell community-overview">
         <div className="community-overview-copy">
-          <p className="eyebrow">Community system</p>
-          <h2>Past leadership, current access work.</h2>
+          <p className="eyebrow">What continues</p>
+          <h2>Build the room, then make the next step clearer.</h2>
           <p>
-            Most of my formal student leadership roles were tied to specific seasons.
-            The through-line that continues now is helping students find useful rooms,
-            resources, and opportunity signals earlier.
+            In 2026, that has meant a small mentorship cohort, open community
+            sessions, and products that help students act on opportunities earlier.
+            The same access-minded thread runs through my earlier campus leadership.
           </p>
         </div>
         <div className="community-now-list" aria-label="Current community focus">
           <span>Now</span>
-          <h3>Opportunity sharing, speaking, and resource systems.</h3>
+          <h3>Mentorship, community sessions, and opportunity systems.</h3>
           <p>
-            The current layer is less about holding a club title and more about turning
-            what I learned from those roles into useful resources, talks, and event ideas.
+            The work now is less about holding a title and more about creating a
+            useful room, listening closely, and turning repeated questions into
+            clearer resources or products.
           </p>
+        </div>
+      </section>
+      <section className="section-shell community-latest-work">
+        <SectionHeading eyebrow="Recent and ongoing" title="The Latest Rooms and Resources" />
+        <div className="community-grid community-grid-current">
+          {activeCommunityWork.map((item) => (
+            <CommunityCard key={item.title} {...item} />
+          ))}
         </div>
       </section>
       <section className="section-shell community-impact-split">
@@ -619,22 +704,16 @@ function CommunityPage() {
           ))}
         </div>
       </section>
-      <section className="section-shell">
-        <SectionHeading eyebrow="Current" title="Current Focus" />
-        <div className="community-grid community-grid-current">
-          {currentCommunityWork.map((item) => (
-            <CommunityCard key={item.title} {...item} />
-          ))}
-        </div>
-      </section>
-      <section className="section-shell">
-        <SectionHeading eyebrow="Past roles" title="Leadership Passed Forward" />
-        <div className="community-grid">
-          {pastCommunityWork.map((item) => (
-            <CommunityCard key={item.title} {...item} />
-          ))}
-        </div>
-      </section>
+      {pastCommunityWork.length ? (
+        <section className="section-shell">
+          <SectionHeading eyebrow="More involvement" title="Other Community Work" />
+          <div className="community-grid">
+            {pastCommunityWork.map((item) => (
+              <CommunityCard key={item.title} {...item} />
+            ))}
+          </div>
+        </section>
+      ) : null}
       <section className="section-shell community-conference-access">
         <div className="community-conference-copy">
           <p className="eyebrow">Conference access</p>
@@ -1117,7 +1196,7 @@ function MediaPage() {
     <>
       <ContentHero
         analytics={contentAnalytics}
-        demographics={contentAudienceDemographics}
+        featured={contentFeaturedItems[0]}
       />
       <section className="section-shell content-logo-section">
         <ContentCredibilityStrip
@@ -1126,11 +1205,11 @@ function MediaPage() {
           variant="content"
         />
       </section>
+      <section className="section-shell content-featured-section">
+        <FeaturedContentList items={contentFeaturedItems.slice(1)} />
+      </section>
       <section className="section-shell content-action-section">
         <ContentAudienceActions actionProof={contentAudienceActions} />
-      </section>
-      <section className="section-shell content-featured-section">
-        <FeaturedContentList items={contentFeaturedItems} />
       </section>
       <section className="section-shell content-editorial-section" id="available-resources">
         <ContentDesk
@@ -1176,32 +1255,8 @@ function ContentAudienceActions({ actionProof }) {
   );
 }
 
-function ContentHero({ analytics }) {
-  const snapshotLead = {
-    value: analytics.recent30d.impressionsDisplay,
-    label: 'Latest 30 days',
-    detail: `${analytics.recent30d.impressions.toLocaleString()} impressions. ${analytics.recent30d.period}`,
-  };
-  const supportMetrics = [
-    {
-      value: analytics.followers.display,
-      label: 'Followers',
-      note: analytics.followers.period,
-      exact: `${analytics.followers.value} ${analytics.followers.label}`,
-    },
-    {
-      value: analytics.recent30d.engagementsDisplay,
-      label: 'Engagements',
-      note: 'Latest 30 days',
-      exact: `${analytics.recent30d.engagements.toLocaleString()} engagements`,
-    },
-    {
-      value: analytics.recent30d.newFollowersDisplay,
-      label: 'New followers',
-      note: 'Latest 30 days',
-      exact: `${analytics.recent30d.newFollowers.toLocaleString()} new followers`,
-    },
-  ];
+function ContentHero({ featured }) {
+  const featuredMetrics = featured.performance.slice(0, 3);
 
   return (
     <section className="section-shell content-hero reveal">
@@ -1209,10 +1264,9 @@ function ContentHero({ analytics }) {
         <p className="eyebrow">Content</p>
         <h1>Seeing and learning in tech.</h1>
         <p>
-          I write from the middle of early-career tech: what I notice while
-          building, recruiting, speaking, organizing, and growing as an
-          engineer. Some posts stay as reflections; others become tools,
-          planners, or sessions people can use.
+          I share what I am learning as an engineer, builder, speaker, and
+          organizer: what I notice in early-career tech, what changes as I grow,
+          and which repeated questions can become something useful.
         </p>
         <div className="content-hero-actions">
           <a className="button primary" href="https://www.linkedin.com/in/kellychen0921/recent-activity/all/" target="_blank" rel="noreferrer">
@@ -1223,37 +1277,27 @@ function ContentHero({ analytics }) {
           </a>
         </div>
       </div>
-      <div className="content-hero-kit" aria-label="Verified LinkedIn audience and performance snapshot">
-        <div className="content-hero-proof-head">
-          <span className="content-hero-kicker">LinkedIn snapshot</span>
-          <strong>Verified audience and performance.</strong>
-          <small className="content-hero-period">
-            Exported Sep. 13, 2026 · Latest 30 days: {analytics.recent30d.period}
-          </small>
-        </div>
-        <div className="content-snapshot-card">
-          <article className="content-snapshot-lead" title={snapshotLead.detail}>
-            <span>{snapshotLead.label}</span>
-            <strong>{snapshotLead.value}</strong>
-            <p>impressions from recent LinkedIn content.</p>
-          </article>
-          <dl className="content-snapshot-support">
-            {supportMetrics.map((metric) => (
-              <div key={`${metric.value}-${metric.label}`} title={`${metric.exact}. ${metric.note}`}>
-                <dt>{metric.label}</dt>
+      <div className="content-lead-story" aria-label="Featured LinkedIn post and verified performance">
+        <a className="content-lead-media" href={featured.href} target="_blank" rel="noreferrer">
+          <img src={featured.image} alt={featured.imageAlt} />
+          <span>Open the original post</span>
+        </a>
+        <div className="content-lead-proof">
+          <span className="content-hero-kicker">Featured post · {featured.publishedDate}</span>
+          <h2>{featured.featureTitle || featured.title}</h2>
+          <p>{featured.demonstrates}</p>
+          <dl>
+            {featuredMetrics.map((metric) => (
+              <div key={metric.label} title={`${metric.exactValue} ${metric.label}`}>
                 <dd>{metric.value}</dd>
-                <small>{metric.note}</small>
+                <dt>{metric.label}</dt>
               </div>
             ))}
           </dl>
-        </div>
-        <div className="content-snapshot-context">
-          <p
-            title={`Latest 90 days: ${analytics.recent90d.impressions.toLocaleString()} impressions, ${analytics.recent90d.engagements.toLocaleString()} engagements, ${analytics.recent90d.newFollowers.toLocaleString()} new followers. 12 months: ${analytics.annual.membersReached.toLocaleString()} unique members reached and ${analytics.annual.impressions.toLocaleString()} impressions.`}
-          >
-            Longer-range proof is tracked in the same Sep. 13 export.
-          </p>
-          <p>Audience details and post examples continue below.</p>
+          <a className="content-lead-link" href={featured.href} target="_blank" rel="noreferrer">
+            View the original post <span aria-hidden="true">↗</span>
+          </a>
+          <small>Organic post performance · LinkedIn export Sep. 13, 2026</small>
         </div>
       </div>
     </section>
@@ -1376,73 +1420,154 @@ function ContentDesk({ tools, product }) {
 }
 
 function FeaturedContentList({ items }) {
+  const [activePreview, setActivePreview] = useState(null);
+  const previewTriggerRef = useRef(null);
+
+  useEffect(() => {
+    if (!activePreview) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setActivePreview(null);
+        window.requestAnimationFrame(() => previewTriggerRef.current?.focus());
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [activePreview]);
+
+  const openPreview = (item, trigger) => {
+    previewTriggerRef.current = trigger;
+    setActivePreview(item);
+  };
+
+  const closePreview = () => {
+    setActivePreview(null);
+    window.requestAnimationFrame(() => previewTriggerRef.current?.focus());
+  };
+
   return (
-    <div className="featured-content">
-      <div className="featured-content-heading">
-        <h2>See the Actual Content.</h2>
-        <p>
-          A mix of posts that drive discovery, help people make decisions, and
-          show what I'm learning and building along the way.
-        </p>
+    <>
+      <div className="featured-content">
+        <div className="featured-content-heading">
+          <p className="eyebrow">Selected content</p>
+          <h2>What the work looks like.</h2>
+          <p>
+            Four posts, four different signals: discovery, firsthand context,
+            judgment, and a growing engineering voice.
+          </p>
+        </div>
+        <div className="featured-content-list">
+          {items.map((item, index) => {
+          const editorialMetrics = [
+            item.performance?.[0],
+            ...(item.performance?.filter((metric) =>
+              /members reached|saves|sends|comments|followers gained|link engagements/i.test(metric.label),
+            ) || []),
+          ]
+            .filter(Boolean)
+            .filter((metric, metricIndex, metrics) =>
+              metrics.findIndex((candidate) => candidate.label === metric.label) === metricIndex,
+            )
+            .slice(0, 3);
+
+            return (
+              <article
+                className={`featured-content-item content-proof-card content-tone-${item.tone}${item.image ? ' has-post-image' : ' has-writing-proof'}${item.imageShape ? ` image-${item.imageShape}` : ''}`}
+                key={item.title}
+                style={item.imagePosition ? { '--post-image-position': item.imagePosition } : undefined}
+              >
+                <div className="featured-content-visual">
+                  {item.image ? (
+                    <button
+                      className="featured-post-preview-button"
+                      type="button"
+                      onClick={(event) => openPreview(item, event.currentTarget)}
+                      aria-label={`Expand the screenshot for ${item.title}`}
+                    >
+                      <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                      <span className="featured-post-expand" aria-hidden="true">+</span>
+                    </button>
+                  ) : (
+                    <a className="content-writing-proof" href={item.href} target="_blank" rel="noreferrer" aria-label={`Open ${item.title}`}>
+                      <b>{String(index + 1).padStart(2, '0')}</b>
+                      <span>{item.slot}</span>
+                      <p>{item.sample || item.demonstrates}</p>
+                    </a>
+                  )}
+                </div>
+                <div className="featured-content-copy">
+                  <div className="featured-content-meta">
+                    <span>{item.theme}</span>
+                    {item.publishedDate ? <time>{item.publishedDate}</time> : null}
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p className="featured-content-reason">{item.demonstrates}</p>
+                  {editorialMetrics.length ? (
+                    <div className="featured-results">
+                      <p>Verified post results</p>
+                      <div className="featured-performance" aria-label="Selected verified content performance">
+                        {editorialMetrics.map((metric) => (
+                          <span key={metric.label} title={`${metric.exactValue} ${metric.label}`}>
+                            <strong>{metric.value}</strong> {metric.label}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                  <div className="featured-content-footer">
+                    <a className="featured-post-cta" href={item.href} target="_blank" rel="noreferrer">
+                      View the original post <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
         <small className="featured-content-source">
-          Post performance verified from LinkedIn analytics on Sep. 13, 2026.
+          Organic post metrics verified Sep. 13, 2026. No paid partnership is implied.
         </small>
       </div>
-      <div className="featured-content-list">
-        {items.map((item, index) => (
-          <article
-            className={`featured-content-item content-proof-card content-tone-${item.tone}${item.image ? ' has-post-image' : ' has-writing-proof'}${item.imageShape ? ` image-${item.imageShape}` : ''}`}
-            key={item.title}
-          >
-            <div className="featured-content-visual">
-              {item.image ? (
-                <a href={item.href} target="_blank" rel="noreferrer" aria-label={`Open ${item.title}`}>
-                  <img src={item.image} alt={item.imageAlt} loading="lazy" />
-                </a>
-              ) : (
-                <a className="content-writing-proof" href={item.href} target="_blank" rel="noreferrer" aria-label={`Open ${item.title}`}>
-                  <b>{String(index + 1).padStart(2, '0')}</b>
-                  <span>{item.slot} proof</span>
-                  <blockquote>{item.previewText}</blockquote>
-                  {item.sample ? <p>{item.sample}</p> : null}
-                  <small>Open original post</small>
-                </a>
-              )}
-            </div>
-            <div className="featured-content-copy">
-              <div className="featured-content-meta">
-                <span>{item.theme}</span>
-                <em>{item.format}</em>
-                {item.publishedDate ? <time>{item.publishedDate}</time> : null}
+      {activePreview ? (
+        <div
+          className="content-post-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="content-post-lightbox-title"
+        >
+          <button className="content-post-lightbox-backdrop" type="button" onClick={closePreview}>
+            <span>Close the full post preview</span>
+          </button>
+          <div className="content-post-lightbox-panel">
+            <div className="content-post-lightbox-toolbar">
+              <div>
+                <span>{activePreview.slot} · {activePreview.publishedDate}</span>
+                <strong id="content-post-lightbox-title">{activePreview.title}</strong>
               </div>
-              <h3>{item.title}</h3>
-              <p className="featured-content-reason">
-                <strong>Demonstrates</strong> {item.demonstrates}
-              </p>
-              {item.performance?.length ? (
-                <div className="featured-performance" aria-label="Verified content performance">
-                  {item.performance.map((metric) => (
-                    <span key={metric.label} title={`${metric.exactValue} ${metric.label}`}>
-                      <strong>{metric.value}</strong> {metric.label}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
-              {item.performanceNote ? (
-                <small className="featured-performance-note">
-                  {item.performanceNote}
-                </small>
-              ) : null}
-              <div className="featured-content-footer">
-                <a className="button secondary featured-post-cta" href={item.href} target="_blank" rel="noreferrer">
-                  {item.ctaLabel}
-                </a>
-              </div>
+              <button type="button" onClick={closePreview} autoFocus aria-label="Close full post preview">
+                Close
+              </button>
             </div>
-          </article>
-        ))}
-      </div>
-    </div>
+            <div className="content-post-lightbox-scroll">
+              <img src={activePreview.image} alt={activePreview.imageAlt} />
+            </div>
+            <div className="content-post-lightbox-footer">
+              <a href={activePreview.href} target="_blank" rel="noreferrer">
+                View the original LinkedIn post <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -1617,24 +1742,23 @@ function PersonalSnapshot() {
     <aside className="personal-snapshot reveal" aria-label="Kelly Chen portfolio snapshot">
       <div className="signal-panel" aria-hidden="true">
         <div className="signal-header">
-          <span>Working board</span>
+          <span>A little more Kelly</span>
         </div>
         <div className="working-board">
-          <article className="board-note board-note-primary">
-            <span>Current focus</span>
-            <strong>Fintech systems, product friction, and useful resources.</strong>
+          <figure className="home-hello-character">
+            <img src="/assets/kelly-home-hello.png" alt="" />
+          </figure>
+          <article className="board-note board-note-engineering">
+            <span>Engineering</span>
+            <strong>Fixed income systems at Bloomberg.</strong>
           </article>
-          <article className="board-note">
+          <article className="board-note board-note-building">
             <span>Building</span>
-            <strong>Backend work, QR payment ideas, AI-assisted prototypes.</strong>
+            <strong>BeamCash, ApplyFirst, and useful experiments.</strong>
           </article>
-          <article className="board-note">
-            <span>Community</span>
-            <strong>Conference access, student pathways, opportunity sharing.</strong>
-          </article>
-          <article className="board-note">
-            <span>Public voice</span>
-            <strong>Speaking, LinkedIn notes, newsletter ideas.</strong>
+          <article className="board-note board-note-sharing">
+            <span>Sharing</span>
+            <strong>Talks, resources, and community rooms.</strong>
           </article>
         </div>
       </div>
@@ -1702,8 +1826,10 @@ function PageHero({ eyebrow, title, body }) {
       </div>
       {note ? (
         <aside className="page-field-mark" aria-label={`${eyebrow} field note`}>
-          <span>{note.label}</span>
-          <p>{note.text}</p>
+          <div>
+            <span>{note.label}</span>
+            <p>{note.text}</p>
+          </div>
         </aside>
       ) : null}
     </section>
@@ -1909,41 +2035,49 @@ function ProjectMark({ mark, title }) {
   );
 }
 
-function EventCard({ event, role, topic, subtitle, focus, date, format, location, description, href, linkLabel, image, imageAlt }) {
+function EventCard({ event, role, topic, subtitle, date, format, location, description, href, linkLabel, image, imageAlt, imageFit, index = 0 }) {
   return (
     <article className="event-card">
-      {image ? (
-        <figure className="event-photo">
-          <img src={image} alt={imageAlt || `${event} visual`} loading="lazy" />
-        </figure>
-      ) : null}
-      <span>{role}</span>
-      <h3>{event}</h3>
-      <div className="event-talk">
-        <p>{topic}</p>
-        {subtitle ? <p>{subtitle}</p> : null}
-        {focus ? <p>{focus}</p> : null}
+      <div className="event-card-media">
+        {image ? (
+          <figure className={`event-photo ${imageFit === 'contain' ? 'event-photo-contain' : ''}`}>
+            <img src={image} alt={imageAlt || `${event} visual`} loading="lazy" />
+          </figure>
+        ) : (
+          <div className="event-photo event-photo-fallback" aria-label={`${event} speaking engagement`}>
+            <span>NCWIT</span>
+            <strong>Career Fair</strong>
+            <small>Flash talk · 2026</small>
+          </div>
+        )}
+        <b className="event-card-index" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </b>
       </div>
-      <dl>
-        <div>
-          <dt>Date</dt>
-          <dd>{date}</dd>
+      <div className="event-card-content">
+        <div className="event-card-kicker">
+          <span>{role}</span>
+          <time>{date}</time>
         </div>
-        <div>
-          <dt>Format</dt>
-          <dd>{format}</dd>
+        <h3>{event}</h3>
+        <div className="event-talk">
+          <span>Featured session</span>
+          <h4>{topic}</h4>
+          {subtitle ? <p>{subtitle}</p> : null}
         </div>
-        <div>
-          <dt>Location</dt>
-          <dd>{location}</dd>
+        <p className="event-card-description">{description}</p>
+        <div className="event-card-footer">
+          <p>
+            <span>{format}</span>
+            <span>{location}</span>
+          </p>
+          {href ? (
+            <a className="event-link event-link-cta" href={href} target="_blank" rel="noreferrer">
+              {linkLabel || 'View Event'}
+            </a>
+          ) : null}
         </div>
-      </dl>
-      <p>{description}</p>
-      {href ? (
-        <a className={linkLabel ? 'event-link event-link-cta' : 'event-link'} href={href} target="_blank" rel="noreferrer">
-          {linkLabel || 'Event site'}
-        </a>
-      ) : null}
+      </div>
     </article>
   );
 }

@@ -81,29 +81,33 @@ export const audiencePathways = [
     label: 'Engineering Work',
     tone: 'blue',
     title: 'Follow the technical thread',
-    description: 'Experience and case studies across fintech systems, AI workflows, and MVP architecture.',
+    description: 'Bloomberg systems work, fintech infrastructure, and case studies where I explain how the pieces hold up.',
     href: '#experience',
+    character: '/assets/kelly-route-engineering-v2.webp',
   },
   {
     label: 'Product / Beta',
     tone: 'teal',
     title: 'Try or evaluate a build',
-    description: 'BeamCash, ApplyFirst, SkanPay, WebPilot, and other product experiments shaped around real user friction.',
+    description: 'BeamCash, ApplyFirst, SkanPay, WebPilot, and experiments I am shaping around friction I keep noticing.',
     href: '#projects',
+    character: '/assets/kelly-route-products-v2.webp',
   },
   {
     label: 'Student Resources',
     tone: 'gold',
     title: 'Use the opportunity work',
-    description: 'ApplyFirst, conference planning resources, and practical guides for early-career decisions.',
+    description: 'ApplyFirst, conference tools, and the practical resources I wish more students had earlier.',
     href: '#content',
+    character: '/assets/kelly-route-resources-v2.webp',
   },
   {
     label: 'Speaking / Partners',
     tone: 'indigo',
     title: 'Bring the work into the room',
-    description: 'Talks, workshops, community programs, and partner-ready sessions around access and technical growth.',
+    description: 'Talks, workshops, and partnerships that turn what I am learning into something a room can use.',
     href: '#speaking',
+    character: '/assets/kelly-route-speaking-v2.webp',
   },
 ];
 
@@ -1767,6 +1771,23 @@ export const tandemCaseStudy = {
 
 export const speakingEvents = [
   {
+    event: 'Early-Career Community Sessions',
+    status: 'Past',
+    role: 'Host & facilitator',
+    topic: 'One Year Into SWE + Code for Good Office Hour',
+    subtitle: 'Firsthand context, open questions, and practical next steps',
+    date: 'September 2026',
+    format: 'Two virtual community sessions',
+    location: 'Zoom',
+    image: '/assets/content/one-year-swe-qa-post-media.png',
+    imageFit: 'contain',
+    imageAlt: 'One Year Q&A graphic for an early-career software engineering community session.',
+    description:
+      'Hosted two open sessions around the first year of full-time engineering and preparing for Code for Good, drawing 22+ registrations across both rooms.',
+    href: 'https://www.linkedin.com/posts/kellychen0921_softwareengineering-earlycareer-techcareers-ugcPost-7501011850495479809-hG-c',
+    linkLabel: 'View Q&A Post',
+  },
+  {
     event: 'ACM NYCWiC 2026',
     status: 'Past',
     role: 'In-person workshop speaker',
@@ -1801,6 +1822,7 @@ export const speakingEvents = [
   {
     event: 'NCWIT Career Fair',
     status: 'Past',
+    featured: false,
     role: 'Flash talk speaker',
     topic: 'The Unspoken Playbook',
     subtitle: 'Building Career Leverage as an Emerging Engineer',
@@ -1920,6 +1942,34 @@ export const communityConferenceMoments = [
 
 export const communityWork = [
   {
+    title: 'Founding Recruiting Cohort',
+    type: 'Recent program',
+    role: 'Founder & Mentor',
+    timeframe: 'Summer 2026',
+    scale: '26 applications · 8-seat cohort',
+    summary:
+      'Created a focused mentorship program for students pursuing software engineering internships and new-grad roles.',
+    action:
+      'Reviewed 26 applications and built a small-group experience around recruiting bottlenecks, positioning, direct feedback, private strategy sessions, and a 60/90-day action plan.',
+    impact:
+      'Turned recurring student questions into a more focused, high-touch format where advice could respond to each person rather than stay generic.',
+    tags: ['Mentorship', 'Early-career tech', 'Program design', 'Student support'],
+  },
+  {
+    title: 'Early-Career Q&As and Office Hours',
+    type: 'Recent program',
+    role: 'Host & Facilitator',
+    timeframe: 'September 2026',
+    scale: '22+ registrations',
+    summary:
+      'Hosted open virtual sessions on the first year of full-time software engineering and preparing for Code for Good.',
+    action:
+      'Used firsthand experience, audience questions, and practical examples to make early-career decisions feel less opaque and easier to act on.',
+    impact:
+      'Created a lower-pressure place for students and new engineers to ask the questions that rarely fit into a post or application guide.',
+    tags: ['Community sessions', 'Office hours', 'Engineering growth', 'Career access'],
+  },
+  {
     title: 'Girls Who Code College Loop at Lehigh',
     type: 'Past leadership',
     role: 'Founder & President',
@@ -2013,6 +2063,7 @@ export const contentFeaturedItems = [
     format: 'LinkedIn Post',
     publishedDate: 'September 4, 2026',
     title: '10 U.S. early-career opportunities worth checking now',
+    featureTitle: 'Recruiting Radar: 10 early-career opportunities',
     image: '/assets/content/recruiting-radar-post-media.png',
     imageAlt:
       'Recruiting Radar graphic summarizing 10 U.S. early-career opportunities and recruiting sessions.',
@@ -2021,7 +2072,7 @@ export const contentFeaturedItems = [
       'A real ON MY RADAR post with recruiter sessions, internship programs, funding, deadlines, and a practical follow-up tip.',
     demonstrates:
       'Timely early-career posts work best when they combine discovery, deadlines, context, and a next move students can act on.',
-    href: 'https://www.linkedin.com/posts/kellychen0921_applyfirstfinds-internships-earlycareers-share-7501712366179393536-tzRY',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7501715771237122048/',
     ctaLabel: 'Read the LinkedIn Post',
     performance: [
       { value: '41.1K', exactValue: '41,128', label: 'impressions' },
@@ -2040,14 +2091,17 @@ export const contentFeaturedItems = [
     format: 'LinkedIn Post',
     publishedDate: 'March 26, 2026',
     title: 'CodePath Opportunities, From Firsthand Experience',
-    image: null,
-    imageAlt: '',
+    image: '/assets/content/linkedin-codepath-post-full.png',
+    imageShape: 'post',
+    imagePosition: 'center 25%',
+    imageAlt:
+      'Full screenshot of Kelly Chen\'s LinkedIn post sharing CodePath opportunities, firsthand context, original media, and engagement results.',
     previewText: 'CodePath Opportunities, From Firsthand Experience',
     sample:
       'A program opportunity post grounded in my real CodePath experience and community context.',
     demonstrates:
       'I can explain programs I genuinely know and make institutional opportunities useful to an early-career audience.',
-    href: 'https://www.linkedin.com/posts/kellychen0921_codepath-softwareengineering-technicalinterview-share-7442960498746253312-i0GH',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7442963685154684929/',
     ctaLabel: 'View on LinkedIn',
     performance: [
       { value: '27.3K', exactValue: '27,306', label: 'impressions' },
@@ -2066,14 +2120,17 @@ export const contentFeaturedItems = [
     format: 'LinkedIn Post',
     publishedDate: 'June 23, 2026',
     title: 'TechCongress + Hack Your Summer',
-    image: null,
-    imageAlt: '',
+    image: '/assets/content/linkedin-techcongress-post-full.png',
+    imageShape: 'post',
+    imagePosition: 'center 18%',
+    imageAlt:
+      'Full screenshot of Kelly Chen\'s LinkedIn post comparing Hack Your Summer and TechCongress, including the original link preview and engagement results.',
     previewText: 'TechCongress + Hack Your Summer',
     sample:
       'A comparison of two public-interest tech paths for students deciding where their work might fit.',
     demonstrates:
       'Strong content is not only finding opportunities; it is explaining tradeoffs and helping readers decide what fits.',
-    href: 'https://www.linkedin.com/posts/kellychen0921_techcongress-a-congressional-innovation-share-7474567560928264192-VmNf',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7475178384793362433/',
     ctaLabel: 'View on LinkedIn',
     performance: [
       { value: '18.7K', exactValue: '18,696', label: 'impressions' },
@@ -2092,14 +2149,17 @@ export const contentFeaturedItems = [
     format: 'LinkedIn Post',
     publishedDate: 'August 4, 2026',
     title: 'Citadel GHC Travel Grant',
-    image: null,
-    imageAlt: '',
+    image: '/assets/content/linkedin-ghc-funding-post-full.png',
+    imageShape: 'post',
+    imagePosition: 'center 6%',
+    imageAlt:
+      'Full screenshot of Kelly Chen\'s LinkedIn post explaining the Citadel Securities Grace Hopper Celebration travel grant, original link preview, and engagement results.',
     previewText: 'Citadel GHC Travel Grant',
     sample:
       'A conference-access post helping students find and act on funding for Grace Hopper Celebration.',
     demonstrates:
       'Useful opportunity content can turn a specific program into something students save, send, and revisit.',
-    href: 'https://www.linkedin.com/posts/kellychen0921_apply-for-the-grace-hopper-celebration-grant-share-7490403207614128130-teEb',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7490403208805396480/',
     ctaLabel: 'View on LinkedIn',
     performance: [
       { value: '17.9K', exactValue: '17,905', label: 'impressions' },
@@ -2120,6 +2180,7 @@ export const contentFeaturedItems = [
     title: 'One Year Into Full-Time Software Engineering',
     image: '/assets/content/one-year-swe-qa-post-media.png',
     imageShape: 'square',
+    imagePosition: 'center 42%',
     imageAlt:
       'One Year Q&A graphic for a student and early-career software engineering discussion.',
     previewText: 'One Year Into Full-Time Software Engineering',
@@ -2127,7 +2188,7 @@ export const contentFeaturedItems = [
       'A personal engineering reflection on what changes after the first full-time year.',
     demonstrates:
       'People engage with my lived experience as an early-career engineer, not only opportunity lists.',
-    href: 'https://www.linkedin.com/posts/kellychen0921_softwareengineering-earlycareer-techcareers-ugcPost-7501011850495479809-hG-c',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7501011851569451008/',
     ctaLabel: 'View on LinkedIn',
     performance: [
       { value: '4.6K', exactValue: '4,600', label: 'impressions' },
@@ -2348,9 +2409,9 @@ export const contentAudienceActions = {
     },
   ],
   liveEvents:
-    'Separate from that: 22+ registrations for current community sessions.',
+    'Separate from that: 22+ registrations across two September 2026 community sessions.',
   note:
-    'These are verified application and sign-up actions, not a unique-person count. Event registrations are tracked separately because those forms are still live.',
+    'These are verified application and sign-up actions, not a unique-person count. Event registrations are tracked separately because they represent a different kind of audience action.',
 };
 
 export const contentAudienceProfile = {
