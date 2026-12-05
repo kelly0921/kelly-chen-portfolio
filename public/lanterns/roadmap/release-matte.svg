@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <!-- The figure and the foreground fingertips share the painting's coordinates. -->
+  <view id="sleeves" viewBox="1536 0 1536 1024"/>
+  <defs>
+    <g id="grip" fill="white">
+      <path d="M828 581 Q847 543 852 512 L854 464 Q854 451 872 440 L894 423 Q901 420 915 420 L930 419 Q937 419 937 425 Q947 423 947 429 Q953 432 951 439 Q950 445 943 449 L937 473 Q935 494 920 521 L894 571 L881 586Z"/>
+      <path d="M1130 531 L1154 484 Q1149 463 1150 444 L1152 422 Q1154 412 1167 401 L1184 387 Q1197 378 1200 389 L1207 383 Q1217 377 1224 386 L1231 398 Q1241 400 1243 409 Q1253 411 1252 425 L1250 449 Q1247 463 1238 478 L1221 501 L1235 519 L1239 547Z"/>
+    </g>
+    <filter id="edge"><feGaussianBlur stdDeviation="1.7"/></filter>
+    <!-- Cut at the cuff seams shared by all frames in the hand sprite sheet. -->
+    <mask id="cuffs" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+      <rect width="1536" height="1024" fill="white"/>
+      <path d="M824 290H985V582H914L895 566 880 557 864 551 847 547 824 554Z
+               M1110 270H1293V527H1261L1235 514 1217 502 1201 495 1184 491 1168 489 1153 492 1138 500 1110 516Z"/>
+    </mask>
+  </defs>
+  <g id="figure">
+  <path fill="white" filter="url(#edge)" d="M433 1030 Q449 998 460 973 Q435 906 467 837 Q451 758 507 735 L530 727 Q475 710 457 660 Q443 607 492 566 L534 539 Q475 513 484 435 Q490 340 548 306 Q600 255 669 275 Q738 253 782 338 Q838 411 813 519 Q804 586 762 634 L753 651 777 655 Q808 586 844 549 L893 567 Q923 587 911 627 L913 663 Q952 670 987 692 L1000 687 Q1025 661 1069 655 Q1094 566 1130 536 L1149 495 Q1166 476 1206 491 Q1248 504 1242 541 Q1236 607 1246 675 Q1256 727 1225 761 Q1178 854 1077 925 Q1019 965 963 984 L941 1030Z"/>
+  <use href="#grip"/>
+  </g>
+  <g transform="translate(1536)"><use href="#figure" mask="url(#cuffs)"/></g>
+</svg>

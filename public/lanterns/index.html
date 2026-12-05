@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kelly Chen · Illustrated roadmap</title>
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+  <script>
+    // Story bookmarks open the full portfolio. The gallery remains a standalone view.
+    if (new URLSearchParams(location.search).get('view') !== 'roadmap') {
+      location.replace('/' + location.search + location.hash);
+    }
+  </script>
+  <link rel="stylesheet" href="/fonts/type.css">
+  <link rel="stylesheet" href="/lanterns/story.css">
+  <script defer src="/lanterns/scene.js"></script>
+  <script defer src="/lanterns/character-paint.js"></script>
+  <script defer src="/lanterns/chapter-motion.js"></script>
+  <script defer src="/lanterns/story.js"></script>
+</head>
+<body style="margin:0">
+<!-- story:start -->
+<section class="journey" aria-label="Kelly Chen’s illustrated roadmap">
+  <a class="story-skip" href="#explore">Skip to portfolio</a>
+  <div class="journey-layout">
+    <aside class="journey-frame" aria-label="Illustrated roadmap">
+      <div class="roadmap-art">
+        <a class="chapter-destination" hidden></a>
+        <div class="roadmap-scenes" aria-hidden="true"></div>
+        <canvas aria-hidden="true"></canvas>
+        <img class="near-lantern" src="/lanterns/roadmap/near-lantern.webp" alt="">
+        <div class="release-window release-fingers" aria-hidden="true">
+          <div class="release-hands"><span class="far-hand"></span><span class="near-hand"></span></div>
+        </div>
+      </div>
+    </aside>
+    <div class="journey-pages">
+      <section class="story-chapter" id="release-stop" aria-label="Releasing the lantern">
+        <a class="chapter-link" href="/#explore">
+          <div class="chapter-artwork scene-composition" data-scene="release"><img class="chapter-illustration" src="/lanterns/roadmap/panoramas/release.webp" alt="A woman raises a glowing paper lantern over a valley at dusk.">
+            <div class="release-window" aria-hidden="true"><div class="release-shot"><img class="release-held" src="/lanterns/roadmap/release.webp" width="1536" height="1024" alt=""></div></div>
+          </div>
+          <div class="chapter-caption">
+            <h1 class="chapter-title">Hi, I’m Kelly.</h1>
+            <p class="chapter-line">I've always been curious about what I could create, where life could take me, and who I could become.</p>
+            <span class="chapter-action">Explore my story <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </section>
+      <section class="story-chapter" id="graduation-stop" aria-label="Graduation">
+        <a class="chapter-link" href="/#education">
+          <div class="chapter-artwork scene-composition" data-scene="graduation"><img class="chapter-illustration" src="/lanterns/roadmap/panoramas/graduation.webp" alt="A graduate tosses her cap on the lawn in front of Lehigh’s Packer Hall and its illuminated bell tower."></div>
+          <div class="chapter-caption">
+            <h2 class="chapter-title">Discovery</h2>
+            <p class="chapter-line">Studying computer science and business at Lehigh taught me that technology wasn't just something to learn, but a way to bring ideas to life.</p>
+            <span class="chapter-action">Where it all began <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </section>
+      <section class="story-chapter" id="nyc-stop" aria-label="New York City">
+        <a class="chapter-link" href="/#career">
+          <div class="chapter-artwork scene-composition" data-scene="nyc"><img class="chapter-illustration" src="/lanterns/roadmap/panoramas/nyc.webp" alt="Across the water, the Chrysler Building and Empire State Building rise over the illuminated Manhattan skyline."></div>
+          <div class="chapter-caption">
+            <h2 class="chapter-title">Exploration</h2>
+            <p class="chapter-line">After college, I moved to New York to begin my career as a software engineer, in a city that constantly reminds me how much more there is to discover.</p>
+            <span class="chapter-action">My professional journey <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </section>
+      <section class="story-chapter" id="building-stop" aria-label="Building at your desk">
+        <a class="chapter-link" href="/#projects">
+          <div class="chapter-artwork scene-composition" data-scene="building"><img class="chapter-illustration" src="/lanterns/roadmap/panoramas/building.webp" alt="Seated on the right at a lamplit desk, a woman faces left toward two monitors. The wide screen shows VS Code with Claude Code in the terminal. The portrait screen shows the white Bloomberg Terminal icon."></div>
+          <div class="chapter-caption">
+            <h2 class="chapter-title">Creation</h2>
+            <p class="chapter-line">Whenever I notice something that could work better, I find myself wondering what I could build to change it. That's where many of my ideas begin.</p>
+            <span class="chapter-action">Explore what I'm building <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </section>
+      <section class="story-chapter" id="speaking-stop" aria-label="Public speaking">
+        <a class="chapter-link" href="/#speaking">
+          <div class="chapter-artwork scene-composition" data-scene="speaking"><img class="chapter-illustration" src="/lanterns/roadmap/panoramas/speaking.webp" alt="Seen from behind, a woman in a navy blazer over an ivory dress gestures at a wooden lectern."></div>
+          <div class="chapter-caption">
+            <h2 class="chapter-title">Expression</h2>
+            <p class="chapter-line">Along the way, I discovered how much I enjoy exchanging ideas, sharing what I've learned, and starting conversations that make us think differently.</p>
+            <span class="chapter-action">Explore my talks <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </section>
+      <section class="story-chapter" id="community-stop" aria-label="Community">
+        <a class="chapter-link" href="/#community">
+          <div class="chapter-artwork scene-composition" data-scene="community"><img class="chapter-illustration" src="/lanterns/roadmap/panoramas/community.webp" width="1672" height="941" alt="Six women sit in conversation beneath the spreading branches of an amber-leaved tree."></div>
+          <div class="chapter-caption">
+            <h2 class="chapter-title">Connection</h2>
+            <p class="chapter-line">Many of the opportunities that shaped my life came from the people and communities around me. I want to make those opportunities easier for others to discover, too.</p>
+            <span class="chapter-action">Community &amp; impact <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </section>
+    </div>
+  </div>
+  <p class="chapter-reflection"><span class="reflection-clause"><span>I don't know exactly</span> <span>what the next chapter holds,</span></span> <span class="reflection-clause"><span>and that's what makes it</span> <span>so exciting.</span></span></p>
+</section>
+<!-- story:end -->
+<main id="explore" tabindex="-1">
+  <nav class="preview-nav" aria-label="Portfolio sections"><a href="/#current-focus">Current Focus</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#speaking">Speaking</a><a href="/#community">Community</a><a href="/#content">Content</a><a href="/Kelly-Chen-Resume.pdf">Résumé</a></nav>
+</main>
+</body>
+</html>

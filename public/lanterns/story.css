@@ -1,0 +1,322 @@
+html:has(.journey), body:has(.journey) { overflow-x:clip; scroll-behavior:auto }
+html.inner-route .journey { display:none }
+.journey {
+  --ivory:#fff3df;
+  --gold:#ffd28d;
+  position:relative;
+  background:#231e30;
+  color:var(--ivory);
+  font:16px/1.5 var(--font-sans);
+}
+.journey *, .journey *::before, .journey *::after { box-sizing:border-box }
+.journey a, .preview-end a { color:inherit; text-decoration:none }
+.journey a:hover, .preview-end a:hover { text-decoration:underline; text-underline-offset:5px }
+.journey :focus-visible { outline:2px solid var(--gold); outline-offset:4px }
+.story-skip {
+  position:absolute; top:max(.4rem,env(safe-area-inset-top)); right:max(4%,env(safe-area-inset-right)); z-index:30;
+  display:inline-flex; align-items:center; min-height:44px; padding:0 .85rem;
+  color:#fff3df; background:#282030ed; border:1px solid #a88e87; border-radius:2rem;
+  font:500 .875rem/1.2 var(--font-sans);
+}
+.journey.overview .story-skip:not(:focus) { clip-path:inset(50%); pointer-events:none }
+.preview-end nav { display:flex; flex-wrap:wrap; gap:clamp(15px,3vw,42px) }
+
+/* The panorama covers the frame. The release figure and paper lights move independently. */
+.scene-composition {
+  --focus-x:70%; --focus-y:45%;
+  position:relative; isolation:isolate; overflow:hidden; container-type:size;
+  background:#292333;
+}
+.scene-composition[data-scene="release"] { --focus-x:46% }
+.scene-composition[data-scene="graduation"] { --focus-x:84%; --focus-y:30% }
+.roadmap-layer[data-scene="graduation"] { --focus-x:98% }
+.scene-composition[data-scene="nyc"] { --focus-x:80%; --focus-y:0% }
+.scene-composition[data-scene="building"] { --focus-x:80% }
+.scene-composition[data-scene="speaking"] {
+  --focus-x:68%;
+  /* Extend the empty left sky behind the smaller, right-aligned speaker. */
+  background:#392f49 url('/lanterns/roadmap/panoramas/speaking.webp') left center / 220% 100% no-repeat;
+}
+.scene-composition[data-scene="community"] { --focus-x:66% }
+.scene-composition .chapter-illustration {
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+  object-fit:cover; object-position:var(--focus-x) var(--focus-y);
+}
+.chapter-artwork::before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.65;
+  background-image:var(--paper),var(--paper),var(--paper);
+  background-size:auto 5%,auto 3%,auto 2%; background-position:8% 23%,44% 15%,85% 19%;
+  background-repeat:no-repeat;
+}
+.gallery-sky .chapter-artwork::before { display:none }
+.chapter-artwork canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.near-lantern, .chapter-artwork::after { position:absolute; z-index:2; pointer-events:none; filter:drop-shadow(0 2px 16px #ffb7654d) }
+.near-lantern {
+  visibility:hidden; height:auto; left:var(--rim-x); top:var(--rim-y); width:var(--paper-width);
+  transform-origin:45.5% 91.7%; transform:translate(-45.5%,-91.7%) rotate(var(--tilt));
+}
+.roadmap-art.tracking .near-lantern { visibility:visible }
+.chapter-artwork::after {
+  content:""; top:49%; left:19%; width:min(28%,51cqh); aspect-ratio:3 / 4;
+  transform:translate(-50%,-50%) rotate(-7deg);
+  background:var(--paper) center / contain no-repeat;
+}
+.chapter-artwork {
+  --paper:url('/lanterns/roadmap/near-lantern.webp');
+  width:100%; aspect-ratio:16/9;
+}
+.chapter-artwork[data-scene="release"]::after {
+  width:calc(min(110cqw,117cqh)*.432); height:auto; aspect-ratio:640/649;
+  left:23%; top:calc(119% - min(110cqw,117cqh)*.39933);
+  transform-origin:45.5% 91.7%; transform:translate(-45.5%,-91.7%) rotate(5deg);
+}
+.journey-frame { display:none }
+.journey.active .journey-frame {
+  display:grid; position:sticky; top:0; height:100svh; isolation:isolate;
+}
+.roadmap-art {
+  position:relative; min-height:0; container-type:size; overflow:hidden; isolation:isolate;
+  background:radial-gradient(ellipse at 45% 58%,#4c394e 0%,transparent 62%),
+    linear-gradient(177deg,#201d32 4%,#33293e 64%,#272133 100%);
+}
+.roadmap-scenes, .roadmap-layer, .roadmap-art canvas { position:absolute; inset:0; width:100%; height:100% }
+.roadmap-scenes {
+  --painting-shadow:0;
+  --canopy-warmth:0;
+  opacity:calc(1 - .47 * var(--painting-shadow));
+  filter:saturate(calc(1 - .62 * var(--painting-shadow) + .27 * var(--canopy-warmth)))
+    brightness(calc(1 - .08 * var(--painting-shadow)))
+    contrast(calc(1 + .08 * var(--painting-shadow)));
+}
+.roadmap-layer { opacity:0 }
+.roadmap-layer:first-child { opacity:1 }
+.roadmap-art canvas { pointer-events:none; z-index:1 }
+.roadmap-layer .chapter-illustration {
+  translate:0 var(--pan,0px); scale:var(--overscan,1);
+  transform-origin:var(--focus-x) 50%;
+}
+.roadmap-layer:is([data-scene="nyc"],[data-scene="building"],[data-scene="speaking"]) .chapter-illustration {
+  scale:none;
+  translate:none;
+}
+.scene-composition[data-scene="speaking"] .chapter-illustration {
+  inset:auto clamp(10px,3.2cqw,64px) var(--speaker-bottom,0%) auto;
+  width:min(126cqw,164cqh); height:auto; max-width:none;
+  mask-image:linear-gradient(to right,transparent,#000 30%,#000 97%,transparent),
+    linear-gradient(to bottom,transparent,#000 8%,#000 var(--speaker-feather,100%),transparent);
+  mask-composite:intersect;
+}
+.painting-window { aspect-ratio:1672/941; container-type:size; overflow:hidden }
+.painting-plane {
+  position:absolute; width:max(100cqw,calc(100cqh * var(--art-ratio)));
+  aspect-ratio:var(--art-ratio); left:var(--focus-x); top:var(--focus-y);
+  transform:translate(calc(-1 * var(--focus-x)),calc(-1 * var(--focus-y)));
+}
+.painting-source { width:100%; height:100%; display:block }
+.painting-plane .scene-detail { position:absolute; pointer-events:none }
+.painting-plane[data-still] .scene-detail { display:none }
+.roadmap-layer[data-scene="community"] .painting-window {
+  overflow:visible;
+  mask-image:none;
+  scale:none;
+  translate:0 var(--canopy-drop,0px);
+}
+/* Join the extra sky to the original painting in its own coordinates. */
+.roadmap-layer[data-scene="community"] .painting-plane::before {
+  content:""; position:absolute; left:0; bottom:calc(100% - .5px);
+  width:100%; aspect-ratio:1672/731;
+  background:url('/lanterns/roadmap/panoramas/community-canopy.webp') center / 100% 100% no-repeat;
+  mask-image:linear-gradient(to bottom,transparent,#000 25%);
+}
+.release-window {
+  --shot-width:min(110%,117cqh);
+  position:absolute; left:calc(23% - var(--shot-width)*.295); bottom:-19%;
+  width:var(--shot-width); aspect-ratio:1.5; pointer-events:none;
+}
+.release-shot, .release-hands {
+  position:absolute; inset:0; width:100%; height:100%;
+  /* Pivot the mirrored figure around the hoop while her hands support it. */
+  transform:translateY(var(--release-y,0px)) translate(-20.5%,-9.9%)
+    rotate(var(--release-lean,0deg)) scaleY(var(--release-extension,1))
+    translate(20.5%,9.9%) scaleX(-1);
+}
+.release-held {
+  position:absolute; inset:0; width:100%; height:100%;
+  mask:url('/lanterns/roadmap/release-matte.svg') center / 100% 100% no-repeat;
+}
+.tracking.hands-ready .release-held { mask-image:url('/lanterns/roadmap/release-matte.svg#sleeves') }
+.tracking.hands-ready .release-fingers { visibility:visible }
+.release-fingers { z-index:3; visibility:hidden }
+/* Both 17-frame strips use the same 192 × 304 crop at every pose. */
+.release-hands span {
+  position:absolute; top:27.34375%; width:12.5%; height:29.6875%;
+  background:url('/lanterns/roadmap/release-hands.webp') no-repeat;
+  background-size:1700% 200%; background-position-x:var(--frame,0%);
+}
+.release-hands .far-hand {
+  left:52.86458%; background-position-y:0%; transform-origin:31.25% 91.45%;
+  rotate:var(--far-roll,0deg);
+}
+.release-hands .near-hand {
+  left:71.67969%; background-position-y:100%; transform-origin:43.23% 71.38%;
+  rotate:var(--near-roll,0deg);
+}
+.chapter-link { display:block }
+.chapter-destination { position:absolute; inset:0; z-index:4; display:block }
+.chapter-destination[hidden] { display:none }
+.chapter-caption { display:grid; justify-items:start; align-content:start; text-align:left }
+.chapter-caption h2.chapter-title {
+  display:flex; align-items:center; gap:clamp(.5rem,1vw,.9rem); max-width:100%;
+}
+.chapter-caption h2.chapter-title::before {
+  content:""; flex:0 0 clamp(1.5rem,2.8vw,2.75rem);
+  border-top:1px solid var(--gold);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .chapter-destination h2.chapter-title::before {
+    transform-origin:left center;
+    transform:scaleX(calc(.55 + .45 * var(--caption-opacity,1)));
+  }
+}
+.chapter-caption .chapter-title {
+  margin:0; color:var(--ivory);
+  font:500 clamp(1.5rem,2.2vw,2.25rem)/1.12 var(--font-heading); letter-spacing:-.035em;
+}
+.chapter-destination h1.chapter-title { font-size:clamp(1.85rem,3vw,2.85rem) }
+.chapter-caption .chapter-line {
+  margin:.55rem 0 0; max-width:42ch; color:var(--ivory);
+  font:450 clamp(1rem,1.25vw,1.125rem)/1.5 var(--font-sans); text-wrap:pretty;
+}
+.chapter-action {
+  display:inline-block; min-height:2.75rem; padding-block:.65rem; margin-top:.25rem;
+  color:#ffe1b1; font:550 .9375rem/1.4 var(--font-sans);
+  text-decoration:underline; text-underline-offset:.3em; text-decoration-skip-ink:none; text-decoration-color:#e1ac70;
+}
+.journey a:is(.chapter-link,.chapter-destination):hover { text-decoration:none }
+.journey a:is(.chapter-link,.chapter-destination):hover .chapter-action { text-decoration-color:currentColor }
+.chapter-link .chapter-caption { padding:1.25rem 0 .65rem }
+.chapter-link .chapter-title { font-size:clamp(1.4rem,1.75vw,1.75rem) }
+.chapter-link .chapter-line { font-size:1rem }
+.chapter-destination .chapter-caption {
+  position:absolute; left:8%; top:58%; width:min(40%,36rem);
+  color:#fff4e4; opacity:var(--caption-opacity,1);
+  isolation:isolate; text-shadow:0 2px 9px #160f23;
+}
+.chapter-destination .chapter-caption::before {
+  content:""; position:absolute; inset:-28% -15% -22% -24%; z-index:-1;
+  background:radial-gradient(ellipse closest-side,#201928dc 28%,#201928a8 65%,transparent 100%);
+  pointer-events:none;
+}
+.chapter-destination[data-scene="release"] .chapter-caption {
+  left:55%; top:57%; width:min(39%,34rem); transform:translateY(-50%);
+}
+.chapter-destination[data-scene="graduation"] { --caption-lift:clamp(.65rem,2svh,1.4rem) }
+.chapter-destination:focus-visible .chapter-caption { opacity:1 }
+.chapter-destination:focus-visible .chapter-action { outline:2px solid var(--gold); outline-offset:3px }
+.journey .chapter-destination:focus-visible { outline-offset:-5px }
+.journey-pages { position:relative }
+.journey.active .journey-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start }
+.journey.active .journey-frame, .journey.active .journey-pages { grid-area:1 / 1 }
+.journey.active .journey-pages { pointer-events:none }
+.journey.active .story-chapter { height:100svh }
+.journey.active .story-chapter .chapter-link { display:none }
+/* Give the last ascent its own scroll distance after the six chapter stops. */
+.journey.active .journey-pages::after { content:""; display:block; height:205svh }
+/* The navigation continues this fade from the same warm color into the page. */
+.journey.active::after {
+  content:""; position:absolute; z-index:3; pointer-events:none; inset:auto 0 0;
+  height:clamp(11rem,38svh,24rem);
+  background:linear-gradient(to bottom,transparent,rgb(166 130 145 / .14) 20%,rgb(203 167 161 / .55) 50%,rgb(229 205 187 / .93) 81%,var(--lantern-dawn,#f0e2d2));
+}
+.preview-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:.75rem 1.75rem; background:#f7f2e8; padding:1.5rem 6%; color:#623a21; font:500 1.125rem/1.5 var(--font-sans) }
+.preview-nav a { color:inherit; text-underline-offset:.2em }
+.journey:not(.active) .journey-pages {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:clamp(16px,4vw,60px); gap:clamp(14px,3vw,45px);
+}
+@media (max-width:850px) {
+  .journey:not(.active) .journey-pages { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:540px) {
+  .journey:not(.active) .journey-pages { grid-template-columns:1fr }
+}
+@media (max-aspect-ratio:1/1) {
+  .chapter-destination .chapter-caption, .chapter-destination[data-scene="release"] .chapter-caption {
+    left:6%; top:max(calc(8.5svh - var(--caption-lift,0px)),env(safe-area-inset-top)); width:min(88%,37rem); transform:none;
+  }
+  .chapter-destination .chapter-caption::before {
+    inset:-12svh -24vw -3rem; background:linear-gradient(to bottom,#231c30c4 34%,#231c3096 75%,transparent);
+  }
+  /* Keep the landmarks and the outside edges of both monitors in the composition. */
+  .roadmap-layer { background:linear-gradient(165deg,#302940,#59445d 48%,#312838) }
+  .roadmap-layer[data-scene="graduation"] { background:linear-gradient(165deg,#302c47,#765a75 54%,#453e41) }
+  .roadmap-layer[data-scene="nyc"] { background:linear-gradient(165deg,#352841,#765470 56%,#48394d) }
+  .roadmap-layer .chapter-illustration {
+    inset:auto 0 9% auto; width:142%; max-width:none; height:auto;
+    mask-image:linear-gradient(transparent,#000 11% 91%,transparent);
+  }
+  .roadmap-layer[data-scene="graduation"] .chapter-illustration,
+  .roadmap-layer[data-scene="nyc"] .chapter-illustration { width:129% }
+  .roadmap-layer[data-scene="speaking"] { --speaker-bottom:9%; --speaker-feather:91% }
+  .roadmap-layer[data-scene="community"] .painting-source { mask-image:linear-gradient(#000 91%,transparent) }
+  .roadmap-layer[data-scene="release"] .chapter-illustration { inset:0; width:100%; height:100%; mask:none }
+  .roadmap-art .release-window { bottom:5%; --shot-width:min(150%,98cqh) }
+  .roadmap-art .release-shot { mask-image:linear-gradient(#000 0 82%,transparent) }
+}
+@media (max-aspect-ratio:1/1) and (max-width:549px) and (max-height:740px) {
+  .chapter-destination .chapter-caption, .chapter-destination[data-scene="release"] .chapter-caption {
+    top:max(calc(5svh - var(--caption-lift,0px)),env(safe-area-inset-top));
+  }
+  .chapter-destination .chapter-line { margin-top:.5rem; line-height:1.37 }
+  .roadmap-art .release-window { --shot-width:min(125%,66cqh); bottom:1% }
+}
+@media (max-aspect-ratio:1/1) and (min-width:550px) {
+  .chapter-destination .chapter-caption, .chapter-destination[data-scene="release"] .chapter-caption {
+    left:47%; top:max(calc(9.5% - var(--caption-lift,0px)),env(safe-area-inset-top)); width:48%;
+  }
+  .chapter-destination[data-scene="release"] .chapter-caption { left:51%; width:44% }
+  .roadmap-art .release-window { --shot-width:min(96%,98cqh) }
+  .chapter-destination .chapter-caption::before {
+    inset:-15% -15% -12%; background:radial-gradient(ellipse closest-side,#201928ce 40%,transparent);
+  }
+}
+@media (orientation:landscape) and (max-height:650px) {
+  .chapter-destination .chapter-caption { top:auto; bottom:max(calc(1.6% + var(--caption-lift,0px)),env(safe-area-inset-bottom)); width:min(45%,38rem) }
+  .chapter-destination[data-scene="release"] .chapter-caption { top:57%; bottom:auto }
+  .chapter-destination .chapter-line { font-size:1rem; line-height:1.35; margin-top:.5rem }
+  .chapter-destination .chapter-action { margin-top:.15rem }
+}
+/* Keep the copy left of the bell tower, the workbench, and the seated group. */
+@media (orientation:landscape) {
+  .chapter-destination:is([data-scene="graduation"],[data-scene="building"],[data-scene="community"]) .chapter-caption {
+    left:5%; width:min(31%,30rem);
+  }
+}
+@media (orientation:landscape) and (min-height:651px) {
+  .chapter-destination[data-scene="graduation"] .chapter-caption { top:auto; bottom:calc(4% + var(--caption-lift)) }
+  .chapter-destination[data-scene="nyc"] .chapter-caption { top:64% }
+}
+@media (orientation:landscape) and (max-aspect-ratio:3/2) and (min-height:651px) {
+  .chapter-destination[data-scene="community"] .chapter-caption { left:4%; width:22%; top:auto; bottom:6% }
+  .chapter-destination[data-scene="nyc"] .chapter-caption { top:auto; bottom:8% }
+}
+.chapter-reflection {
+  margin:0; color:var(--ivory); text-align:center;
+  font:450 clamp(1.22rem,2.25vw,2rem)/1.35 var(--font-heading); letter-spacing:-.025em;
+}
+.reflection-clause { display:block }
+.reflection-clause > span { display:inline-block; max-width:100% }
+.journey > .chapter-reflection { max-width:48rem; margin-inline:auto; padding:1rem 1.5rem 3rem }
+.roadmap-art > .chapter-reflection {
+  position:absolute; z-index:4; left:50%; top:51%; transform:translate(-50%,-50%);
+  width:min(92%,46rem); text-shadow:0 2px 9px #160f23;
+}
+.reflection-transcript {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+.reflection-unwritten { visibility:hidden }
+.reflection-caret::before {
+  content:""; visibility:visible; border-inline-start:1px solid var(--gold); margin-inline-end:-1px;
+}
+.preview-end { padding:9vw; background:#f4edde; color:#202536; font-family:var(--font-sans) }
+.preview-end h2 { font:550 clamp(40px,5vw,80px)/1.05 var(--font-sans) }

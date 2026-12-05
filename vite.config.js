@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url';
-import { access, copyFile, mkdir } from 'node:fs/promises';
+import { access, copyFile, mkdir, readFile } from 'node:fs/promises';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
@@ -38,7 +38,14 @@ function sitesStaticAdapter() {
 }
 
 export default defineConfig({
-  plugins: [react(), sitesStaticAdapter()],
+  plugins: [react(), {
+    name: 'portfolio-opening',
+    async transformIndexHtml(html) {
+      const prototype = await readFile(new URL('./public/lanterns/index.html', import.meta.url), 'utf8');
+      const opening = prototype.split('<!-- story:start -->')[1].split('<!-- story:end -->')[0];
+      return html.replace('<!-- portfolio-opening -->', opening);
+    },
+  }, sitesStaticAdapter()],
   cacheDir: 'node_modules/.vite',
   build: {
     outDir: 'dist/client',

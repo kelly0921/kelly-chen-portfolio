@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <!-- Neutral gray holds the torso in place. Each field tapers to neutral at the elbow. -->
+  <defs>
+    <radialGradient id="far"><stop stop-color="#e47180"/><stop offset=".45" stop-color="#d97680"/><stop offset="1" stop-color="#808080"/></radialGradient>
+    <radialGradient id="near"><stop stop-color="#146480"/><stop offset=".45" stop-color="#226c80"/><stop offset="1" stop-color="#808080"/></radialGradient>
+  </defs>
+  <rect width="1536" height="1024" fill="#808080"/>
+  <ellipse cx="910" cy="420" rx="140" ry="250" fill="url(#far)"/>
+  <ellipse cx="1210" cy="400" rx="176" ry="305" fill="url(#near)"/>
+</svg>

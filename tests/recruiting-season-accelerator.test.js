@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { getSiteRoute, isAcceleratorRoute } from '../src/siteRouting.js';
+import { getSectionAnchor, getSiteRoute, isAcceleratorRoute } from '../src/siteRouting.js';
 
 const portfolioDataSourceUrl = new URL('../src/portfolioData.js', import.meta.url);
 const mainSourceUrl = new URL('../src/main.jsx', import.meta.url);
@@ -10,7 +10,7 @@ const stylesSourceUrl = new URL('../src/styles.css', import.meta.url);
 test('portfolio navigation stays focused on the main portfolio categories', async () => {
   const source = await readFile(portfolioDataSourceUrl, 'utf8');
 
-  assert.match(source, /label: 'Home', href: '#home'/);
+  assert.match(source, /label: 'Home', href: '#explore'/);
   assert.match(source, /label: 'Experience', href: '#experience'/);
   assert.match(source, /label: 'Projects', href: '#projects'/);
   assert.match(source, /label: 'Speaking', href: '#speaking'/);
@@ -35,6 +35,22 @@ test('homepage does not feature the recruiting accelerator program', async () =>
   assert.doesNotMatch(source, /chatgpt\.site/);
   assert.doesNotMatch(source, /href="\/recruiting-season-accelerator"/);
   assert.doesNotMatch(source, /id="mentorship"/);
+});
+
+test('chapter and section links resolve to their portfolio pages', () => {
+  for (const [anchor, route] of Object.entries({
+    'community-stop': 'home', explore: 'home', 'current-focus': 'home', 'portfolio-guide': 'home',
+    education: 'experience', career: 'experience',
+    'lehigh-loop': 'community', 'nyc-tech-hub': 'community', 'available-resources': 'content',
+    'community-mentoring': 'community', 'community-resources': 'community', 'community-2027': 'community', 'past-sessions': 'speaking',
+    'selected-writing': 'content',
+  })) {
+    assert.equal(getSiteRoute('/', '#' + anchor), route);
+    assert.equal(getSectionAnchor('#' + anchor), anchor);
+  }
+  assert.equal(getSectionAnchor('#community'), null);
+  assert.equal(getSiteRoute('/', '#speaking-recording'), 'speaking');
+  assert.equal(getSectionAnchor('#speaking-recording'), 'speaking-recording');
 });
 
 test('legacy portfolio program paths redirect away from the portfolio app', () => {

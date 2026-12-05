@@ -5,12 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Kelly Chen is a software engineer, fintech builder, and community storyteller building at the intersection of systems, stories, and access."
+      content="Kelly Chen is a software engineer and independent builder in New York. Explore her engineering work, independent products, talks, writing, and community projects."
     />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
-    <title>Kelly Chen | Systems, Stories, and Access</title>
+    <title>Kelly Chen | Software Engineer &amp; Independent Builder</title>
+    <link rel="stylesheet" href="/fonts/type.css" />
+    <link rel="stylesheet" href="/lanterns/story.css" />
+    <script>
+      function showPortfolioOpening() {
+        const storyStop = /^#(release|graduation|nyc|building|speaking|community)-stop$/.test(location.hash);
+        document.documentElement.classList.toggle('inner-route',
+          location.pathname !== '/' || !(storyStop || ['', '#home'].includes(location.hash)));
+      }
+      showPortfolioOpening();
+      addEventListener('hashchange', showPortfolioOpening);
+    </script>
+    <script defer src="/lanterns/scene.js"></script>
+    <script defer src="/lanterns/character-paint.js"></script>
+    <script defer src="/lanterns/chapter-motion.js"></script>
+    <script defer src="/lanterns/story.js"></script>
   </head>
   <body>
+    <!-- portfolio-opening -->
+    <noscript><main id="explore" class="preview-end"><h1>Kelly Chen</h1><p>I’m a software engineer and independent builder in New York. I work on private market securities at Bloomberg, build products of my own, and explore ways to bring people together.</p><nav aria-label="Portfolio links"><a href="/Kelly-Chen-Resume.pdf">Résumé</a><a href="https://github.com/kelly0921">Projects on GitHub</a><a href="https://www.linkedin.com/in/kellychen0921/">Contact Kelly on LinkedIn</a></nav></main></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,5 +1,5 @@
 export const navItems = [
-  { label: 'Home', href: '#home' },
+  { label: 'Home', href: '#explore' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Speaking', href: '#speaking' },
@@ -42,68 +42,55 @@ export const pillars = [
 
 export const currentFocusNotes = [
   {
-    type: 'Engineering',
-    title: 'Bloomberg fixed income systems',
-    description: 'Building production habits through private securities work and bringing that reliability lens into product decisions.',
-    note: 'C++, systems, financial infrastructure',
-    visual: {
-      kind: 'logo',
-      src: '/assets/company-bloomberg.png',
-      alt: 'Bloomberg logo',
-    },
+    title: 'Engineering at Bloomberg',
+    description: 'I write and maintain C++ software for private market securities.',
+    action: 'My role at Bloomberg',
+    href: '#career',
+    image: '/assets/company-bloomberg.png',
+    imageWidth: 40,
   },
   {
-    type: 'Building',
-    title: 'BeamCash QR payments',
-    description: 'Testing a mobile-first checkout flow for sellers who need buyers, donors, or supporters to pay without joining another app.',
-    note: 'Seller feedback and product validation',
-    visual: {
-      kind: 'phone',
-      src: '/assets/project-beamcash-buyer-checkout-mobile.png',
-      alt: 'BeamCash mobile buyer checkout',
-    },
+    title: 'Independent Projects',
+    description: 'I build prototypes to try out ideas in AI, payments, and everyday life.',
+    action: 'Explore my projects →',
+    href: '#projects',
+    screenshots: ['writeguard', 'beamcash-checkout', 'tandem'],
+    imageAlt: 'WriteGuard’s AI safety interface, BeamCash’s checkout, and Tandem’s dating quiz landing page.',
   },
   {
-    type: 'Resources',
-    title: 'ApplyFirst and conference tools',
-    description: 'Turning opportunity timing, conference strategy, and student access patterns into practical tools and resource bundles.',
-    note: 'Student access and timing signals',
-    visual: {
-      kind: 'desktop',
-      src: '/assets/project-applyfirst-programs-desktop.png',
-      alt: 'ApplyFirst opportunity directory screen',
-    },
+    title: 'Building a Community for 2027',
+    description: 'I’m exploring a community where people can learn together, grow in their careers, and open doors for one another.',
+    action: 'The idea for 2027',
+    href: '#community-2027',
+    image: '/assets/community/new-york-cafe-table.webp',
+    imageWidth: 74,
   },
 ];
 
 export const audiencePathways = [
   {
-    label: 'Engineering Work',
-    tone: 'blue',
-    title: 'Follow the technical thread',
-    description: 'Experience and case studies across fintech systems, AI workflows, and MVP architecture.',
-    href: '#experience',
+    title: 'Engineering & building',
+    artwork: '/assets/header-projects.webp',
+    focus: '84% 53%',
+    links: [{ label: 'Experience', href: '#experience' }, { label: 'Projects', href: '#projects' }],
   },
   {
-    label: 'Product / Beta',
-    tone: 'teal',
-    title: 'Try or evaluate a build',
-    description: 'BeamCash, ApplyFirst, SkanPay, WebPilot, and other product experiments shaped around real user friction.',
-    href: '#projects',
+    title: 'Speaking',
+    artwork: '/assets/header-speaking-wings.webp',
+    focus: '85% 49%',
+    links: [{ label: 'Talks & invitations', href: '#speaking' }],
   },
   {
-    label: 'Student Resources',
-    tone: 'gold',
-    title: 'Use the opportunity work',
-    description: 'ApplyFirst, conference planning resources, and practical guides for early-career decisions.',
-    href: '#content',
+    title: 'Content & collaborations',
+    artwork: '/assets/header-content-video.webp',
+    focus: '82% 52%',
+    links: [{ label: 'Editorial work & partnerships', href: '#content' }],
   },
   {
-    label: 'Speaking / Partners',
-    tone: 'indigo',
-    title: 'Bring the work into the room',
-    description: 'Talks, workshops, community programs, and partner-ready sessions around access and technical growth.',
-    href: '#speaking',
+    title: 'Community',
+    artwork: '/assets/header-community.webp',
+    focus: '84% 55%',
+    links: [{ label: 'Community work & what’s next', href: '#community' }],
   },
 ];
 
@@ -133,116 +120,71 @@ export const personalityNotes = [
 export const experiences = [
   {
     organization: 'Bloomberg',
-    logo: { text: 'B', label: 'Bloomberg', tone: 'blue', src: '/assets/company-bloomberg.png' },
+    logo: '/assets/company-bloomberg.png',
     role: 'Software Engineer',
     context: 'Fixed Income - Private Securities',
-    dates: 'Full-time',
-    dateRange: 'Jul 2025 - Present',
-    bullets: [
-      'Builds and maintains systems in the fixed income private securities space.',
-      'Works with C++ and systems design in a production engineering environment.',
-      'Applies financial technology context across data, reliability, and product-facing workflows.',
-    ],
-    skills: ['C++', 'Systems design', 'Fixed income', 'Private securities', 'Financial technology'],
-  },
-  {
-    organization: 'CodePath',
-    logo: { text: 'CP', label: 'CodePath', tone: 'teal', src: '/assets/company-codepath.png' },
-    role: 'Tech Fellow, Data Structures & Algorithms',
-    context: 'Coaching and mentoring',
-    dates: 'Fellowship',
-    dateRange: 'Sep 2024 - May 2025',
-    bullets: [
-      'Mentored students through technical problem-solving and interview-style preparation.',
-      'Helped make data structures and algorithms more approachable through coaching and explanation.',
-      'Practiced translating technical concepts into clear learning paths for peers.',
-    ],
-    skills: ['Data structures', 'Algorithms', 'Coaching', 'Mentoring', 'Technical communication'],
+    type: 'Full-time',
+    dates: 'Jul 2025 - Present',
+    location: 'New York, New York, United States · Hybrid',
+    skills: ['C++', 'Systems Design'],
   },
   {
     organization: 'Oracle',
-    logo: { text: 'OR', label: 'Oracle', tone: 'rose', src: '/assets/company-oracle.png' },
+    logo: '/assets/company-oracle.png',
     role: 'Software Engineer Intern',
-    context: 'Central Bank Digital Currency capstone project',
-    dates: 'Internship',
-    dateRange: 'Jan 2024 - Dec 2024',
-    bullets: [
-      'Explored engineering concepts around Central Bank Digital Currency systems.',
-      'Worked with blockchain-oriented technical and product constraints.',
-      'Built deeper context around financial infrastructure and emerging payment systems.',
+    context: 'Central Bank Digital Currency (CBDC) Capstone Project',
+    type: 'Academic capstone · Lehigh',
+    dates: 'Jan 2024 - Dec 2024',
+    contributions: [
+      'Developed a CBDC platform using Oracle Database Blockchain Tables, PL/SQL procedures, and REST APIs, facilitating a scalable and efficient digital currency management system that meets regulatory compliance and enhances transaction processing',
+      'Performed benchmarking and performance testing by creating diverse test profiles and stress tests, resulting in a 30% improvement in performance metrics following the implementation of sharding techniques',
     ],
-    skills: ['Blockchain', 'CBDC', 'Financial infrastructure', 'Product thinking'],
+    skills: ['Blockchain'],
   },
   {
     organization: 'JPMorgan Chase & Co.',
-    logo: { text: 'JPMC', label: 'JPMorgan Chase & Co.', tone: 'ink', src: '/assets/company-jpmc.png' },
+    logo: '/assets/company-jpmc.png',
     role: 'Software Engineer Intern',
-    context: 'Customer Interaction Utility',
-    dates: 'Internship',
-    dateRange: 'Jun 2024 - Aug 2024',
-    bullets: [
-      'Developed and implemented a self-service onboarding tool to automate the CIU onboarding event process, reducing risk and operational costs while cutting onboarding time from hours to minutes.',
-      'Built frontend, backend integration, and data management using React, Spring Boot, Cassandra, and Kafka.',
-      'Created a data processing pipeline that dynamically retrieves and validates topic metadata for improved system performance and reliability.',
-      'Used Apache Kafka for real-time data ingestion and user-defined configurations to improve throughput, producer-rate insight, and onboarding flexibility.',
+    context: 'Customer Interaction Utility (CIU)',
+    type: 'Internship',
+    dates: 'Jun 2024 - Aug 2024',
+    location: 'Jersey City, New Jersey, United States · Hybrid',
+    contributions: [
+      'Developed and implemented a self-service onboarding tool to automate the CIU onboarding event process, reducing risk and operational costs while accelerating time-to-market by cutting onboarding time from hours to mere minutes using React, Spring Boot, Cassandra, and Kafka technologies for frontend, backend integration, and data management',
+      'Created a data processing pipeline that dynamically retrieves and validates topic metadata, leading to improved system performance and reliability through enhanced throughput and producer rate insights by utilizing Apache Kafka for real-time data ingestion and incorporating user-defined configurations to optimize the onboarding experience',
     ],
-    skills: ['Spring Boot', 'React.js', 'Apache Kafka', 'Cassandra', 'Java', 'Data pipelines', 'Enterprise systems'],
+    skills: ['Spring Boot', 'React.js', 'Cassandra', 'Apache Kafka', 'Agile Methodologies', 'Jira', 'API Development'],
   },
   {
     organization: 'Visa',
-    logo: { text: 'VISA', label: 'Visa', tone: 'gold', src: '/assets/company-visa.png' },
-    role: 'Software Engineering Intern',
-    context: 'Global Billing Platform',
-    dates: 'Internship',
-    dateRange: 'May 2023 - Aug 2023',
-    bullets: [
-      'Implemented an approval workflow state machine connected to RESTful APIs with visualization using Spring Boot, Angular, MongoDB, and Swagger.',
-      'Enabled users to track the status of uploaded billing line objects and standardized workflow states.',
-      'Created a reusable Spring Boot library with an API for password encryption and decryption, facilitating code reuse across multiple team applications.',
-      'Collaborated in an Agile engineering environment.',
+    logo: '/assets/company-visa.png',
+    role: 'Software Engineer Intern',
+    type: 'Internship',
+    dates: 'May 2023 - Aug 2023',
+    location: 'Austin, Texas, United States · Hybrid',
+    contributions: [
+      'Implemented an approval workflow state machine connected to RESTful APIs with visualization using Spring Boot, Angular, MongoDB, and Swagger, enabling users to track the status of uploaded billing line objects and standardized workflow',
+      'Created a reusable Spring Boot library with an API for password encryption and decryption and facilitated code reuse across multiple team applications, enhancing efficiency and maintainability',
     ],
-    skills: ['Spring Boot', 'Angular', 'MongoDB', 'Swagger', 'REST APIs', 'Agile', 'Security'],
-  },
-  {
-    organization: 'MLH Fellowship',
-    logo: { text: 'MLH', label: 'MLH Fellowship', tone: 'indigo', src: '/assets/company-mlh.png' },
-    role: 'Production Engineering Fellow, Meta',
-    context: 'Production engineering and open source systems',
-    dates: 'Fellowship',
-    dateRange: 'Jun 2022 - Aug 2022',
-    bullets: [
-      'Completed 12 weeks of structured curriculum-based learning covering core Production Engineering topics, supplemented with events and workshops hosted by industry experts.',
-      'Created an open-source personal portfolio website template using Python, Flask, Jinja, MySQL, Nginx, and unittest.',
-      'Automated testing and deployment workflow using CI/CD.',
-      'Set up system and container monitoring, alerting, and visualization using Prometheus and Grafana.',
-    ],
-    skills: ['Python', 'Flask', 'MySQL', 'Nginx', 'CI/CD', 'Prometheus', 'Grafana'],
-  },
-  {
-    organization: 'Correlation One',
-    logo: { text: 'C1', label: 'Correlation One', tone: 'mint', src: '/assets/company-correlation-one.png' },
-    role: 'Data Science for All / Women Fellow',
-    context: 'NLP sentiment analysis project',
-    dates: 'Fellowship',
-    dateRange: 'Jun 2022 - Aug 2022',
-    bullets: [
-      'Selected for a project-based fellowship with 7 weeks of technical training, workshops, and mentorship for high-achieving women from over 8,000 applications with less than 5% acceptance rate.',
-      'Analyzed tweets using natural language processing to identify market sentiment toward Apple.',
-      'Built and compared logistic regression and k-nearest neighbors models to predict Apple stock price movement.',
-      'Presented findings through a collaborative data science workflow with other top PhDs.',
-    ],
-    skills: ['Data analysis', 'Data modeling', 'NLP', 'Logistic regression', 'KNN', 'Python'],
+    skills: ['Agile Methodologies', 'Spring Boot', 'MongoDB', 'Jira', 'API Development'],
   },
 ];
 
 export const projects = [
   {
+    slug: 'skanpay',
+    previewLabel: 'Redemption storyboard',
+    summarySteps: ['Choose a voucher', 'Scan at the register', 'Apply the balance'],
+    preview: 'Explore a single checkout where a merchant redeems eligible vouchers or gift credit before collecting the balance.',
+    previewAlt: 'SkanPay storyboard showing a voucher, a register QR code, and the redeemed balance.',
+    contribution: 'I co-founded SkanPay and researched the handoff at the register. Our storyboard follows one voucher from selection to redemption.',
+    availability: 'Public concept site',
     group: 'Startup Concept',
     title: 'SkanPay',
     mark: { text: 'SP', label: 'SkanPay', tone: 'teal' },
     status: 'Public concept site',
     description:
-      'A QR-based payment and coupon redemption concept focused on reducing checkout friction.',
+      'A checkout concept that brings payment and redemption into one handoff between shopper and merchant.',
     image: '/assets/project-skanpay-storyboard.png',
     imageAlt:
       'SkanPay storyboard showing rewards cash, merchant voucher redemption, register QR code, and voucher applied to the bill.',
@@ -251,16 +193,27 @@ export const projects = [
     user: 'Merchants and sellers who want checkout and redemption to feel like one flow.',
     role: 'Co-founder, product thinker, payment flow researcher, patent contributor.',
     learned: 'Reducing friction is not just a technical problem. It depends on user flow, trust, onboarding, and merchant behavior.',
-    proof: 'Product thinking across checkout systems, merchant onboarding, and fintech user experience.',
+    proof: 'The public concept site and voucher storyboard show the proposed handoff from redemption to payment.',
     tags: ['QR payments', 'Product strategy', 'Checkout', 'MVP', 'Fintech'],
   },
   {
     group: 'Experimental Infrastructure',
     title: 'WriteGuard',
+    slug: 'writeguard',
+    previewLabel: 'Protected operation',
+    quickLabel: 'Verification receipt',
+    quickContribution: 'I built this receipt to distinguish the checks run against a simulated provider from the checks outside that run.',
+    preview: 'When a refund times out, check whether it went through before deciding whether to retry.',
+    previewAlt: 'WriteGuard diagram showing a protected operation between an agent and a provider.',
+    contribution: 'I built the TypeScript guard and its verification checks. The refund simulation records what happened before the agent retries.',
+    quickImage: 'writeguard-receipt',
+    quickImageAlt: 'Verification receipt separating passed simulation checks from real-provider checks that were not run.',
+    storyFrame: { file: 'writeguard-comparison', label: 'Compare outcomes', alt: 'A simulated lost acknowledgement produces two effects with a blind retry and one with reconciliation.', caption: 'I tested the same lost acknowledgement both ways. The simulated provider recorded two effects with a blind retry and one when the guard checked first.' },
+    availability: 'Public source beta · simulated demo',
     mark: { src: '/assets/project-writeguard-mark.svg', label: 'WriteGuard protected operation mark', tone: 'teal' },
-    status: 'OpenAI Build Week MVP / external validation next',
+    status: 'Public source beta for evaluation',
     description:
-      'A TypeScript execution-safety layer for analyzing, approving, generating, verifying, and coordinating consequential AI-agent actions.',
+      'A TypeScript guard for backend and agent tools that need to recover safely when a payment or another consequential action has an uncertain outcome.',
     image: '/assets/project-writeguard-thumbnail.png',
     imageAlt: 'WriteGuard product thumbnail showing AI-agent execution safety, a protected action pipeline, and a guarded simulation result.',
     systemQuestion: 'How can agent teams trust consequential actions when the external provider outcome becomes uncertain?',
@@ -268,32 +221,25 @@ export const projects = [
     user: 'AI-agent, MCP, backend, platform, and reliability teams.',
     role: 'Founder, product architect, and founding engineer responsible for the product thesis, architecture, validation strategy, and evidence boundaries.',
     learned: 'AI can recommend safety policy, but trust depends on deterministic approval, generation, verification, durable execution memory, and honest evidence claims.',
-    proof: 'Build Week MVP with GPT-5.6 recommendation-only analysis, deterministic generation, verification receipts, packed simulated pilots, and credential-free Windows/Ubuntu evaluation.',
+    proof: 'The public demo uses a simulated provider. In a separate Stripe test-mode run, an unsafe retry issued two partial refunds. Checking the provider first reduced that to one verified refund.',
     tags: ['AI infrastructure', 'TypeScript', 'GPT-5.6', 'MCP', 'PostgreSQL'],
-  },
-  {
-    group: 'Experimental Infrastructure',
-    title: 'Ticket Assistant',
-    mark: { text: 'TA', label: 'Ticket Assistant', tone: 'teal' },
-    status: 'Private personal MVP',
-    description:
-      'A private TypeScript and Cloudflare workflow that coordinates movie and live-event discovery, labeled email signals, provider comparisons, and safe official-site handoffs.',
-    image: '/assets/project-ticket-assistant.svg',
-    imageFit: 'contain',
-    imageAlt: 'Ticket Assistant private workflow preview showing Movies, Live Events, Inbox, and official-site handoff layers with synthetic data.',
-    systemQuestion: 'How can ticket planning feel calmer without automating purchases or taking control away from the user?',
-    problem: 'Ticket planning spreads across showtimes, sale windows, email signals, and provider tabs.',
-    user: 'Private workflow now; pattern fits frequent moviegoers and event planners.',
-    role: 'End-to-end product designer and builder across workflow design, safety boundaries, TypeScript architecture, API integrations, encrypted storage, and private deployment.',
-    learned: 'The useful boundary was not maximum automation. It was automating attention, comparison, and preparation while preserving human control over sign-in, checkout, and payment.',
-    proof: 'Implemented a private Node.js/SQLite and Cloudflare Workers/D1 workflow with provider adapters, read-only Gmail signals, OAuth, Pub/Sub, scheduled reconciliation, encrypted sensitive data, notifications, and synthetic tests.',
-    tags: ['TypeScript', 'Cloudflare Workers', 'D1', 'Gmail API', 'Provider APIs'],
   },
   {
     group: 'Built and in Progress',
     title: 'BeamCash',
+    slug: 'beamcash',
+    previewLabel: 'Seller QR sign',
+    quickLabel: 'Buyer checkout',
+    quickContribution: 'I designed this buyer flow so someone can scan a seller’s sign, choose an amount, and continue to checkout without a BeamCash account.',
+    preview: 'Scan a seller’s QR code and pay without a BeamCash account or the seller’s payment app.',
+    previewAlt: 'A buyer scanning a BeamCash QR sign at a seller’s table.',
+    contribution: 'I built both sides of the checkout prototype. A seller puts out one QR sign, and a buyer scans it to choose an amount.',
+    quickImage: 'beamcash-checkout',
+    quickImageAlt: 'BeamCash buyer checkout prototype showing the demo seller, amount choices, and checkout button.',
+    storyFrame: { file: 'beamcash-confirmation', label: 'Review payment', alt: 'A prototype confirmation screen showing a performer, a ten-dollar amount and a payment method.', caption: 'I added a final check of the seller and amount. The prototype uses test payments.' },
+    availability: 'Working prototype · test payments',
     mark: { text: 'BC', label: 'BeamCash', tone: 'gold', src: '/assets/project-beamcash-icon.svg' },
-    status: 'Seller feedback wanted',
+    status: 'QR checkout prototype · Stripe test mode',
     description:
       'A mobile-first QR payment MVP that lets in-person sellers collect through one branded checkout without buyers joining another payment app.',
     image: '/assets/project-beamcash-mobile-seller-dashboard.png',
@@ -305,31 +251,53 @@ export const projects = [
     user: 'Vendors, performers, nonprofits, pop-ups, and donation groups.',
     role: 'Founder, product builder, mobile app developer, and payment UX designer.',
     learned: 'The strongest value is payment reach: buyers and donors should be able to pay without creating another account or matching the seller on the same app.',
-    proof: 'End-to-end mobile MVP work across seller setup, branded QR signage, buyer checkout, payment state, alerts, and Stripe-ready architecture.',
+    proof: 'The prototype connects seller setup and QR signage to a buyer checkout with Stripe test payments and a local mock fallback.',
     tags: ['React Native', 'Expo', 'TypeScript', 'Stripe', 'QR payments'],
   },
   {
     group: 'Built and in Progress',
     title: 'ApplyFirst',
+    slug: 'applyfirst',
+    previewLabel: 'Program directory',
+    quickLabel: 'Student preferences',
+    quickContribution: 'I built the preference filters so a student can choose their class year and the roles they want to follow.',
+    preview: 'Follow selective career-launch programs across cycles and get an alert when an official source confirms a relevant opening.',
+    previewAlt: 'ApplyFirst opportunity directory with program filters and shortlist actions.',
+    contribution: 'I designed the program records and built the directory. Students can filter by class year and save programs before applications open.',
+    quickImage: 'applyfirst-preferences',
+    quickImageAlt: 'ApplyFirst student preferences for class year and the roles a student wants to follow.',
+    storyFrame: { file: 'applyfirst-timing', label: 'Watch openings', alt: 'A directory of selective programs with different opening and deadline statuses.', caption: 'I built source checks that match verified openings and deadlines to saved preferences. This screen shows the timing signals used by the beta alert workflow.' },
+    availability: 'Private beta · waitlist open',
     mark: { text: 'AF', label: 'ApplyFirst', tone: 'indigo', src: '/assets/applyfirst-mark.svg' },
-    status: 'Beta testing with students',
+    status: 'Invite-code beta · public waitlist',
     description:
-      'An early-career opportunity system in private beta, built to help students discover, track, and prepare for high-signal programs before applications open.',
+      'A private beta that tracks selective career-launch programs across application cycles. Students set preferences once and receive matched opening and deadline alerts.',
     image: '/assets/project-applyfirst-programs-desktop.png',
     imageFit: 'contain',
     imageFrame: 'desktop',
     imageAlt: 'ApplyFirst programs page showing searchable opportunity records, filters, shortlist actions, and status labels.',
     systemQuestion: 'How can early-discovery programs become easier for students to find, track, and act on before the window closes?',
-    problem: 'High-signal programs are scattered, seasonal, and easy to find too late.',
+    problem: 'Selective programs often close before students discover them, and their dates change from one cycle to the next.',
     user: 'Early-career technical students tracking internships, fellowships, and prep programs.',
     role: 'Product strategist, frontend MVP builder, data-model designer, and opportunity systems researcher.',
     learned: 'A useful opportunity product is not just a list. It needs timing, eligibility, confidence, verification, and next-action guidance.',
-    proof: 'Built a standalone React/Vite MVP direction with searchable records, student preference filters, shortlist behavior, confidence labels, contribution flow, and alert-readiness framing.',
+    proof: 'I built the directory, saved preferences, and official-source checks for opening and deadline alerts. Résumé Coach and Conferences are separate development previews within ApplyFirst.',
     tags: ['React', 'Vite', 'Career tech', 'Data modeling', 'Product strategy'],
   },
   {
     group: 'Built and in Progress',
     title: 'Curio',
+    slug: 'curio',
+    previewLabel: 'Resource library',
+    preview: 'Turn saved videos and links into reusable research notes that trace each idea back to its source.',
+    previewImage: 'curio-library',
+    previewAlt: 'Curio’s mobile library with topic collections and saved research cards.',
+    quickImage: 'curio-resource',
+    quickImageAlt: 'A saved resource opened in Curio, with the source and researched material together.',
+    quickLabel: 'Read a resource',
+    quickContribution: 'I kept the original source with the research so a reader can check where a saved idea came from.',
+    contribution: 'I built the mobile saving flow and research pipeline. Each resource keeps its sources so I can revisit the evidence behind a saved idea.',
+    availability: 'Invite-only beta',
     mark: { text: 'Cu', label: 'Curio', tone: 'teal' },
     status: 'Invite-only private beta',
     description:
@@ -343,14 +311,24 @@ export const projects = [
     user: 'Mobile-first learners, curious generalists, and early adopters who save useful content across social platforms and the web.',
     role: 'Founder, product designer, and founding engineer across mobile UX, AI workflow, infrastructure, and private-beta scope.',
     learned: 'The real opportunity is not shorter summaries. It is preserving source shape, checking claims when it matters, and merging repeated saves into living resources.',
-    proof: 'Invite-only beta with Expo mobile screens, deployed Cloudflare processor, Supabase auth, D1/R2 persistence, cited research, search, For You synthesis, and 124 passing tests.',
+    proof: 'The invite-only app saves source material, cites research, and resurfaces related ideas. The current web beta uses Google sign-in with Better Auth and Cloudflare D1.',
     tags: ['Consumer AI', 'Expo', 'React Native', 'OpenAI', 'Cloudflare'],
   },
   {
     group: 'Built and in Progress',
     title: 'WebPilot',
+    slug: 'webpilot',
+    previewLabel: 'Client workspace',
+    preview: 'Review AI-generated website recommendations and turn the approved changes into an implementation plan.',
+    previewAlt: 'WebPilot workspace with a client brief, review steps, and reusable website context.',
+    quickImage: 'webpilot-delivery',
+    quickImageAlt: 'WebPilot delivery view with reviewed recommendations and package readiness.',
+    quickLabel: 'Review the handoff',
+    quickContribution: 'I built the delivery view so a consultant can check what is ready to share and what still needs a decision.',
+    contribution: 'I built the intake and review workflow. A consultant can edit AI suggestions and track client requests before handing over a plan.',
+    availability: 'Working prototype · paused',
     mark: { text: 'WP', label: 'WebPilot', tone: 'indigo', src: '/assets/project-webpilot-icon.svg' },
-    status: 'Prototype feedback wanted',
+    status: 'Local prototype · development paused',
     description:
       'An AI website operations dashboard that turns messy website feedback into a reviewed action plan consultants can actually deliver.',
     image: '/assets/project-webpilot-command-center.png',
@@ -367,8 +345,18 @@ export const projects = [
   {
     group: 'Startup Concept',
     title: 'Tandem',
+    slug: 'tandem',
+    previewLabel: 'Tandem landing page',
+    preview: 'Explore how different ambitions, routines, and plans for the future shape dating compatibility.',
+    previewAlt: 'Tandem landing page with the complementary ambition headline and two people talking across a table.',
+    quickImage: 'tandem-archetypes',
+    quickImageAlt: 'Tandem’s ambition archetypes with examples of different priorities and rhythms.',
+    quickLabel: 'Explore the archetypes',
+    quickContribution: 'I used archetypes to ask how different kinds of ambition might fit together. The public experiment ends with the quiz and waitlist.',
+    contribution: 'I designed the ambition archetypes and built the quiz and waitlist to learn which dating signals New Yorkers care about.',
+    availability: 'Public quiz and waitlist · development paused',
     mark: { src: '/assets/tandem-reference-mark-centered.png', label: 'Tandem Connected Intent mark', tone: 'rose' },
-    status: 'Live validation site',
+    status: 'Public quiz and waitlist · development paused',
     description:
       'A NYC dating experiment for ambitious singles in their 20s, testing whether ambition type, lifestyle rhythm, risk tolerance, and future direction can become meaningful dating signals.',
     image: '/assets/project-tandem-how-it-works-section.png',
@@ -379,12 +367,36 @@ export const projects = [
     user: 'Ambitious NYC singles ages 21-30 testing a more intentional match signal.',
     role: 'Product strategist, validation MVP builder, brand direction lead, and archetype-system designer.',
     learned: 'For consumer products, validation should test trust, emotional framing, and demand before building accounts, matching, chat, or app infrastructure.',
-    proof: 'Built a public landing page, Ambition Archetype quiz and waitlist flow, Typeform-ready integration path, local CSV/JSON export fallback, and lightweight analytics hooks.',
-    tags: ['Validation MVP', 'Landing page', 'Ambition archetypes', 'Typeform-ready', 'Consumer research'],
+    proof: 'The public site includes the Ambition Archetype quiz and waitlist. I wired up the Tally form, local CSV/JSON fallback, and events for quiz and waitlist activity.',
+    tags: ['Validation MVP', 'Landing page', 'Ambition archetypes', 'Tally', 'Consumer research'],
+  },
+  {
+    slug: 'commit', title: 'Commit', group: 'Group purchasing',
+    mark: { text: 'C', label: 'Commit', tone: 'gold' },
+    availability: 'Hackathon prototype · PayPal Sandbox',
+    preview: 'Match a group’s individual constraints, agree on one version of the terms, and authorize each share separately in PayPal Sandbox.',
+    previewLabel: 'Shared proposal',
+    previewAlt: 'Commit’s demo cabin quote lists the items and costs for four people.',
+    contribution: 'I built a group proposal that turns individual needs into an itemized agreement. This cabin quote uses fictional inventory.',
+    quickLabel: 'Personal share', quickImage: 'commit-acceptance',
+    quickImageAlt: 'A participant can see their own share, private maximum and acceptance checkbox.',
+    quickContribution: 'I separated accepting a share from approving a payment. Each person sees their own limits and the same itemized terms.',
+    storyFrame: { file: 'commit-accepted', label: 'Track consent', alt: 'Two of four demo participants have accepted the current agreement.', caption: 'I tied consent to the exact version of the proposal. The group can see who has accepted before a separate sandbox payment approval.' },
+    status: 'Submitted hackathon prototype · frozen for judging',
+    description: 'Commit compares options against each person’s constraints. Everyone accepts the same version of the proposal, then separately authorizes their own sandbox payment.',
+    image: '/assets/project-previews/large/commit.webp', imageFit: 'contain', imageFrame: 'phone',
+    imageAlt: 'An itemized quote in the Commit sandbox group purchase flow.',
+    problem: 'A group can agree on the outing and still disagree about price, rooms, or who pays for what.',
+    user: 'Groups comparing a shared purchase and merchants preparing an offer.',
+    role: 'I built the group agreement flow, deterministic ranking, and sandbox payment coordination.',
+    proof: 'The demo binds each acceptance to a versioned proposal. PayPal Sandbox exercises authorization separately from capture. The demo uses fictional inventory.',
+    learned: 'The agreement has to say exactly what each person accepted before the group can move forward.',
+    tags: ['TypeScript', 'SQLite', 'PayPal Sandbox'],
   },
 ];
 
 export const projectActions = {
+  Commit: { label: 'View the source', href: 'https://github.com/kelly0921/Commit', body: 'Explore the group purchase prototype and its documented sandbox boundaries.' },
   SkanPay: {
     body:
       'SkanPay has a public website for the QR payment and redemption concept. It is useful context for merchants, fintech builders, and people thinking about checkout friction.',
@@ -392,17 +404,19 @@ export const projectActions = {
     href: 'https://skanpay.us/',
   },
   BeamCash: {
+    previewLabel: 'Email about seller testing',
     body:
       'If you sell, perform, vend, collect donations, or run pop-ups in person, I am looking for feedback on a QR checkout buyers can use without matching your payment app.',
-    primaryLabel: 'Try BeamCash as a Seller',
+    primaryLabel: 'Ask about seller testing',
     primaryHref: 'mailto:kellychenmeiyi@gmail.com?subject=I%20want%20to%20try%20BeamCash',
     secondaryLabel: 'Learn More',
     secondaryHref: '#beamcash',
   },
   WebPilot: {
+    previewLabel: 'Discuss the prototype',
     body:
       'If your nonprofit, local business, or community organization has scattered website feedback, WebPilot is built to turn it into a reviewed revamp plan.',
-    primaryLabel: 'Ask About a Website Revamp',
+    primaryLabel: 'Discuss the WebPilot prototype',
     primaryHref: 'mailto:kellychenmeiyi@gmail.com?subject=Website%20revamp%20with%20WebPilot',
     secondaryLabel: 'Learn More',
     secondaryHref: '#webpilot',
@@ -412,24 +426,27 @@ export const projectActions = {
       'WriteGuard is a Build Week MVP for teams evaluating AI-agent workflows that perform consequential external actions. It is ready for external evaluation, not production-certified.',
     primaryLabel: 'Evaluate WriteGuard',
     primaryHref: 'mailto:kellychenmeiyi@gmail.com?subject=WriteGuard%20external%20evaluation',
-    secondaryLabel: 'View Case Study',
-    secondaryHref: '#writeguard',
+    secondaryLabel: 'View the public source',
+    secondaryHref: 'https://github.com/kelly0921/writeguard',
   },
   Tandem: {
+    previewLabel: 'Visit the quiz and waitlist',
     body:
       'Tandem is live as a validation site with a landing page, Ambition Archetype quiz, and waitlist flow for ambitious NYC singles. It is not a full dating app yet.',
     primaryLabel: 'Join Tandem Waitlist',
     primaryHref: 'https://tandem-dating.pages.dev/tandem/',
   },
   ApplyFirst: {
+    previewLabel: 'Join the waitlist',
     body:
-      'ApplyFirst is in beta testing while I validate which opportunity signals, alerts, and student resource views are actually useful with real students.',
+      'Explore the program directory or join the waitlist for private-beta preferences and alerts.',
     primaryLabel: 'Join ApplyFirst Waitlist',
-    primaryHref: 'https://applyfirst-careers.pages.dev/',
+    primaryHref: 'https://applyfirst-careers.pages.dev/#waitlist',
     secondaryLabel: 'View Product Details',
     secondaryHref: '#applyfirst',
   },
   Curio: {
+    previewLabel: 'Ask about the private beta',
     body:
       'Curio is an invite-only private beta. The public portfolio surface is the case study, not the protected processor or an App Store release.',
     primaryLabel: 'View Case Study',
@@ -444,7 +461,7 @@ export const writeGuardCaseStudy = {
   title: 'Execution Safety for Consequential AI Actions',
   subtitle:
     'A TypeScript developer-infrastructure layer that helps agent teams turn consequential MCP tools into explicitly approved, deterministically generated, and independently verified integrations.',
-  status: 'OpenAI Build Week MVP / private repository / external validation next',
+  status: 'Public source beta · sandbox evaluation',
   role: 'Founder, product architect, and founding engineer',
   stack: ['TypeScript', 'Node.js', 'GPT-5.6', 'OpenAI Responses API', 'MCP TypeScript SDK', 'PostgreSQL', 'Zod', 'Vitest'],
   valuePitch: {
@@ -545,7 +562,7 @@ export const writeGuardCaseStudy = {
     'GPT-5.6 stays in recommendation-only design-time analysis; generation and runtime make zero OpenAI calls.',
     'PostgreSQL-backed state coordinates retries, concurrency, UNKNOWN outcomes, reconciliation, receipts, and redacted tracing.',
     'Packed refund and email pilots run without API keys, provider keys, PostgreSQL, Docker, or workspace-only imports.',
-    'Evidence includes 172 unit tests, 20 integration tests, generated failure scenarios, adapter scenarios, packed-pilot tests, and a 9-of-9 sanitized GPT-5.6 analyzer check.',
+    'The August public beta passed 173 unit tests and 20 integration tests. A separate Stripe test-mode run produced two partial refunds with an unsafe retry and one verified refund with the guard.',
     'Current refund evidence is simulated. Stripe MCP refund and Stripe Link CLI test-mode pilots are planned provider-specific integrations, not current production claims.',
   ],
   heroImage: {
@@ -575,7 +592,7 @@ export const writeGuardCaseStudy = {
       title: 'Verification Receipt',
       src: '/assets/project-writeguard-verification-receipt.png',
       alt: 'WriteGuard verification receipt showing passed evidence, limitations, and not-run real-provider checks.',
-      caption: 'The receipt keeps evidence precise by separating simulated behavior, passed checks, limitations, and real-provider work that is still not run.',
+      caption: 'This receipt records the simulated checks and identifies which provider checks were outside this run.',
       fit: 'contain',
       kind: 'diagram',
     },
@@ -698,10 +715,9 @@ export const writeGuardCaseStudy = {
     'A green check is only useful when it says what actually passed, what was simulated, what has limitations, and what has not been run.',
   ],
   nextSteps: [
-    'Resolve the current @hono/node-server dependency advisory and rerun the pilot-readiness workflow after the patched dependency path is available.',
+    'Verify the intended package namespace before registry distribution. The public source and evaluation instructions are available on GitHub.',
     'Validate onboarding with unaffiliated agent and backend developers instead of treating automated command runtime as customer onboarding time.',
-    'Run the planned Stripe MCP refund and Stripe Link CLI purchase test-mode pilots with freshly supplied credentials before claiming real-provider readiness.',
-    'Decide whether the public card should prioritize case-study reading, demo watching, or evaluator recruitment after external feedback.',
+    'Extend sandbox evaluation beyond the verified Stripe test-mode refund scenario to other operations and failure patterns.',
   ],
   ctaTitle: 'Interested in Evaluating WriteGuard?',
   ctaBody:
@@ -715,9 +731,9 @@ export const beamCashCaseStudy = {
   title: 'QR Payments for Sellers',
   subtitle:
     'A mobile-first MVP for sellers, performers, vendors, and donation-based groups accepting in-person payments.',
-  status: 'In-progress local MVP',
+  status: 'Working checkout prototype · test payments',
   role: 'Founder, product builder, mobile app developer, and payment UX designer',
-  stack: ['React Native', 'Expo', 'TypeScript', 'Expo Router', 'Stripe-ready architecture', 'QR generation', 'Express backend'],
+  stack: ['React Native', 'Expo', 'TypeScript', 'Stripe test mode', 'QR generation', 'Express', 'SQLite'],
   heroImage: {
     title: 'Seller Dashboard',
     src: '/assets/project-beamcash-mobile-seller-dashboard.png',
@@ -771,7 +787,7 @@ export const beamCashCaseStudy = {
     ],
   },
   overview:
-    'I built BeamCash around a small but common moment: someone is ready to pay, but the seller and buyer are not on the same payment app. The product tests whether one public QR checkout can let anyone scan, choose an amount, and pay without creating another account.',
+    'A buyer is standing at a market stall, ready to pay. Asking them to download the seller’s app can end the sale. I built the prototype around what someone can do from their phone’s browser.',
   overviewEyebrow: 'Why I Built This',
   overviewTitle: 'Let Anyone Pay from One QR',
   problem:
@@ -783,7 +799,7 @@ export const beamCashCaseStudy = {
     'Dashboard for balance, recent activity, QR access, and payout readiness.',
     'Mode-aware QR signage that changes language by seller type: pay, tip, or give.',
     'Buyer checkout with seller identity, preset/custom amounts, and confirmation.',
-    'MVP payment architecture with mock services and a path toward Stripe integration.',
+    'Express and SQLite backend with Stripe test-mode checkout and a local mock fallback.',
   ],
   buildLabels: ['Seller Setup', 'Dashboard', 'QR Signage', 'Buyer Checkout', 'Payment Architecture'],
   buildSummary:
@@ -805,14 +821,14 @@ export const beamCashCaseStudy = {
       text: 'The product should feel like a simple BeamCash checkout while a payment processor handles the secure transaction and payout infrastructure underneath.',
     },
     {
-      title: 'Mock Now, Real Payments Later',
-      text: 'The MVP keeps test payments and mock services available while preserving a path toward PaymentSheet, Connect onboarding, hosted checkout URLs, and production storage.',
+      title: 'Testing the Payment Flow',
+      text: 'Stripe test mode exercises PaymentSheet and web checkout. Mock services support local development without provider credentials.',
     },
   ],
   technicalHighlights: [
     'Expo Router mobile app structure with TypeScript models for merchants, payments, payouts, and notifications.',
     'QR generation and public checkout-link direction for printable or shareable seller signage.',
-    'Buyer checkout state and amount selection flow designed around future Stripe PaymentSheet integration.',
+    'Buyer amount selection feeds Stripe PaymentSheet on mobile and Stripe Elements on the web in test mode.',
     'Backend setup and local persistence layer for MVP development without requiring production hosting too early.',
     'Payment alerts settings for future push and voice notification concepts.',
   ],
@@ -972,23 +988,28 @@ export const beamCashCaseStudy = {
     'A payment MVP needs clean boundaries between test flows, future processor integrations, payout readiness, and legal production requirements.',
   ],
   nextSteps: [
-    'Decide whether BeamCash should be framed publicly as a solo project, startup concept, or launch-ready product direction.',
+    'Test whether sellers can explain the checkout to a new customer from the printed sign alone.',
     'Add production hosting, authentication, public checkout URLs, image storage, and real Stripe configuration when ready.',
     'Test the flow with real sellers, performers, and donation groups to validate whether accountless checkout increases completed payments.',
   ],
   ctaTitle: 'Want to Try BeamCash?',
   ctaBody:
     'I am looking for sellers, vendors, performers, local groups, nonprofits, and donation-based teams who want to try or give feedback on an accountless QR checkout flow.',
-  ctaLabel: 'I Want to Try BeamCash',
+  ctaLabel: 'Ask about seller testing',
   ctaHref: 'mailto:kellychenmeiyi@gmail.com?subject=I%20want%20to%20try%20BeamCash',
 };
 
 export const applyFirstCaseStudy = {
   eyebrow: 'ApplyFirst',
+  developmentPreviews: [
+    { title: 'Résumé Coach', stage: 'Development preview', text: 'Review comments beside a résumé, accept individual edits, and export a revised PDF or Word document.' },
+    { title: 'Conferences', stage: 'Private staging', text: 'Compare conferences, decide whether to attend, and save a field plan for preparation and follow-up.' },
+  ],
+  previewEvidence: { src: '/assets/project-applyfirst-resume-coach.webp', alt: 'The Résumé Coach development screen anchors a comment to a specific bullet on a fictional student résumé.' },
   title: 'Early-Career Opportunity System',
   subtitle:
     'A private-beta app that helps students discover, track, and prepare for high-signal programs before applications open.',
-  status: 'Beta testing with students',
+  status: 'Private beta · public waitlist',
   role: 'Product strategist, frontend MVP builder, data-model designer, and opportunity systems researcher',
   stack: ['React', 'Vite', 'Opportunity data model', 'Search and filters', 'Shortlist workflows', 'Beta validation'],
   heroImage: {
@@ -1045,7 +1066,7 @@ export const applyFirstCaseStudy = {
     ],
   },
   overview:
-    'I built ApplyFirst from the pattern that high-value early programs are not always hard because students lack ambition. They are hard because students discover them too late, miss the timing, or do not know which opportunities fit their stage.',
+    'A student can discover a program just after its deadline. I wanted them to be able to follow it into the next cycle and hear when the application actually reopened.',
   overviewEyebrow: 'Why I Built This',
   overviewTitle: 'Turn scattered links into a watch system',
   problem:
@@ -1057,7 +1078,7 @@ export const applyFirstCaseStudy = {
     'Student preference flow for class year, career direction, interests, and opportunity needs.',
     'Saved-program behavior for opportunities that need monitoring or preparation.',
     'Contribution flow for missing or stale records so the library can improve with user feedback.',
-    'Beta framing around confidence, verification, and alert-readiness before broader notifications.',
+    'Official-source checks and matched opening and deadline alerts. Uncertain changes can be held for review.',
   ],
   buildLabels: ['Opportunity Library', 'Student Preferences', 'Saved Programs', 'Contribution Flow', 'Signal Model'],
   buildSummary:
@@ -1158,14 +1179,14 @@ export const applyFirstCaseStudy = {
   ],
   nextSteps: [
     'Use beta feedback to identify which opportunity categories and signals students actually trust.',
-    'Expand the data foundation with recurring programs, communities, scholarships, conference resources, and prep pathways.',
-    'Add notification or monitoring features only after the watchlist and verification workflow prove useful.',
+    'Review the résumé and conference previews with students before broader access.',
+    'Evaluate whether matched opening and deadline alerts help students take action in time.',
   ],
   ctaTitle: 'Want to Test ApplyFirst?',
   ctaBody:
-    'ApplyFirst is in beta testing while I validate which opportunity signals, filters, and student resource views actually help students prepare earlier.',
+    'The directory covers selective early-career programs. Students can join the waitlist for matched opening and deadline alerts.',
   ctaLabel: 'Join ApplyFirst Waitlist',
-  ctaHref: 'https://applyfirst-careers.pages.dev/',
+  ctaHref: 'https://applyfirst-careers.pages.dev/#waitlist',
 };
 
 export const curioCaseStudy = {
@@ -1184,7 +1205,7 @@ export const curioCaseStudy = {
     'Cloudflare Workers',
     'D1',
     'R2',
-    'Supabase Auth',
+    'Better Auth',
   ],
   heroImage: {
     title: 'Resource Library',
@@ -1253,7 +1274,7 @@ export const curioCaseStudy = {
     'Researched learning resources that separate what the creator said from what Curio added through cited research.',
     'Living resource library that merges related saves into guides, glossaries, playbooks, and watchlists with source provenance.',
     'Meaning-oriented search and For You synthesis across resources, entries, research, transcripts, entities, and visible source text.',
-    'Invite-only private-beta foundation with Supabase passwordless auth, Cloudflare D1 persistence, R2 media storage, and server-only credentials.',
+    'Invite-only web beta with Google sign-in through Better Auth and user-scoped persistence in Cloudflare D1.',
   ],
   buildLabels: ['Capture', 'Extraction', 'Research', 'Library', 'Retrieval', 'Private Beta'],
   buildSummary:
@@ -1282,8 +1303,8 @@ export const curioCaseStudy = {
   technicalHighlights: [
     'Expo and React Native mobile client with one-field capture, deep linking, secure sessions, sharing support, and static web preview.',
     'Next.js processing API on Cloudflare Workers with OpenAI-powered transcription, structured extraction, cited research, and answer generation.',
-    'Cloudflare D1 and R2 persist user-scoped resources, source evidence, visual covers, and media artifacts behind Supabase identity.',
-    'Zod validation, Vitest, Node tests, ESLint, and TypeScript support 124 passing automated tests across processor and mobile behavior.',
+    'Cloudflare D1 and R2 persist resources, source evidence, covers, and media. The current web beta ties libraries to invited users through Better Auth.',
+    'TypeScript, validation, and automated tests cover processor and client behavior.',
   ],
   technicalEyebrow: 'Technical Signal',
   technicalTitle: 'AI Knowledge Pipeline',
@@ -1423,12 +1444,12 @@ export const curioCaseStudy = {
   ],
   nextSteps: [
     'Validate native share-target behavior on current physical iOS and Android devices. Curio already has release profiles, but share behavior needs device-level checks.',
-    'Add public-launch requirements such as privacy policy, export, deletion, crash reporting, final store metadata, and support flows.',
+    'Review export, deletion, support, and crash reporting before a broader release.',
     'Move long media processing toward signed uploads, queued jobs, retries, idempotency, and rate limits before broader public use.',
   ],
   ctaTitle: 'Interested in Curio?',
   ctaBody:
-    'Curio is currently an invite-only private beta. I am not linking a public processor or claiming an official social Saved-folder integration, but I am open to thoughtful product and beta conversations.',
+    'I’d like to hear what you save, what gets lost, and what would make those notes worth coming back to. Curio is in invite-only beta.',
   ctaLabel: 'Discuss Curio Beta',
   ctaHref: 'mailto:kellychenmeiyi@gmail.com?subject=Curio%20private%20beta',
 };
@@ -1438,7 +1459,7 @@ export const webPilotCaseStudy = {
   title: 'AI Website Operations Platform',
   subtitle:
     'A local MVP that helps consultants turn messy website audits, client notes, and page content into structured recommendations, client-ready delivery, and implementation work.',
-  status: 'Local MVP / active prototype',
+  status: 'Working local prototype · development paused',
   role: 'Product strategist, full-stack builder, AI workflow designer, and local MVP validator',
   stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js API routes', 'OpenAI API', 'Google PageSpeed Insights', 'Local JSON storage'],
   valuePitch: {
@@ -1654,9 +1675,9 @@ export const webPilotCaseStudy = {
     'Add hosted storage, authentication, and stronger automated tests.',
     'Explore a customer-facing portal after the internal operator workflow is proven.',
   ],
-  ctaTitle: 'Need a Website Revamp?',
+  ctaTitle: 'Discuss the WebPilot prototype',
   ctaBody:
-    'I am looking for nonprofits, local businesses, and community organizations that want help turning a messy website into a clearer audit, content plan, and implementation roadmap.',
+    'Development is paused. If you review websites for clients, I’d be interested in how you decide which recommendations are ready to implement.',
   ctaLabel: 'Ask About WebPilot',
   ctaHref: 'mailto:kellychenmeiyi@gmail.com?subject=Website%20revamp%20with%20WebPilot',
 };
@@ -1666,9 +1687,9 @@ export const tandemCaseStudy = {
   title: 'Tandem - Dating for Complementary Ambition',
   subtitle:
     'An early-stage NYC dating experiment for ambitious singles in their 20s who care about lifestyle, ambition, and future direction.',
-  status: 'Early validation MVP',
+  status: 'Public quiz and waitlist · development paused',
   role: 'Product strategist, validation MVP builder, brand direction lead, and archetype-system designer',
-  stack: ['Product strategy', 'Landing page', 'Ambition Archetype quiz', 'Typeform-ready flow', 'Local CSV/JSON export', 'Analytics hooks'],
+  stack: ['Product strategy', 'Landing page', 'Ambition Archetype quiz', 'Tally form', 'Local CSV/JSON export', 'Analytics hooks'],
   overview:
     'Tandem is a validation-first NYC dating experiment for ambitious singles ages 21-30. The live first version is a public landing page, Ambition Archetype quiz, and waitlist flow designed to test whether ambition and life-direction compatibility can become a meaningful dating signal.',
   overviewTitle: 'A Dating Experiment Built Around Direction',
@@ -1680,7 +1701,7 @@ export const tandemCaseStudy = {
   whatIBuilt: [
     'Built a public landing page that explains the thesis, status, and quiz call to action.',
     'Developed the Ambition Archetype quiz and waitlist flow to test compatibility around career mode, risk, lifestyle, and partner energy.',
-    'Prepared the quiz flow for a Typeform-style result experience, while keeping a local CSV and JSON export fallback for early testing.',
+    'I connected the Tally flow and built a local fallback that calculates an archetype and can export test submissions as CSV or JSON.',
     'Instrumented lightweight analytics hooks around landing views, CTA clicks, quiz starts, waitlist completion, mixer interest, and export events.',
     'Kept the MVP intentionally scoped to landing page, quiz, and waitlist only, avoiding premature app features.',
   ],
@@ -1742,27 +1763,36 @@ export const tandemCaseStudy = {
   technicalTitle: 'Lightweight MVP Funnel',
   technicalHighlights: [
     'Public landing page explains the thesis, audience, and transparent early-validation status.',
-    'Typeform-ready quiz direction supports a one-question-at-a-time personality-test rhythm and result reveal.',
+    'The fallback scores answers against the ambition archetypes and reveals the result after submission.',
     'Local fallback form stores submissions in the visitor browser and supports CSV/JSON export.',
     'Analytics events track landing views, CTA clicks, quiz intent, waitlist completion, mixer interest, and exports.',
     'Validation target is 100 qualified NYC singles ages 21-30 completing the quiz and joining the waitlist.',
   ],
   lessons: [
-    'A cultural insight becomes stronger when it is translated into a testable product hypothesis.',
+    'I chose questions about time and priorities so two people who both call themselves ambitious could describe what that means in daily life.',
     'Early consumer validation should measure trust, intent, and qualified demand before product complexity increases.',
-    'Dating products need emotional clarity and safety; the brand cannot feel like finance, networking, or fake startup hype.',
+    'I wanted the quiz to feel like a conversation about everyday life. The way I phrased a question mattered as much as the choices I offered.',
   ],
   nextSteps: [
-    'Build the Typeform quiz and archetype result pages using the final question structure.',
+    'Review how people interpret their quiz results before developing any matching features.',
     'Replace or generalize the earlier Tally configuration before sending broader public traffic.',
     'Add a real analytics provider such as Plausible, Google Analytics, or Google Tag Manager.',
     'Add Open Graph preview metadata and complete one final mobile polish pass before wider sharing.',
   ],
   ctaTitle: 'Join the Tandem Waitlist',
   ctaBody:
-    'Tandem is live as an early validation MVP. The current goal is to learn whether ambitious NYC singles ages 21-30 want a dating experience built around lifestyle, ambition, and future direction.',
+    'Tandem is live as an early validation MVP. Development is paused. The quiz and waitlist remain available to New Yorkers exploring how ambition fits into a relationship.',
   ctaLabel: 'Join the Tandem Waitlist',
   ctaHref: 'https://tandem-dating.pages.dev/tandem/',
+};
+
+export const projectStudies = {
+  beamcash: beamCashCaseStudy,
+  applyfirst: applyFirstCaseStudy,
+  writeguard: writeGuardCaseStudy,
+  curio: curioCaseStudy,
+  webpilot: webPilotCaseStudy,
+  tandem: tandemCaseStudy,
 };
 
 export const speakingEvents = [
@@ -1776,7 +1806,7 @@ export const speakingEvents = [
     date: 'April 10-11, 2026',
     format: '60-minute in-person workshop-style talk',
     location: 'Hilton Albany, Albany, NY',
-    image: '/assets/speaking-nycwic-2026.jpg',
+    image: '/assets/speaking/albany.webp',
     imageAlt: 'Kelly Chen speaking at NYCWiC with her presentation projected on screen.',
     description:
       'An in-person workshop version of the talk, built around reflection, discussion, and practical career-leverage exercises.',
@@ -1792,8 +1822,10 @@ export const speakingEvents = [
     date: 'May 14, 2026',
     format: '20-minute virtual talk during the Career Growth Summit',
     location: 'Virtual-first global conference',
-    image: '/assets/speaking-womentech-global-2026.jpg',
+    image: '/assets/speaking/virtual.webp',
     imageAlt: 'Women in Tech Global Conference 2026 speaker graphic for Kelly Chen.',
+    sessionTitle: 'When Doing Everything Right Stops Working',
+    recording: 'https://www.youtube.com/watch?v=ZQ8gdJjDuUk',
     description:
       'A concise virtual version focused on turning effort into visible growth, stronger positioning, and more durable career momentum.',
     href: 'https://www.womentech.net/women-tech-conference',
@@ -1817,160 +1849,102 @@ export const speakingEvents = [
 
 export const speakingMoments = [
   {
-    src: '/assets/speaking-conferences-careers-presenting.jpg',
+    src: '/assets/speaking/workshop.webp',
     alt: 'Kelly Chen presenting From Conferences to Careers in a lecture room.',
     caption: 'Presenting From Conferences to Careers, a student-focused session on networking and career leverage.',
   },
   {
-    src: '/assets/speaking-conferences-careers-room.jpg',
+    src: '/assets/speaking/room.webp',
     alt: "Audience attending Kelly Chen's From Conferences to Careers presentation.",
     caption: 'A wider room view from the session, showing the audience and workshop setup.',
   },
 ];
 
-export const communityResources = [
-  {
-    title: 'Conference Access Starter Pack',
-    status: 'Access',
-    description:
-      'A practical guide for finding women-in-tech conferences, funding, travel support, and application timelines.',
-  },
-  {
-    title: 'Student Opportunity Tracker',
-    status: 'Organization',
-    description:
-      'A simple tracker for fellowships, conferences, scholarships, programs, deadlines, and follow-up steps.',
-  },
-  {
-    title: 'Women-in-Tech Funding Guide',
-    status: 'Funding',
-    description:
-      'A curated resource around sponsorship, travel grants, campus funding, and outreach scripts for students.',
-  },
-];
 
 export const availableTopics = [
   {
-    title: 'Women in Tech & Student Access',
-    icon: 'access',
-    description: 'Conference pathways, student communities, sponsorship access, and making technical spaces easier to enter.',
-    outcome: 'Clearer routes into rooms that usually feel hard to navigate.',
+    title: 'Career Growth & Navigating Change',
+    icon: 'career-signpost.webp',
+    description: 'How to weigh a career move and decide which skills to develop as AI changes the work.',
   },
   {
-    title: 'Early-Career Engineering',
-    icon: 'engineering',
-    description: 'Internship lessons, technical growth, mentoring, interview preparation, and learning how to explain systems clearly.',
-    outcome: 'A practical way to turn experience into signal and confidence.',
+    title: 'AI & the Future of Engineering',
+    icon: 'engineering-gripper.webp',
+    description: 'What building agents taught me about choosing tools, reviewing their output, and knowing when an engineer should step in.',
   },
   {
-    title: 'Fintech, Product & Payments',
-    icon: 'fintech',
-    description: 'Financial infrastructure, payment friction, QR payment concepts, product thinking, and customer-facing systems.',
-    outcome: 'How to spot product friction and reason through system tradeoffs.',
+    title: 'Product Building & Entrepreneurship',
+    icon: 'product-sketch.webp',
+    description: 'How I turn a problem I notice into a prototype and decide which product and business assumptions to test first.',
   },
   {
-    title: 'AI-Assisted Building',
-    icon: 'ai',
-    description: 'Using AI tools to prototype workflows, organize ideas, review output, and turn rough concepts into usable products.',
-    outcome: 'A more reviewable way to use AI without losing product judgment.',
+    title: 'Community & Creating Opportunities',
+    icon: 'community-table.webp',
+    description: 'How a first conference trip, a board mentor, or a new professional circle can open up a path someone hadn’t considered.',
   },
 ];
 
-export const communityMoments = [
+export const communityExperiences = [
   {
-    src: '/assets/community-summer-hub-group.jpg',
-    alt: 'Group photo from a Rewriting the Code NYC Summer Tech Hub event.',
+    name: 'Different Paths',
+    lead: 'Similar beginnings. Different decisions.',
+    description: 'Compare the choices people made at similar career crossroads and what each path cost or made possible.',
+    image: '/assets/speaking/albany.webp',
+    alt: 'Kelly at a lectern beside her career workshop slides.',
+    credit: 'ACM NYCWiC · 2026',
+    focus: '35% 57%',
   },
   {
-    src: '/assets/community-summer-hub-room.jpg',
-    alt: 'Attendees gathered in a room during a NYC Summer Tech Hub event.',
+    name: 'Learn & Build',
+    lead: 'Learn beyond your day job.',
+    description: 'Try an AI tool, work through a system design question, or compare how an emerging technology works in practice.',
+    image: '/assets/speaking/room.webp',
+    alt: 'Students attending Kelly’s From Conferences to Careers workshop at Lehigh.',
+    credit: 'From Conferences to Careers · Lehigh',
+    focus: '50% 55%',
   },
   {
-    src: '/assets/community-summer-hub-hosted-room.jpg',
-    alt: 'RTC NYC Summer Tech Hub attendees gathered around a conference table during a hosted event.',
-  },
-  {
-    src: '/assets/community-summer-hub-facilitation.jpg',
-    alt: 'Students gathered around a table during a Rewriting the Code board game night organized by Kelly Chen.',
-  },
-];
-
-export const communityConferenceMoments = [
-  {
-    src: '/assets/community-conference-campus-workshop.jpg',
-    alt: 'Students gathered after a From Conferences to Careers campus workshop.',
-    label: 'Campus Workshop',
-  },
-  {
-    src: '/assets/community-conference-anitab.jpg',
-    alt: 'Kelly Chen with students at an AnitaB.org conference space.',
-    label: 'GHC 2024',
-  },
-  {
-    src: '/assets/community-conference-cohort.jpg',
-    alt: 'Large student conference cohort gathered outdoors in a city setting.',
-    label: 'Forté C2B NYC 2024 Attendees',
-  },
-  {
-    src: '/assets/community-conference-leadership.jpg',
-    alt: 'Student group at the National Campus to Business Leadership Conference.',
-    label: 'Lehigh at Forté C2B NYC 2024',
+    name: 'After Hours',
+    lead: 'Everyone knows someone. Nobody knows everyone.',
+    description: 'Meet people across industries through the interests and projects they pursue after work.',
+    image: '/assets/community/summer-hub-hosted-room.webp',
+    alt: 'Attendees gathered around a shared table at a meetup Kelly helped organize.',
+    credit: 'NYC Summer Tech Hub · 2024',
+    focus: '52% 48%',
   },
 ];
 
-export const communityWork = [
+export const communityStories = [
   {
-    title: 'Girls Who Code College Loop at Lehigh',
-    type: 'Past leadership',
-    role: 'Founder & President',
-    timeframe: 'Apr 2024 - May 2025',
-    scale: '70+ members',
-    summary:
-      'Founded and led the Girls Who Code College Loop at Lehigh to build a stronger campus community for women in tech.',
-    action:
-      'Guided an 8-person executive board, hosted professional development programming, grew the club LinkedIn presence past 2,600 followers, and helped organize fully funded conference opportunities.',
-    impact:
-      'Created a visible support system where students could find community, technical opportunities, and career momentum.',
-    tags: ['Women in tech', 'Club leadership', 'Professional development', 'Conference access'],
+    id: 'lehigh-loop',
+    title: 'Girls Who Code at Lehigh',
+    role: 'Founder and president',
+    dates: 'April 2024 – May 2025',
+    introduction: 'I started the College Loop with friends so students could meet people in tech early, including those who couldn’t pay their own way to a conference. More than 70 students joined in our first semester. Our board organized fully funded trips for at least 12.',
+    leadership: 'Our board’s Duckling Program gave newer members a role to try and a board mentor. One former Duckling later became co-president.',
+    album: 'Conference trips and chapter photos',
+    story: 'We ran professional development sessions and grew the chapter’s LinkedIn following to over 2,600. I helped organize the trip to Forté’s National Campus to Business Leadership Conference in New York. Back on campus, From Conferences to Careers gave students a place to prepare for rooms like that.',
+    photos: [
+      { file: 'conference-campus-workshop', caption: 'After From Conferences to Careers, Lehigh University', alt: 'Students gathered at the front of a lecture hall beneath the From Conferences to Careers slide.' },
+      { file: 'conference-leadership', caption: 'Lehigh students at Forté’s C2B conference, New York, 2024', alt: 'Lehigh students in front of the National Campus to Business Leadership Conference screen.' },
+      { file: 'conference-cohort', caption: 'The wider Forté C2B cohort, New York, 2024', alt: 'Conference attendees gathered for a large group photograph outdoors in New York.' },
+      { file: 'conference-anitab', caption: 'Grace Hopper Celebration, 2024', alt: 'Kelly with students beneath the AnitaB.org sign at Grace Hopper Celebration.' },
+    ],
   },
   {
-    title: 'NYC Summer Tech Hub Leader',
-    type: 'Past leadership',
-    role: 'Rewriting the Code',
-    timeframe: 'May 2024 - Aug 2024',
-    scale: '6+ events',
-    summary:
-      'Led local event programming for early-career technologists in New York City.',
-    action:
-      'Planned and executed 6+ community events for 10-30 participants each, managing logistics and budget constraints.',
-    impact: 'Helped foster engagement and collaboration within the RTC community in NYC.',
-    tags: ['Event planning', 'RTC', 'Community operations', 'NYC tech'],
-  },
-  {
-    title: 'Conference and opportunity access',
-    type: 'Ongoing focus',
-    role: 'Organizer / Resource sharer',
-    timeframe: 'Ongoing',
-    scale: 'Conference pathways',
-    summary:
-      'Helped students discover and reach opportunities that are easy to miss without the right network.',
-    action:
-      'Shared fellowships, conferences, scholarships, events, and resources, including women-in-tech conference pathways and student programs.',
-    impact: 'Made hidden opportunity networks easier for other students to find and act on.',
-    tags: ['Opportunity sharing', 'Student access', 'Women in tech', 'Resources'],
-  },
-  {
-    title: 'Hackathon, ambassador, and campus work',
-    type: 'Past involvement',
-    role: 'Participant / Ambassador / Member',
-    timeframe: '2023 - 2025',
-    scale: 'Programs + affiliations',
-    summary:
-      'Participated in and supported programs where early-career builders could try, present, and connect.',
-    action:
-      'Contributed through hackathons, ambassador programs, and campus organizations including Visa Campus Ambassador work, LehighSiliconValley2024, CSBA, NCWIT, AnitaB.org, and MLH communities.',
-    impact: 'Built more approachable entry points into tech, entrepreneurship, and technical community involvement.',
-    tags: ['Hackathons', 'Ambassador work', 'CSBA', 'NCWIT', 'AnitaB.org', 'MLH'],
+    id: 'nyc-tech-hub',
+    title: 'Rewriting the Code in NYC',
+    role: 'Summer Tech Hub leader',
+    dates: 'May – August 2024',
+    introduction: 'As a Summer Tech Hub leader for Rewriting the Code, I organized at least six NYC meetups. Groups of 10 to 30 gave students working at different companies a chance to compare experiences and get to know each other.',
+    album: 'Inside the summer meetups',
+    story: 'I organized the logistics and worked within our event budget. Some gatherings looked like a meeting, with everyone around a conference table. Others looked like game night. Both gave students spending the summer in New York a place to return to.',
+    photos: [
+      { file: 'summer-hub-facilitation', caption: 'Board game night with the NYC Summer Tech Hub', alt: 'Students leaning over a board game around a wooden table at an RTC meetup.' },
+      { file: 'summer-hub-group', caption: 'The NYC Summer Tech Hub community', alt: 'RTC members standing together for a group photograph after a meetup.' },
+      { file: 'summer-hub-hosted-room', caption: 'Around the table at a hosted meetup', alt: 'Summer Tech Hub attendees seated around a conference table.' },
+      { file: 'summer-hub-room', caption: 'Gathering with the summer group', alt: 'Attendees gathered informally across the meeting room in New York.' },
+    ],
   },
 ];
 
@@ -2005,60 +1979,64 @@ export const contentThemes = [
   },
 ];
 
+export const recruitingRadarPost = {
+  slot: 'Discovery',
+  tone: 'teal',
+  theme: 'ON MY RADAR / Opportunity Discovery',
+  format: 'LinkedIn Post',
+  publishedDate: 'September 4, 2026',
+  title: '10 U.S. early-career opportunities worth checking now',
+  image: '/assets/content/recruiting-radar-post-media.png',
+  imageAlt:
+    'Recruiting Radar graphic summarizing 10 U.S. early-career opportunities and recruiting sessions.',
+  previewText: '10 U.S. early-career opportunities worth checking now',
+  sample:
+    'A real ON MY RADAR post with recruiter sessions, internship programs, funding, deadlines, and a practical follow-up tip.',
+  demonstrates:
+    'Timely early-career posts work best when they combine discovery, deadlines, context, and a next move students can act on.',
+  href: 'https://www.linkedin.com/posts/kellychen0921_applyfirstfinds-internships-earlycareers-share-7501712366179393536-tzRY',
+  ctaLabel: 'Read the LinkedIn Post',
+  performance: [
+    { value: '41.1K', exactValue: '41,128', label: 'impressions' },
+    { value: '28.4K', exactValue: '28,433', label: 'members reached' },
+    { value: '241', exactValue: '241', label: 'saves' },
+    { value: '+56', exactValue: '56', label: 'followers gained' },
+  ],
+  performanceNote:
+    'Verified from the Sep. 13, 2026 LinkedIn single-post export.',
+  performanceLastUpdated: 'Sep. 13, 2026',
+};
+
+export const codePathPost = {
+  slot: 'Firsthand',
+  tone: 'blue',
+  theme: 'Firsthand Program Perspective',
+  format: 'LinkedIn Post',
+  publishedDate: 'March 26, 2026',
+  title: 'CodePath Opportunities, From Firsthand Experience',
+  image: null,
+  imageAlt: '',
+  previewText: 'CodePath Opportunities, From Firsthand Experience',
+  sample:
+    'A program opportunity post grounded in my real CodePath experience and community context.',
+  demonstrates:
+    'I can explain programs I genuinely know and make institutional opportunities useful to an early-career audience.',
+  href: 'https://www.linkedin.com/posts/kellychen0921_codepath-softwareengineering-technicalinterview-share-7442960498746253312-i0GH',
+  ctaLabel: 'View on LinkedIn',
+  performance: [
+    { value: '27.3K', exactValue: '27,306', label: 'impressions' },
+    { value: '274', exactValue: '274', label: 'profile viewers' },
+    { value: '148', exactValue: '148', label: 'saves' },
+    { value: '+49', exactValue: '49', label: 'followers gained' },
+  ],
+  performanceNote:
+    'Organic post. Metrics verified from the Sep. 13, 2026 LinkedIn single-post export.',
+  performanceLastUpdated: 'Sep. 13, 2026',
+};
+
 export const contentFeaturedItems = [
-  {
-    slot: 'Discovery',
-    tone: 'teal',
-    theme: 'ON MY RADAR / Opportunity Discovery',
-    format: 'LinkedIn Post',
-    publishedDate: 'September 4, 2026',
-    title: '10 U.S. early-career opportunities worth checking now',
-    image: '/assets/content/recruiting-radar-post-media.png',
-    imageAlt:
-      'Recruiting Radar graphic summarizing 10 U.S. early-career opportunities and recruiting sessions.',
-    previewText: '10 U.S. early-career opportunities worth checking now',
-    sample:
-      'A real ON MY RADAR post with recruiter sessions, internship programs, funding, deadlines, and a practical follow-up tip.',
-    demonstrates:
-      'Timely early-career posts work best when they combine discovery, deadlines, context, and a next move students can act on.',
-    href: 'https://www.linkedin.com/posts/kellychen0921_applyfirstfinds-internships-earlycareers-share-7501712366179393536-tzRY',
-    ctaLabel: 'Read the LinkedIn Post',
-    performance: [
-      { value: '41.1K', exactValue: '41,128', label: 'impressions' },
-      { value: '28.4K', exactValue: '28,433', label: 'members reached' },
-      { value: '241', exactValue: '241', label: 'saves' },
-      { value: '+56', exactValue: '56', label: 'followers gained' },
-    ],
-    performanceNote:
-      'Verified from the Sep. 13, 2026 LinkedIn single-post export.',
-    performanceLastUpdated: 'Sep. 13, 2026',
-  },
-  {
-    slot: 'Firsthand',
-    tone: 'blue',
-    theme: 'Firsthand Program Perspective',
-    format: 'LinkedIn Post',
-    publishedDate: 'March 26, 2026',
-    title: 'CodePath Opportunities, From Firsthand Experience',
-    image: null,
-    imageAlt: '',
-    previewText: 'CodePath Opportunities, From Firsthand Experience',
-    sample:
-      'A program opportunity post grounded in my real CodePath experience and community context.',
-    demonstrates:
-      'I can explain programs I genuinely know and make institutional opportunities useful to an early-career audience.',
-    href: 'https://www.linkedin.com/posts/kellychen0921_codepath-softwareengineering-technicalinterview-share-7442960498746253312-i0GH',
-    ctaLabel: 'View on LinkedIn',
-    performance: [
-      { value: '27.3K', exactValue: '27,306', label: 'impressions' },
-      { value: '274', exactValue: '274', label: 'profile viewers' },
-      { value: '148', exactValue: '148', label: 'saves' },
-      { value: '+49', exactValue: '49', label: 'followers gained' },
-    ],
-    performanceNote:
-      'Organic post. Metrics verified from the Sep. 13, 2026 LinkedIn single-post export.',
-    performanceLastUpdated: 'Sep. 13, 2026',
-  },
+  recruitingRadarPost,
+  codePathPost,
   {
     slot: 'Judgment',
     tone: 'gold',
@@ -2124,7 +2102,7 @@ export const contentFeaturedItems = [
       'One Year Q&A graphic for a student and early-career software engineering discussion.',
     previewText: 'One Year Into Full-Time Software Engineering',
     sample:
-      'A personal engineering reflection on what changes after the first full-time year.',
+      'A Q&A invitation for students and early-career engineers about my first year in full-time software engineering.',
     demonstrates:
       'People engage with my lived experience as an early-career engineer, not only opportunity lists.',
     href: 'https://www.linkedin.com/posts/kellychen0921_softwareengineering-earlycareer-techcareers-ugcPost-7501011850495479809-hG-c',
@@ -2229,67 +2207,6 @@ export const contentAnalytics = {
   },
 };
 
-export const contentCredibilityContexts = [
-  {
-    label: 'Bloomberg',
-    detail: 'Current software engineering work',
-    logo: '/assets/company-bloomberg.png',
-  },
-  {
-    label: 'CodePath',
-    detail: 'Tech Fellow and teaching context',
-    logo: '/assets/company-codepath-rail.png',
-  },
-  {
-    label: 'Rewriting the Code',
-    detail: 'NYC Summer Tech Hub leader',
-    logo: '/assets/company-rtc.png',
-  },
-  {
-    label: 'Girls Who Code',
-    detail: 'Community leadership and organizing',
-    logo: '/assets/company-gwc-rail.png',
-  },
-];
-
-export const homepageAffiliationContexts = [
-  {
-    label: 'Bloomberg',
-    detail: 'Current software engineering work',
-    logo: '/assets/company-bloomberg.png',
-  },
-  {
-    label: 'JPMorganChase',
-    detail: 'Software engineering internship',
-    logo: '/assets/company-jpmc.png',
-  },
-  {
-    label: 'Visa',
-    detail: 'Software engineering internship',
-    logo: '/assets/company-visa.png',
-  },
-  {
-    label: 'Oracle',
-    detail: 'Engineering internship',
-    logo: '/assets/company-oracle.png',
-  },
-  {
-    label: 'CodePath',
-    detail: 'Tech Fellow and teaching context',
-    logo: '/assets/company-codepath-rail.png',
-  },
-  {
-    label: 'Rewriting the Code',
-    detail: 'NYC Summer Tech Hub leader',
-    logo: '/assets/company-rtc.png',
-  },
-  {
-    label: 'Girls Who Code',
-    detail: 'Community leadership and organizing',
-    logo: '/assets/company-gwc-rail.png',
-  },
-];
-
 export const contentAudienceDemographics = {
   source: 'LinkedIn Audience Demographics',
   exportedOn: '2026-09-13',
@@ -2353,6 +2270,8 @@ export const contentAudienceActions = {
     'These are verified application and sign-up actions, not a unique-person count. Event registrations are tracked separately because those forms are still live.',
 };
 
+export const linkedInArchive = 'https://www.linkedin.com/in/kellychen0921/recent-activity/all/';
+
 export const contentAudienceProfile = {
   summary:
     'I write for students, emerging engineers, builders, and community organizers who want practical ways to make technical, career, and opportunity decisions less confusing.',
@@ -2382,7 +2301,7 @@ export const contentAudienceProfile = {
   platforms: [
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/kellychen0921/recent-activity/all/',
+      href: linkedInArchive,
     },
   ],
   metrics: [
@@ -2572,30 +2491,30 @@ export const contentPartnerships = {
     {
       label: 'Opportunity Education',
       tone: 'gold',
-      title: 'Opportunity Explainer',
+      title: 'Sponsored opportunity guide',
       description:
-        'Make a program, fellowship, or resource easier to understand and act on.',
+        'A LinkedIn post explaining who a program is for and how to apply.',
     },
     {
       label: 'Event Content',
       tone: 'teal',
-      title: 'Conference Content',
+      title: 'Conference coverage',
       description:
-        'Create prep, recap, or attendee guidance with a practical takeaway.',
+        'An attendee prep guide or a recap readers can put to use.',
     },
     {
       label: 'Workshop Resource',
       tone: 'indigo',
-      title: 'Session Plus Takeaway',
+      title: 'Workshop and worksheet',
       description:
-        'Pair a practical session with a checklist, tracker, or worksheet.',
+        'A hands-on session with a checklist, tracker, or worksheet to take home.',
     },
     {
       label: 'Product Education',
       tone: 'rose',
-      title: 'Product Education',
+      title: 'Product walkthrough',
       description:
-        'Explain a tool through real workflows, use cases, and honest context.',
+        'I try your tool on a real task and show readers what worked and where I got stuck.',
     },
   ],
   principles: [
@@ -2632,11 +2551,10 @@ export const conferencePlannerProduct = {
 };
 
 export const skillGroups = [
-  { title: 'Languages', items: ['C++', 'Java', 'Python', 'JavaScript', 'SQL'] },
-  { title: 'Backend / Systems', items: ['Systems design', 'Spring Boot', 'REST APIs', 'Apache Kafka', 'Cassandra', 'MongoDB'] },
-  { title: 'Frontend / Product UI', items: ['React.js', 'Angular', 'Swagger', 'Workflow visualization', 'Self-service tools'] },
-  { title: 'Infrastructure / DevOps', items: ['CI/CD', 'Nginx', 'Prometheus', 'Grafana', 'Monitoring', 'Automated testing'] },
-  { title: 'Data / Applied ML', items: ['Data analysis', 'Data modeling', 'NLP', 'Logistic regression', 'KNN'] },
-  { title: 'Fintech / Product', items: ['Fixed income', 'Private securities', 'Blockchain', 'CBDC', 'QR payments', 'Product thinking'] },
-  { title: 'Leadership / Communication', items: ['Coaching', 'Mentoring', 'Technical communication', 'Public speaking', 'Outreach'] },
+  { title: 'Languages', items: ['C++', 'Java', 'TypeScript', 'SQL'] },
+  { title: 'Backend & systems', items: ['Spring Boot', 'REST APIs', 'Apache Kafka', 'Node.js'] },
+  { title: 'Data & infrastructure', items: ['Cassandra', 'MongoDB', 'Oracle Database', 'Cloudflare Workers & D1'] },
+  { title: 'AI tools & reliability', items: ['MCP agent tools', 'Structured model outputs', 'Idempotent writes', 'Provider reconciliation'] },
+  { title: 'Engineering quality', items: ['Vitest', 'Browser regression tests', 'Workload & stress testing'] },
+  { title: 'Frontend', items: ['React', 'Angular'] },
 ];
