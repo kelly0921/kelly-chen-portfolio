@@ -308,8 +308,17 @@
   function schedule() {
     if (!pending && visible && !document.hidden) pending = requestAnimationFrame(paint);
   }
+  // Switch from the static opening to its animated layers in the same paint.
+  const openingFocused = document.activeElement === chapterLinks[0];
+  document.documentElement.classList.remove('story-loading');
   story.classList.add('active');
   measure();
+  const bounds = frame.getBoundingClientRect();
+  if (bounds.bottom > 0 && bounds.top < innerHeight) {
+    visible = true;
+    paint(performance.now());
+    if (openingFocused) destination.focus({ preventScroll: true });
+  }
   if(studyPose && location.pathname==='/') scrollTo({top:Math.max(0,stops[1]),behavior:'instant'});
   reducedMotion.addEventListener('change',schedule);
   destination.addEventListener('click',event => {

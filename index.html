@@ -12,6 +12,10 @@
     <link rel="stylesheet" href="/fonts/type.css" />
     <link rel="stylesheet" href="/lanterns/story.css" />
     <script>
+      // Show the release painting while the deferred animation scripts download.
+      if (new URLSearchParams(location.search).get('view') !== 'roadmap') {
+        document.documentElement.classList.add('story-loading');
+      }
       function showPortfolioOpening() {
         const storyStop = /^#(release|graduation|nyc|building|speaking|community)-stop$/.test(location.hash);
         document.documentElement.classList.toggle('inner-route',

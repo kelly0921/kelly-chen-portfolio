@@ -182,7 +182,7 @@ html.inner-route .journey { display:none }
   margin:0; color:var(--ivory);
   font:500 clamp(1.5rem,2.2vw,2.25rem)/1.12 var(--font-heading); letter-spacing:-.035em;
 }
-.chapter-destination h1.chapter-title { font-size:clamp(1.85rem,3vw,2.85rem) }
+:is(.chapter-destination, :where(.story-loading) .chapter-link) h1.chapter-title { font-size:clamp(1.85rem,3vw,2.85rem) }
 .chapter-caption .chapter-line {
   margin:.55rem 0 0; max-width:42ch; color:var(--ivory);
   font:450 clamp(1rem,1.25vw,1.125rem)/1.5 var(--font-sans); text-wrap:pretty;
@@ -194,20 +194,20 @@ html.inner-route .journey { display:none }
 }
 .journey a:is(.chapter-link,.chapter-destination):hover { text-decoration:none }
 .journey a:is(.chapter-link,.chapter-destination):hover .chapter-action { text-decoration-color:currentColor }
-.chapter-link .chapter-caption { padding:1.25rem 0 .65rem }
-.chapter-link .chapter-title { font-size:clamp(1.4rem,1.75vw,1.75rem) }
-.chapter-link .chapter-line { font-size:1rem }
-.chapter-destination .chapter-caption {
+:where(html:not(.story-loading)) .chapter-link .chapter-caption { padding:1.25rem 0 .65rem }
+:where(html:not(.story-loading)) .chapter-link .chapter-title { font-size:clamp(1.4rem,1.75vw,1.75rem) }
+:where(html:not(.story-loading)) .chapter-link .chapter-line { font-size:1rem }
+:is(.chapter-destination, :where(.story-loading) .chapter-link) .chapter-caption {
   position:absolute; left:8%; top:58%; width:min(40%,36rem);
   color:#fff4e4; opacity:var(--caption-opacity,1);
   isolation:isolate; text-shadow:0 2px 9px #160f23;
 }
-.chapter-destination .chapter-caption::before {
+:is(.chapter-destination, :where(.story-loading) .chapter-link) .chapter-caption::before {
   content:""; position:absolute; inset:-28% -15% -22% -24%; z-index:-1;
   background:radial-gradient(ellipse closest-side,#201928dc 28%,#201928a8 65%,transparent 100%);
   pointer-events:none;
 }
-.chapter-destination[data-scene="release"] .chapter-caption {
+:is(.chapter-destination, :where(.story-loading) .chapter-link)[data-scene="release"] .chapter-caption {
   left:55%; top:57%; width:min(39%,34rem); transform:translateY(-50%);
 }
 .chapter-destination[data-scene="graduation"] { --caption-lift:clamp(.65rem,2svh,1.4rem) }
@@ -218,10 +218,10 @@ html.inner-route .journey { display:none }
 .journey.active .journey-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start }
 .journey.active .journey-frame, .journey.active .journey-pages { grid-area:1 / 1 }
 .journey.active .journey-pages { pointer-events:none }
-.journey.active .story-chapter { height:100svh }
+:is(.journey.active, .story-loading .journey) .story-chapter { height:100svh }
 .journey.active .story-chapter .chapter-link { display:none }
 /* Give the last ascent its own scroll distance after the six chapter stops. */
-.journey.active .journey-pages::after { content:""; display:block; height:205svh }
+:is(.journey.active, .story-loading .journey) .journey-pages::after { content:""; display:block; height:205svh }
 /* The navigation continues this fade from the same warm color into the page. */
 .journey.active::after {
   content:""; position:absolute; z-index:3; pointer-events:none; inset:auto 0 0;
@@ -230,7 +230,19 @@ html.inner-route .journey { display:none }
 }
 .preview-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:.75rem 1.75rem; background:#f7f2e8; padding:1.5rem 6%; color:#623a21; font:500 1.125rem/1.5 var(--font-sans) }
 .preview-nav a { color:inherit; text-underline-offset:.2em }
-.journey:not(.active) .journey-pages {
+/* Keep the first painting pinned at the same size and scroll stops as the live story. */
+.story-loading .story-chapter:first-child { position:sticky; top:0 }
+.story-loading .story-chapter:not(:first-child) .chapter-link,
+.story-loading .journey > .chapter-reflection,
+.story-loading .chapter-artwork::after { display:none }
+.story-loading .chapter-link, .story-loading .chapter-artwork { height:100% }
+.story-loading .release-window::after {
+  content:""; position:absolute; left:29.5%; top:40.1%; width:43.2%; aspect-ratio:640/649;
+  background:var(--paper) center / contain no-repeat;
+  transform-origin:45.5% 91.7%; transform:translate(-45.5%,-91.7%) rotate(5deg);
+  filter:drop-shadow(0 2px 16px #ffb7654d);
+}
+:where(html:not(.story-loading)) .journey:not(.active) .journey-pages {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
   padding:clamp(16px,4vw,60px); gap:clamp(14px,3vw,45px);
 }
@@ -241,10 +253,10 @@ html.inner-route .journey { display:none }
   .journey:not(.active) .journey-pages { grid-template-columns:1fr }
 }
 @media (max-aspect-ratio:1/1) {
-  .chapter-destination .chapter-caption, .chapter-destination[data-scene="release"] .chapter-caption {
+  :is(.chapter-destination, .story-loading .chapter-link) .chapter-caption {
     left:6%; top:max(calc(8.5svh - var(--caption-lift,0px)),env(safe-area-inset-top)); width:min(88%,37rem); transform:none;
   }
-  .chapter-destination .chapter-caption::before {
+  :is(.chapter-destination, :where(.story-loading) .chapter-link) .chapter-caption::before {
     inset:-12svh -24vw -3rem; background:linear-gradient(to bottom,#231c30c4 34%,#231c3096 75%,transparent);
   }
   /* Keep the landmarks and the outside edges of both monitors in the composition. */
@@ -260,31 +272,31 @@ html.inner-route .journey { display:none }
   .roadmap-layer[data-scene="speaking"] { --speaker-bottom:9%; --speaker-feather:91% }
   .roadmap-layer[data-scene="community"] .painting-source { mask-image:linear-gradient(#000 91%,transparent) }
   .roadmap-layer[data-scene="release"] .chapter-illustration { inset:0; width:100%; height:100%; mask:none }
-  .roadmap-art .release-window { bottom:5%; --shot-width:min(150%,98cqh) }
-  .roadmap-art .release-shot { mask-image:linear-gradient(#000 0 82%,transparent) }
+  :is(.roadmap-art, .story-loading) .release-window { bottom:5%; --shot-width:min(150%,98cqh) }
+  :is(.roadmap-art, .story-loading) .release-shot { mask-image:linear-gradient(#000 0 82%,transparent) }
 }
 @media (max-aspect-ratio:1/1) and (max-width:549px) and (max-height:740px) {
-  .chapter-destination .chapter-caption, .chapter-destination[data-scene="release"] .chapter-caption {
+  :is(.chapter-destination, .story-loading .chapter-link) .chapter-caption {
     top:max(calc(5svh - var(--caption-lift,0px)),env(safe-area-inset-top));
   }
-  .chapter-destination .chapter-line { margin-top:.5rem; line-height:1.37 }
-  .roadmap-art .release-window { --shot-width:min(125%,66cqh); bottom:1% }
+  :is(.chapter-destination, :where(.story-loading) .chapter-link) .chapter-line { margin-top:.5rem; line-height:1.37 }
+  :is(.roadmap-art, .story-loading) .release-window { --shot-width:min(125%,66cqh); bottom:1% }
 }
 @media (max-aspect-ratio:1/1) and (min-width:550px) {
-  .chapter-destination .chapter-caption, .chapter-destination[data-scene="release"] .chapter-caption {
+  :is(.chapter-destination, .story-loading .chapter-link) .chapter-caption {
     left:47%; top:max(calc(9.5% - var(--caption-lift,0px)),env(safe-area-inset-top)); width:48%;
   }
-  .chapter-destination[data-scene="release"] .chapter-caption { left:51%; width:44% }
-  .roadmap-art .release-window { --shot-width:min(96%,98cqh) }
-  .chapter-destination .chapter-caption::before {
+  :is(.chapter-destination, :where(.story-loading) .chapter-link)[data-scene="release"] .chapter-caption { left:51%; width:44% }
+  :is(.roadmap-art, .story-loading) .release-window { --shot-width:min(96%,98cqh) }
+  :is(.chapter-destination, :where(.story-loading) .chapter-link) .chapter-caption::before {
     inset:-15% -15% -12%; background:radial-gradient(ellipse closest-side,#201928ce 40%,transparent);
   }
 }
 @media (orientation:landscape) and (max-height:650px) {
   .chapter-destination .chapter-caption { top:auto; bottom:max(calc(1.6% + var(--caption-lift,0px)),env(safe-area-inset-bottom)); width:min(45%,38rem) }
-  .chapter-destination[data-scene="release"] .chapter-caption { top:57%; bottom:auto }
-  .chapter-destination .chapter-line { font-size:1rem; line-height:1.35; margin-top:.5rem }
-  .chapter-destination .chapter-action { margin-top:.15rem }
+  :is(.chapter-destination, :where(.story-loading) .chapter-link)[data-scene="release"] .chapter-caption { top:57%; bottom:auto }
+  :is(.chapter-destination, :where(.story-loading) .chapter-link) .chapter-line { font-size:1rem; line-height:1.35; margin-top:.5rem }
+  :is(.chapter-destination, :where(.story-loading) .chapter-link) .chapter-action { margin-top:.15rem }
 }
 /* Keep the copy left of the bell tower, the workbench, and the seated group. */
 @media (orientation:landscape) {
