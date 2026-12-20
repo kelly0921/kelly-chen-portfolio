@@ -76,16 +76,17 @@
   window.createChapterMotion = (layer, requestPaint) => {
     const scene = layer.dataset.scene;
     if (scene === 'release') return null;
-    const source = layer.querySelector('.chapter-illustration');
+    let source = layer.querySelector('.chapter-illustration');
     const frame = document.createElement('div');
     frame.className = 'chapter-illustration painting-window';
     const plane = document.createElement('div');
     plane.className = 'painting-plane';
     let ready = false, loading = false;
+    let waitForNextPass = false;
     let poses, drawFigure, paintAmbience, lastProgress;
     function prepare() {
       if (ready || !source.naturalWidth) return;
-      frame.style.setProperty('--art-ratio',source.naturalWidth/source.naturalHeight);
+      frame.style.setProperty('--art-ratio', W/H);
       source.replaceWith(frame);
       source.className = 'painting-source';
       plane.append(source);
@@ -100,9 +101,10 @@
       let canvas;
       try {
         const image = new Image();
+        image.fetchPriority = 'low';
         image.src = motionPath + scene + '.webp';
         const readMesh=async()=>{
-          const response=await fetch(motionPath+scene+'.mesh');
+          const response=await fetch(motionPath+scene+'.mesh',{priority:'low'});
           if(!response.ok) throw Error('Missing character poses');
           const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
           return new Int16Array(await new Response(stream).arrayBuffer());
@@ -112,6 +114,9 @@
         canvas=canvasAt(plane,...poses.box,source.naturalWidth);
         drawFigure=window.createCharacterPainter(canvas,poses,image,coordinates);
         paintAmbience=ambience[scene]?.(plane,source,poses);
+        // The painted cap is already airborne. Never reset a visible throw
+        // to the starting pose if the motion data arrived late.
+        waitForNextPass = scene === 'graduation' && Number(layer.style.opacity) > .1;
         canvas.addEventListener('webglcontextlost',()=>{
           canvas.remove();
           drawFigure=null;
@@ -131,8 +136,16 @@
       if (!ready) return;
       plane.toggleAttribute('data-still',reduced);
       if (reduced) return;
-      if (!loading) void loadFigure();
+      if (!loading) {
+        source = plane.querySelector('img');
+        if (source.dataset.fullSrc) return;
+        void loadFigure();
+      }
       if (!drawFigure) return;
+      if (waitForNextPass) {
+        if (Number(layer.style.opacity) > .1) return;
+        waitForNextPass = false;
+      }
       // At the graduation stop the cap is still at her hip. The release happens
       // while the painting is fully legible, before the skyline dissolves in.
       const progress = scene==='graduation' ? graduationProgress(local) : ease((local+.48)/1.02);

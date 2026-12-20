@@ -35,7 +35,7 @@ html.inner-route .journey { display:none }
 .scene-composition[data-scene="speaking"] {
   --focus-x:68%;
   /* Extend the empty left sky behind the smaller, right-aligned speaker. */
-  background:#392f49 url('/lanterns/roadmap/panoramas/speaking.webp') left center / 220% 100% no-repeat;
+  background:#392f49 var(--speaker-sky,url('/lanterns/roadmap/panoramas/speaking.webp')) left center / 220% 100% no-repeat;
 }
 .scene-composition[data-scene="community"] { --focus-x:66% }
 .scene-composition .chapter-illustration {
@@ -62,7 +62,7 @@ html.inner-route .journey { display:none }
   background:var(--paper) center / contain no-repeat;
 }
 .chapter-artwork {
-  --paper:url('/lanterns/roadmap/near-lantern.webp');
+  --paper:var(--opening-paper,url('/lanterns/roadmap/near-lantern.webp'));
   width:100%; aspect-ratio:16/9;
 }
 .chapter-artwork[data-scene="release"]::after {
@@ -72,7 +72,7 @@ html.inner-route .journey { display:none }
 }
 .journey-frame { display:none }
 .journey.active .journey-frame {
-  display:grid; position:sticky; top:0; height:100svh; isolation:isolate;
+  display:grid; position:sticky; top:0; height:100dvh; isolation:isolate;
 }
 .roadmap-art {
   position:relative; min-height:0; container-type:size; overflow:hidden; isolation:isolate;
@@ -125,7 +125,7 @@ html.inner-route .journey { display:none }
 .roadmap-layer[data-scene="community"] .painting-plane::before {
   content:""; position:absolute; left:0; bottom:calc(100% - .5px);
   width:100%; aspect-ratio:1672/731;
-  background:url('/lanterns/roadmap/panoramas/community-canopy.webp') center / 100% 100% no-repeat;
+  background:var(--tree-sky,url('/lanterns/roadmap/panoramas/community-canopy.webp')) center / 100% 100% no-repeat;
   mask-image:linear-gradient(to bottom,transparent,#000 25%);
 }
 .release-window {
@@ -142,17 +142,18 @@ html.inner-route .journey { display:none }
 }
 .release-held {
   position:absolute; inset:0; width:100%; height:100%;
-  mask:url('/lanterns/roadmap/release-matte.svg') center / 100% 100% no-repeat;
+  mask:var(--figure-mask,url('/lanterns/roadmap/release-matte.svg')) center / 100% 100% no-repeat;
 }
-.tracking.hands-ready .release-held { mask-image:url('/lanterns/roadmap/release-matte.svg#sleeves') }
+.tracking.hands-ready .release-held { mask-image:var(--sleeves-mask,url('/lanterns/roadmap/release-matte.svg#sleeves')) }
 .tracking.hands-ready .release-fingers { visibility:visible }
 .release-fingers { z-index:3; visibility:hidden }
 /* Both 17-frame strips use the same 192 × 304 crop at every pose. */
 .release-hands span {
   position:absolute; top:27.34375%; width:12.5%; height:29.6875%;
-  background:url('/lanterns/roadmap/release-hands.webp') no-repeat;
+  background-repeat:no-repeat;
   background-size:1700% 200%; background-position-x:var(--frame,0%);
 }
+.hands-ready .release-hands span { background-image:url('/lanterns/roadmap/release-hands.webp') }
 .release-hands .far-hand {
   left:52.86458%; background-position-y:0%; transform-origin:31.25% 91.45%;
   rotate:var(--far-roll,0deg);
@@ -232,10 +233,12 @@ html.inner-route .journey { display:none }
 .preview-nav a { color:inherit; text-underline-offset:.2em }
 /* Keep the first painting pinned at the same size and scroll stops as the live story. */
 .story-loading .story-chapter:first-child { position:sticky; top:0 }
+/* A streamed HTML response can pause in the middle of the inline figure. */
+.story-loading #release-stop:not(:has(.chapter-caption)) .chapter-artwork { visibility:hidden }
 .story-loading .story-chapter:not(:first-child) .chapter-link,
 .story-loading .journey > .chapter-reflection,
 .story-loading .chapter-artwork::after { display:none }
-.story-loading .chapter-link, .story-loading .chapter-artwork { height:100% }
+.story-loading .chapter-link, .story-loading .chapter-artwork { height:100dvh }
 .story-loading .release-window::after {
   content:""; position:absolute; left:29.5%; top:40.1%; width:43.2%; aspect-ratio:640/649;
   background:var(--paper) center / contain no-repeat;
@@ -259,28 +262,32 @@ html.inner-route .journey { display:none }
   :is(.chapter-destination, :where(.story-loading) .chapter-link) .chapter-caption::before {
     inset:-12svh -24vw -3rem; background:linear-gradient(to bottom,#231c30c4 34%,#231c3096 75%,transparent);
   }
-  /* Keep the landmarks and the outside edges of both monitors in the composition. */
+  /* Anchor the painting to the bottom edge. Only the sky dissolves into the caption. */
   .roadmap-layer { background:linear-gradient(165deg,#302940,#59445d 48%,#312838) }
   .roadmap-layer[data-scene="graduation"] { background:linear-gradient(165deg,#302c47,#765a75 54%,#453e41) }
   .roadmap-layer[data-scene="nyc"] { background:linear-gradient(165deg,#352841,#765470 56%,#48394d) }
-  .roadmap-layer .chapter-illustration {
-    inset:auto 0 9% auto; width:142%; max-width:none; height:auto;
-    mask-image:linear-gradient(transparent,#000 11% 91%,transparent);
+  .roadmap-layer:not([data-scene="release"]) .chapter-illustration {
+    inset:auto var(--portrait-right,0%) 0 auto;
+    width:clamp(115%,95cqh,var(--portrait-width,175%)); max-width:none; height:auto;
+    mask-image:linear-gradient(transparent,#000 17%);
+    translate:none; scale:none;
   }
-  .roadmap-layer[data-scene="graduation"] .chapter-illustration,
-  .roadmap-layer[data-scene="nyc"] .chapter-illustration { width:129% }
-  .roadmap-layer[data-scene="speaking"] { --speaker-bottom:9%; --speaker-feather:91% }
-  .roadmap-layer[data-scene="community"] .painting-source { mask-image:linear-gradient(#000 91%,transparent) }
-  .roadmap-layer[data-scene="release"] .chapter-illustration { inset:0; width:100%; height:100%; mask:none }
-  :is(.roadmap-art, .story-loading) .release-window { bottom:5%; --shot-width:min(150%,98cqh) }
-  :is(.roadmap-art, .story-loading) .release-shot { mask-image:linear-gradient(#000 0 82%,transparent) }
+  .roadmap-layer[data-scene="graduation"] { --portrait-width:177%; --portrait-right:-6% }
+  .roadmap-layer[data-scene="nyc"] { --portrait-width:168% }
+  .roadmap-layer[data-scene="building"] { --portrait-width:165% }
+  .roadmap-layer[data-scene="speaking"] { --portrait-width:175%; --portrait-right:-4% }
+  .roadmap-layer[data-scene="community"] { --portrait-width:158%; --portrait-right:-5% }
+  .roadmap-layer[data-scene="community"] .painting-window {
+    mask-image:none; translate:0 var(--canopy-drop,0px);
+  }
+  :is(.roadmap-art, .story-loading) .release-window { bottom:-1%; --shot-width:min(166%,98cqh) }
 }
 @media (max-aspect-ratio:1/1) and (max-width:549px) and (max-height:740px) {
   :is(.chapter-destination, .story-loading .chapter-link) .chapter-caption {
     top:max(calc(5svh - var(--caption-lift,0px)),env(safe-area-inset-top));
   }
   :is(.chapter-destination, :where(.story-loading) .chapter-link) .chapter-line { margin-top:.5rem; line-height:1.37 }
-  :is(.roadmap-art, .story-loading) .release-window { --shot-width:min(125%,66cqh); bottom:1% }
+  :is(.roadmap-art, .story-loading) .release-window { --shot-width:min(160%,87cqh) }
 }
 @media (max-aspect-ratio:1/1) and (min-width:550px) {
   :is(.chapter-destination, .story-loading .chapter-link) .chapter-caption {

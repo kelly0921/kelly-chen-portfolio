@@ -1,6 +1,30 @@
 (() => {
   const story = document.querySelector('.journey');
   if (!story) return;
+
+  // Keep the complete preview on screen until its replacement is decoded.
+  async function loadArt(url, priority = 'auto') {
+    const image = new Image();
+    image.fetchPriority = priority;
+    image.src = url;
+    try {
+      await image.decode();
+      return image;
+    } catch {
+      return null;
+    }
+  }
+
+  async function sharpen(preview, priority) {
+    if (!preview.dataset.fullSrc) return preview;
+    const full = await loadArt(preview.dataset.fullSrc, priority);
+    if (!full) return preview;
+    full.alt = preview.alt;
+    full.className = preview.className;
+    full.style.cssText = preview.style.cssText;
+    preview.replaceWith(full);
+    return full;
+  }
   // Ellipses are in painting coordinates so a distant light passes behind
   // these silhouettes even when a phone shows a different crop.
   const skyDetails = {
@@ -31,6 +55,9 @@
     story.classList.add('overview');
     const paper = story.querySelector('.near-lantern');
     const paintings = [...story.querySelectorAll('.chapter-artwork')];
+    for (const image of story.querySelectorAll('.chapter-artwork img[data-full-src]')) {
+      void sharpen(image).then(drawGallery);
+    }
     const observer = new ResizeObserver(drawGallery);
     for (const painting of paintings) {
       const sky = document.createElement('canvas');
@@ -59,7 +86,7 @@
   const studyPose = new URLSearchParams(location.search).get('graduate');
   const art = frame.querySelector('.roadmap-art');
   const scenes = art.querySelector('.roadmap-scenes');
-  const nearLantern = art.querySelector('.near-lantern');
+  let nearLantern = art.querySelector('.near-lantern');
   const destination = art.querySelector('.chapter-destination');
   const reflection = story.querySelector('.chapter-reflection');
   const sentence = reflection.textContent;
@@ -86,13 +113,11 @@
     scenes.append(layer);
     return layer;
   });
-  const communityPainting = scenes.querySelector('[data-scene="community"] .chapter-illustration');
+  const communityLayer = frames.at(-1);
   const releaseWindow = frames[0].querySelector('.release-window');
   const farHand = art.querySelector('.far-hand');
   const nearHand = art.querySelector('.near-hand');
   const hands = art.querySelector('.release-fingers');
-  const handSheet = new Image();
-  handSheet.src = '/lanterns/roadmap/release-hands.webp';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const stacked = matchMedia('(max-height:600px)');
   const copyAboveLantern = matchMedia('(max-aspect-ratio:1/1) and (max-width:549px)');
@@ -108,9 +133,38 @@
   let stops = [];
   let active = -1;
   let heldRim;
-  let communityFocus;
   const chapterMotion = frames.map(layer => window.createChapterMotion(layer,schedule));
   const stillCap = skyDetails.graduation;
+
+  const requested = new Set();
+  function prepareScenes(index) {
+    // A jump to a chapter starts its artwork first, followed by the next two.
+    for (let i=index; i<Math.min(index+3,frames.length); i++) {
+      if (requested.has(i)) continue;
+      requested.add(i);
+      const layer = frames[i];
+      const priority = i === index ? 'high' : 'low';
+      if (i === 0) {
+        void sharpen(nearLantern, priority).then(image => {
+          nearLantern = image;
+          schedule();
+        });
+        void sharpen(layer.querySelector('.release-held'), priority);
+        void loadArt('/lanterns/roadmap/release-hands.webp').then(sheet => {
+          if (sheet) art.classList.add('hands-ready');
+        });
+      }
+      if (layer === communityLayer) {
+        void loadArt('/lanterns/roadmap/panoramas/community-canopy.webp',priority).then(sky => {
+          if (sky) layer.style.setProperty('--tree-sky', 'url("' + sky.src + '")');
+        });
+      }
+      void sharpen(layer.querySelector('img'), priority).then(image => {
+        if (layer.dataset.scene === 'speaking') layer.style.setProperty('--speaker-sky', 'url("' + image.src + '")');
+        schedule();
+      });
+    }
+  }
 
   function measureArtwork(stage) {
     const painting = releaseWindow.getBoundingClientRect();
@@ -126,7 +180,6 @@
 
   // Align each stop with the top of the pinned illustration.
   function measure() {
-    communityFocus = getComputedStyle(communityPainting).objectPosition.split(' ').map(value => parseFloat(value)/100);
     measureArtwork(art.getBoundingClientRect());
     lastPosition = -1;
     stops = chapters.map(chapter => chapter.getBoundingClientRect().top + scrollY);
@@ -180,13 +233,11 @@
   // Map the group's upper-left boundary from the painting into the moving,
   // cropped frame. The sky above it and to its left stays open for lights.
   function communitySky(strength, stage) {
-    if (!strength || !communityPainting.naturalWidth) return null;
-    const rect = communityPainting.getBoundingClientRect();
-    const scale = Math.max(rect.width/communityPainting.naturalWidth, rect.height/communityPainting.naturalHeight);
-    const w = communityPainting.naturalWidth*scale, h = communityPainting.naturalHeight*scale;
+    if (!strength) return null;
+    const rect = communityLayer.querySelector('img').getBoundingClientRect();
     return {
-      left: rect.left-stage.left + (rect.width-w)*communityFocus[0] + .36*w,
-      top: rect.top-stage.top + (rect.height-h)*communityFocus[1] + .35*h,
+      left: rect.left-stage.left + .36*rect.width,
+      top: rect.top-stage.top + .35*rect.height,
       strength
     };
   }
@@ -241,7 +292,6 @@
     const releaseRock = reducedMotion.matches ? 0 : Math.sin(takeoff*Math.PI*2)*Math.sin(takeoff*Math.PI)*6;
     nearLantern.style.setProperty('--tilt', (5-8*takeoff+releaseRock+3.5*Math.sin(distance*1.7)*follow)+'deg');
     art.classList.toggle('tracking', nearLantern.complete && nearLantern.naturalWidth > 0);
-    art.classList.toggle('hands-ready', handSheet.complete && handSheet.naturalWidth > 0);
     return {x:screenX, y:centerY, rx:width*.48, ry:width*.55, opacity:ease(departure/.12)};
   }
 
@@ -260,6 +310,7 @@
     const ascent = ease(departure/.97);
     const canopyOpacity = 1-ease((departure-.52)/.45);
     const from = Math.floor(chapterPosition);
+    if (lastPosition < 0 || from !== Math.floor(lastPosition)) prepareScenes(from);
     const fade = from===0 ? ease((position-.4)/.57) : ease((chapterPosition-from-.06)/.88);
     markChapter(position);
     const stage = art.getBoundingClientRect();
@@ -346,8 +397,6 @@
   addEventListener('graduate-art-ready',schedule);
   addEventListener('chapter-art-ready',schedule);
   nearLantern.addEventListener('load',schedule);
-  handSheet.addEventListener('load',schedule);
-  communityPainting.addEventListener('load',schedule);
   for (const layer of frames) {
     if (skyDetails[layer.dataset.scene]) layer.querySelector('.chapter-illustration').addEventListener('load',schedule);
   }
