@@ -1,0 +1,40 @@
+@media (prefers-reduced-motion: no-preference) {
+  .initiative-experiences h3 {
+    position: relative;
+    width: fit-content;
+    transition: color .25s;
+  }
+  .initiative-experiences h3::after {
+    content: '';
+    position: absolute;
+    inset: calc(100% + .02em) -1% auto;
+    height: .18em;
+    background: #ce8745;
+    clip-path: polygon(0 45%, 17% 12%, 56% 0, 90% 17%, 100% 48%, 99% 70%, 66% 55%, 32% 67%, 1% 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .46s ease-out, background-color .35s;
+  }
+  .initiative-experiences [data-underlined] h3::after { transform: scaleX(1) }
+  .initiative-experiences [data-current] h3 { color: var(--gathering-accent) }
+  .initiative-experiences [data-current] h3::after { background: #ab4b2b }
+
+  .initiative-experiences [data-current] :is(.sketch-draw, .sketch-branch) {
+    stroke-dasharray: 1;
+    animation: gathering-ink .48s ease-out backwards;
+  }
+  .initiative-experiences [data-current] .sketch-branch { animation-delay: .18s }
+  .initiative-experiences [data-current] .sketch-reply {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gathering-reply .29s .35s ease-out backwards;
+  }
+  @keyframes gathering-ink {
+    from { stroke-dashoffset: 1 }
+    to { stroke-dashoffset: 0 }
+  }
+  @keyframes gathering-reply {
+    from { opacity: 0; transform: translateY(3px) scale(.87) }
+    to { opacity: 1; transform: none }
+  }
+}

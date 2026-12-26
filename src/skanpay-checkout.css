@@ -1,0 +1,196 @@
+/* The phone, scanner and register share one reversible scroll timeline. */
+.sk-scene {
+  --p: var(--walkthrough-progress);
+  --choose: clamp(0, (var(--p) - .042) / .085, 1);
+  --code: clamp(0, (var(--p) - .16) / .075, 1);
+  --present: clamp(0, (var(--p) - .21) / .13, 1);
+  --approach: clamp(0, (var(--p) - .25) / .12, 1);
+  --scan: clamp(0, (var(--p) - .38) / .135, 1);
+  --leave: clamp(0, (var(--p) - .53) / .09, 1);
+  --credit: clamp(0, (var(--p) - .55) / .115, 1);
+  --redeem: clamp(0, (var(--p) - .53) / .035, 1);
+  /* Swap amounts together so stopping mid-scroll never leaves the total blank. */
+  --apply: clamp(0, (var(--p) - .66) * 10000, 1);
+  --review: clamp(0, (var(--p) - .71) / .062, 1);
+  --pay: clamp(0, (var(--p) - .806) / .08, 1);
+  --paid: clamp(0, (var(--p) - .894) / .046, 1);
+  --aim: calc(var(--present) - var(--leave));
+  flex: 1 0 auto;
+  min-height: min(26rem, 72dvh);
+  position: relative;
+  overflow: hidden;
+  border-radius: .7rem;
+  color: #163b35;
+  background: #eee3cc;
+}
+.sk-stage {
+  position: absolute;
+  inset: 0;
+  container: sk-stage / size;
+  pointer-events: none;
+  user-select: none;
+  background:
+    linear-gradient(123deg, #fff6d6a3 18%, transparent 18.7% 23%, #fff9e36e 23.5% 43%, transparent 43.7%),
+    linear-gradient(110deg, #fcf1d9, #f3e5ce 48%, #d7d8c0);
+}
+.sk-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#b68d6230 1px, transparent 1px), linear-gradient(90deg, #b68d6230 1px, transparent 1px);
+  background-size: 4.25rem 4.25rem;
+  background-position: 50% 50%;
+  mask-image: linear-gradient(transparent 12%, #000 62%);
+}
+.sk-awning {
+  --stripe: min(8cqw, 11cqh);
+  position: absolute;
+  inset: 0 -5% auto;
+  height: 6cqh;
+  filter: drop-shadow(0 .6cqh .65cqh #744f252b);
+}
+.sk-awning::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #2b705f 0 var(--stripe), #fff8de var(--stripe) calc(2 * var(--stripe)));
+  mask: radial-gradient(ellipse 50% 100% at 50% 0, #000 98%, transparent) 0 0 / var(--stripe) 100%;
+}
+.sk-counter {
+  position: absolute;
+  inset: 64% 0 0;
+  background:
+    linear-gradient(110deg, #fff1c99c, transparent 60%),
+    repeating-linear-gradient(165deg, transparent 0 2.9rem, #986c3829 3rem, #ffefcf59 3.08rem),
+    linear-gradient(#d0a070, #efb978 15%, #f7d09a 86%);
+  border-top: .8cqh solid #c49969;
+}
+.sk-sign, .sk-hint {
+  display: grid;
+  justify-items: center;
+  position: absolute;
+  width: 100%;
+  top: 9.4%;
+  font: 650 min(6.9cqw, 5.55cqh)/1.1 var(--font-heading);
+  letter-spacing: -.036em;
+}
+.sk-sign span, .sk-hint span {
+  grid-area: 1 / 1;
+  --in: 1;
+  --out: 0;
+  opacity: clamp(0, (var(--in) - var(--out) - .5) * 2, 1);
+  transform: translateY(calc((1 - var(--in) - var(--out)) * 45%));
+}
+.sk-sign span:nth-child(1) { --out: var(--code) }
+.sk-sign span:nth-child(2) { --in: var(--code); --out: var(--redeem) }
+.sk-sign span:nth-child(3) { --in: var(--redeem); --out: var(--review) }
+.sk-sign span:nth-child(4) { --in: var(--review); --out: var(--paid) }
+.sk-sign span:nth-child(5) { --in: var(--paid) }
+.sk-hint {
+  top: auto;
+  bottom: 3%;
+  color: #5d3a26;
+  font-size: min(4cqw, 3.25cqh, 1rem);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.sk-hint span:first-child { --out: var(--choose) }
+.sk-hint span:last-child { --in: var(--choose) }
+
+/* Keep the scanner in the phone's own coordinates, including during rotation. */
+.sk-set {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(97cqw, 151cqh);
+  aspect-ratio: 2;
+  container: sk-set / size;
+  font-variant-numeric: tabular-nums;
+}
+.sk-set svg { position: absolute; display: block; overflow: visible; fill: currentColor }
+.sk-cup { width: 16%; left: 1%; bottom: 9% }
+.sk-register { width: 40%; right: 2%; bottom: 6%; filter: drop-shadow(0 1cqh 1.1cqh #50351c26) }
+.sk-phone {
+  --move: calc(-4% * var(--aim) - 6% * (1 - var(--present)) + 11% * var(--review));
+  left: 21%;
+  top: 50%;
+  width: 24%;
+  transform: translate(var(--move), -50%) rotate(calc(-4deg * (1 - var(--present))));
+  filter: drop-shadow(.7cqw 1.65cqh 1.5cqh #4025133d);
+}
+.sk-pocket { opacity: calc(1 - var(--choose)) }
+.sk-selected { opacity: calc(3 * var(--choose) - 2) }
+.sk-ticket {
+  transform-origin: 120px 212px;
+  transform: translateY(calc(-8px * var(--choose))) scale(calc(1 + .055 * var(--choose)));
+}
+.sk-button {
+  --touch: calc(1 - max(1 - 2 * var(--tap), 2 * var(--tap) - 1));
+  transform-origin: 120px 26px;
+  transform: scale(calc(1 - .055 * var(--touch)));
+}
+.sk-choose { --tap: var(--choose) }
+.sk-pay { --tap: var(--pay) }
+.sk-button circle {
+  opacity: var(--touch);
+  transform-origin: 186px 34px;
+  transform: scale(calc(.35 + 1.2 * var(--tap)));
+}
+.sk-wallet { transform: translateX(calc(-224px * var(--code))) }
+.sk-code { transform: translateX(calc(224px * (1 - var(--code) - var(--review)))) }
+.sk-payment { transform: translateX(calc(224px * (1 - var(--review)))) }
+.sk-reader {
+  --away: calc(1 - var(--approach) + var(--leave));
+  opacity: calc(1 - 1.25 * var(--away));
+  transform-origin: 24px 56px;
+  transform: translate(258px, calc(165px + 215px * var(--away))) rotate(calc(12deg + 18deg * var(--away))) scale(.8);
+}
+.sk-beam, .sk-laser { opacity: min(1, 12 * var(--scan), 12 * (1 - var(--scan))) }
+.sk-laser {
+  filter: drop-shadow(0 0 3px #ff3928);
+  transform: translateY(calc(162px * var(--scan)));
+}
+.sk-credit {
+  --arc: calc(4 * var(--credit) * (1 - var(--credit)));
+  position: absolute;
+  left: calc(34% + 44% * var(--credit));
+  top: calc(44% - 20% * var(--arc));
+  padding: .33em .66em;
+  transform: translate(-50%, -50%) rotate(calc(-11deg * var(--arc)));
+  border-radius: .3em;
+  color: white;
+  background: #087358;
+  font-weight: 700;
+  font-size: 3.5cqw;
+  box-shadow: 0 .2em .6em #173a283b;
+  opacity: min(1, var(--credit) * 6, (1 - var(--credit)) * 6);
+}
+.sk-discount { opacity: var(--apply) }
+.sk-original { opacity: calc(1 - var(--apply)) }
+.sk-due { opacity: calc(1 - 2 * var(--paid)) }
+.sk-settled { opacity: max(0, 2 * var(--paid) - 1) }
+.sk-summary { transform: translateY(calc(41px * var(--paid))) }
+.sk-tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: clamp(0, (.974 - var(--p)) / .05, 1);
+}
+
+@container sk-stage (aspect-ratio < .92) {
+  .sk-awning { height: 4.8cqh }
+  .sk-sign { top: 7.7%; font-size: min(6.9cqw, 5.15cqh) }
+  .sk-set { width: min(97cqw, 55.5cqh); aspect-ratio: .76; top: 55% }
+  .sk-counter { top: 39.5% }
+  .sk-cup { width: 26%; left: 2%; bottom: 66% }
+  .sk-register { width: 66%; right: 2.5%; bottom: 58% }
+  .sk-phone { width: 49%; left: 8%; top: 65%; --move: calc(35% * var(--review) - 6% * var(--aim)) }
+  .sk-credit {
+    left: calc(29% + 36% * var(--credit) + 21% * var(--arc));
+    top: calc(63% - 50% * var(--credit));
+    font-size: 6cqw;
+  }
+}
+@media (max-height: 545px) and (orientation: landscape) {
+  .sk-scene { min-height: var(--walkthrough-room) }
+  .sk-viewer .project-viewer-heading { padding-block: .16rem }
+}

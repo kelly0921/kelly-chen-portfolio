@@ -1,0 +1,418 @@
+/* The two pages share the stationery and their reading width with the album. */
+.community-notes section {
+  container-type: inline-size;
+  padding-bottom: 1.15rem;
+}
+@media (min-width: 761px) {
+  .community-notes section[id] { scroll-margin-top: 5.8rem }
+}
+.community-notes button {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+/* Give each role its own strip of tape and keep the plan with the Accelerator. */
+.mentoring-role {
+  --role-tape: #c1e2d4;
+}
+.community-notes .mentoring-role + .mentoring-role {
+  --role-tape: #f8d698;
+  margin-top: 1.25rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed #b08872a8;
+}
+.mentoring-role h3 {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  font-weight: 650;
+}
+.mentoring-role h3::before {
+  content: '';
+  position: absolute;
+  inset: -.07em -.38em -.12em;
+  background: var(--role-tape);
+  clip-path: polygon(1% 4%,100% 0,99% 31%,100% 49%,99% 73%,100% 96%,0 100%,1% 72%,0 51%,1% 31%);
+  transform: rotate(-.8deg);
+  z-index: -1;
+}
+.community-notes .accelerator-title {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.community-notes .accelerator-title:hover { text-decoration: underline; text-underline-offset: .14em }
+.accelerator-title span { font-size: .92rem; color: var(--gold); vertical-align: .15em }
+.cohort-plan {
+  display: grid;
+  grid-template-columns: 1fr 10% 1fr 10% 1fr;
+  align-items: start;
+  text-align: center;
+  margin: 1.4rem auto 1.15rem;
+  max-width: 27rem;
+  font-weight: 550;
+  font-size: clamp(.81rem, 4cqi, .94rem);
+  line-height: 1.28;
+}
+.cohort-plan strong {
+  font: 600 clamp(2.25rem, 12cqi, 3.25rem)/1 Caveat, cursive;
+  display: block;
+  color: #783942;
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin: 0 auto .35rem;
+}
+.cohort-plan small { font-size: .58em }
+.cohort-plan div:last-child strong { white-space: nowrap }
+.cohort-plan div:last-child strong::before { inset-inline: -6% }
+.cohort-plan strong::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 56% -22% 1% -15%;
+  transform: rotate(-4deg);
+  background: #f8d291ac;
+  clip-path: polygon(4% 0, 100% 6%, 94% 85%, 0 100%);
+}
+.cohort-plan div:nth-of-type(2) strong::before {
+  background: #b9dece;
+  transform: rotate(4deg);
+  inset-inline: -50%;
+}
+.cohort-plan svg {
+  width: 100%;
+  margin-top: clamp(.65rem, 4cqi, 1.1rem);
+  fill: none;
+  stroke: #a8593c;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cohort-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .8rem;
+  font-size: .9rem;
+  color: var(--ink-soft);
+  margin-top: .65rem;
+}
+.cohort-status a { color: #783942 }
+.community-notes #community-resource-title {
+  display: inline-flex;
+  align-items: center;
+  gap: .18em;
+}
+#community-resource-title img { width: 1.1em; height: 1.1em }
+#community-resources header .community-credit { margin: 0; text-align: right }
+.beta-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem }
+.community-notes .beta-actions a { margin: 0 }
+.community-notes .beta-waitlist {
+  padding: .63rem 1.06rem;
+  background: var(--night);
+  color: var(--paper);
+  border-radius: 2rem;
+  text-decoration: none;
+}
+.community-notes .beta-waitlist:hover { background: #533347 }
+.community-notes .beta-waitlist:focus-visible { outline-color: var(--ink) }
+.community-notes .alert-delivery {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 4.5rem;
+  text-align: left;
+  align-items: center;
+  margin: .3rem 0 .6rem;
+  isolation: isolate;
+}
+.alert-delivery svg, .alert-slip { grid-area: 1/1 }
+.alert-delivery svg { width: 100%; display: block; z-index: 1; pointer-events: none }
+.alert-slip {
+  display: grid;
+  align-content: center;
+  gap: .08rem;
+  position: relative;
+  padding: .75rem 24% .75rem 5%;
+  background: linear-gradient(95deg,#e5f5f3,#ddeeed);
+  color: #202e44;
+  box-shadow: 0 1px 1px #23444319, 0 4px 9px #514c3812;
+  transform: rotate(-.8deg);
+  transform-origin: 90% 50%;
+  transition: box-shadow .2s;
+}
+.alert-slip > span { font-size: .82rem; color: #235952; font-weight: 600 }
+.alert-slip strong { font-size: clamp(1rem, 5cqi, 1.24rem); letter-spacing: -.02em; line-height: 1.25 }
+.alert-delivery:hover .alert-slip { box-shadow: 0 4px 12px #2344432c }
+.alert-delivery:hover .alert-slip > span { text-decoration: underline; text-underline-offset: .2em }
+.mail-flight { opacity: 0 }
+.mail-envelope { transform-box: fill-box; transform-origin: 50% 65% }
+
+/* Scroll positions set a paused animation's playhead. No timers or hidden text
+   to wait for on a deep link, a fast scroll or a reduced-motion visit. */
+@keyframes write-figure {
+  0% { transform: scale(.74) rotate(-6deg); opacity: .8 }
+  70% { transform: scale(1.09) rotate(2deg); opacity: 1 }
+  100% { transform: none; opacity: 1 }
+}
+@keyframes draw-marker { from { scale: 0 1 } to { scale: 1 1 } }
+@keyframes flight-ink { 0%, 64% { opacity: 1 } 78%, 100% { opacity: 0 } }
+@keyframes fold-plane { 0%, 63% { transform: none } 78%, 100% { transform: scale(.25) } }
+@keyframes open-envelope {
+  0%, 67% { opacity: 0; transform: scale(.36) rotate(-10deg) }
+  81% { opacity: 1; transform: scale(1.09) }
+  96%, 100% { transform: none; opacity: 1 }
+}
+@keyframes insert-letter {
+  0%, 73% { transform: translateY(-7px); opacity: 0 }
+  84% { transform: translateY(-7px); opacity: 1 }
+  100% { transform: none; opacity: 1 }
+}
+@keyframes reveal-alert {
+  0%, 73% { opacity: 0; transform: translateX(4%) rotate(-2deg) }
+  91%, 100% { opacity: 1; transform: rotate(-.8deg) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cohort-plan div:nth-of-type(2) { --start: .36 }
+  .cohort-plan div:nth-of-type(3) { --start: .72 }
+  .cohort-plan strong, .cohort-plan strong::before, .cohort-plan path {
+    animation: write-figure .22s linear calc((var(--start, 0) - var(--read, 1)) * 1s) both paused;
+  }
+  .cohort-plan strong::before {
+    transform-origin: left;
+    animation-name: draw-marker;
+    animation-delay: calc((var(--start, 0) + .06 - var(--read, 1)) * 1s);
+  }
+  .cohort-plan svg:first-of-type { --start: .17 }
+  .cohort-plan svg:last-of-type { --start: .53 }
+  .cohort-plan path { stroke-dasharray: 1; animation-name: note-line }
+  .alert-delivery :is(.mail-flight, .mail-fold, .mail-envelope, .mail-letter, .alert-slip) {
+    animation: var(--sequence) 1s linear calc(var(--read, 1) * -1s) both paused;
+  }
+  .mail-flight { --sequence: flight-ink }
+  .mail-fold { --sequence: fold-plane }
+  .mail-envelope { --sequence: open-envelope }
+  .mail-letter { --sequence: insert-letter }
+  .alert-slip { --sequence: reveal-alert }
+}
+.alert-delivery:focus-visible :is(.mail-flight, .mail-envelope, .mail-letter, .alert-slip) { animation: none }
+
+/* Hand-bound pocket edition. The cover lifts around its left edge. */
+.playbook-note {
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.8rem, 4.5cqi, 1.5rem);
+}
+.community-notes .pocket-book {
+  display: grid;
+  justify-items: center;
+  gap: .78rem;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+.pocket-book > span:last-child { text-decoration: underline var(--border-strong); text-underline-offset: .2em }
+.pocket-pages {
+  position: relative;
+  width: 87%;
+  max-width: 6.5rem;
+  aspect-ratio: .76;
+  background: repeating-linear-gradient(90deg, #fff5da 0 1px, #d8bf98 2px 3px);
+  border-radius: 2px 6px 5px 2px;
+  transform: perspective(400px) rotate(-6deg) rotateY(7deg);
+  box-shadow: 3px 3px #593a43, 2px 7px 9px #50354436;
+  perspective: 420px;
+  container-type: inline-size;
+}
+.pocket-pages::before {
+  content: '';
+  position: absolute;
+  inset: 1px 4px 2px 2px;
+  background: repeating-linear-gradient(#fff9ea 0 7px, #d6d2c7 7px 8px);
+}
+.pocket-pages::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -.52rem;
+  width: .65rem;
+  top: 17%;
+  height: 14%;
+  border-radius: 0 2px 2px 0;
+  background: #e89d61;
+  box-shadow: 0 1.5rem #7db8aa;
+}
+.pocket-cover {
+  position: absolute;
+  inset: 0 3px 2px 0;
+  padding: 15% 0 0 4%;
+  border-radius: 2px 5px 5px 2px;
+  color: #fff4d9;
+  background: linear-gradient(165deg,#392937 12%,#754354 47%,#cc7657 85%);
+  font-size: 13cqi;
+  transform-origin: left;
+  transform: rotateY(-10deg);
+  box-shadow: 2px 2px 3px #513a3930;
+  overflow: hidden;
+}
+.pocket-cover b { display: block; font: 600 21cqi/1 Caveat,cursive; color: #ffdfa2 }
+.pocket-cover svg { position: absolute; width: 100%; bottom: -1px; left: 0 }
+.pocket-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#130f2352,transparent 6%,#ffd5844d 7%,#180f2033 8%,transparent 11%);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .pocket-cover { transition: transform .42s cubic-bezier(.2,.7,.3,1) }
+  .pocket-book:is(:hover,:focus-visible) .pocket-cover { transform: rotateY(-43deg) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .community-notes :is(.pocket-cover, .guide-leaf, .alert-slip, .mail-envelope, .mail-flight, .cohort-plan strong) {
+    transition-property: none;
+  }
+}
+@container (width < 405px) {
+  .community-notes .beta-actions { gap: .2rem .72rem }
+  .community-notes .beta-actions a { font-size: .9rem }
+  .community-notes .beta-waitlist { padding-inline: .88rem }
+  .playbook-note { grid-template-columns: 31% minmax(0, 1fr); gap: .85rem }
+  .community-notes .pocket-book { font-size: .82rem }
+  .pocket-pages { width: 90% }
+}
+@container (width < 308px) {
+  .mentoring-role h3 { font-size: clamp(1.05rem, 6.6cqi, 1.18rem) }
+  .cohort-plan strong { font-size: 11.5cqi }
+  .cohort-plan { font-size: .78rem }
+  .community-notes .beta-actions { gap: .25rem .62rem }
+  .community-notes .beta-actions a { font-size: .83rem }
+  .community-notes .beta-waitlist { padding-inline: .62rem }
+  .community-notes .pocket-book { font-size: .78rem }
+  .playbook-note { gap: .7rem }
+  .playbook-note h3 { font-size: 1.07rem }
+}
+
+/* Native dialogs keep focus and scrolling inside the open resource. */
+html:has(.note-viewer[open]) { overflow: hidden }
+.note-viewer {
+  --light: #fff7e7;
+  border: none;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  max-height: 100dvh;
+  width: min(31rem, 100%);
+  max-width: 100%;
+  color: var(--light);
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+.note-viewer::backdrop { background: #211724ed; backdrop-filter: blur(6px) }
+.note-viewer-body { padding: max(.5rem, env(safe-area-inset-top)) 1.15rem max(1.15rem, env(safe-area-inset-bottom)) }
+.note-bar, .guide-controls, .sample-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+.community-page .note-bar h2 { font-size: clamp(1.12rem, 4vw, 1.45rem); color: inherit }
+.note-bar { margin-bottom: .65rem }
+.note-viewer button { min-height: 44px; font-size: .95rem; font-weight: 600; padding-inline: .25rem }
+.note-viewer button:hover, .note-viewer a:hover { color: #ffd38a }
+.note-bar button { flex-shrink: 0 }
+.note-viewer button[aria-disabled=true] { cursor: default; color: #beaebe }
+.email-preview { width: min(39rem, 100%) }
+.sample-caption { font-size: .84rem; color: #ffe1b9 }
+.sample-caption button { flex-shrink: 0; font-size: .93rem; text-decoration: underline; text-underline-offset: .2em }
+.email-preview .note-bar { margin-bottom: 0 }
+.sample-window { overflow: auto; max-height: calc(100dvh - 8rem); background: white; border-radius: .6rem }
+.sample-window img { width: 100%; height: auto }
+.sample-window[data-zoom=true] img { width: 1200px; max-width: none }
+.guide-pages {
+  display: grid;
+  container-type: inline-size;
+  position: relative;
+  perspective: 280rem;
+  background: #ead6b9;
+  border-radius: 3px .7rem .7rem 3px;
+  box-shadow: 3px 2px #f6ead4, 5px 3px #bca28a, 7px 5px #ffebc6, 8px 8px #8e5149;
+  touch-action: pan-y pinch-zoom;
+  margin: .35rem .4rem 1rem;
+}
+.guide-pages .pocket-cover { display: none }
+.guide-leaf {
+  grid-area: 1/1;
+  padding: clamp(1.45rem, 4vh, 2.6rem) 7% 1.2rem 9%;
+  color: var(--ink);
+  background: linear-gradient(90deg,#d3b69c 0,#f0dfc4 1%,#fffaf0 6%,#fff8ea 96%,#f6e9d3);
+  border-radius: inherit;
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+  transform: rotateY(0);
+}
+.guide-leaf[data-turned=true] { transform: rotateY(-160deg) }
+.guide-leaf[aria-hidden=true] { pointer-events: none }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-pages .pocket-cover {
+    display: block;
+    inset: 0;
+    text-align: center;
+    padding-top: 10%;
+    font-size: 12cqi;
+    font-weight: 600;
+    z-index: 5;
+    backface-visibility: hidden;
+    pointer-events: none;
+    animation: open-pocket-book .76s ease-in-out both;
+  }
+  .guide-pages .pocket-cover b { font-size: 18cqi }
+  .guide-leaf { transition: transform .6s cubic-bezier(.28,.65,.32,1) }
+}
+@keyframes open-pocket-book {
+  from { transform: rotateY(-5deg) }
+  to { transform: rotateY(-160deg) }
+}
+.guide-leaf > span { color: #824833; font: 600 1.42rem/1.15 Caveat, cursive }
+.guide-leaf h3 {
+  margin: .7rem 0 0;
+  color: #48293e;
+  font-size: clamp(1.42rem, 6.7vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.guide-leaf p { line-height: 1.55; color: #513946 }
+.guide-leaf ul { list-style: none; margin: 1.15rem 0 .55rem; padding: 0 }
+.guide-leaf li {
+  margin-top: .56rem;
+  padding: .45rem 0;
+  line-height: 1.4;
+  border-bottom: 1px solid #c9b7a4;
+  font-weight: 550;
+  font-size: .94rem;
+}
+.guide-number { display: block; text-align: right }
+.guide-controls button { min-width: 5rem }
+.guide-controls > span { font-size: .94rem; font-variant-numeric: tabular-nums }
+.community-notes .guide-worksheet { display: flex; justify-content: center; margin: auto; color: var(--warm-ink) }
+.note-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (max-height: 670px) {
+  .guide-pages .pocket-cover { padding-top: .85rem; font-size: min(12cqi, 2rem) }
+  .guide-pages .pocket-cover b { font-size: min(18cqi, 3.25rem) }
+  .guide-leaf { padding-block: .9rem }
+  .guide-leaf li { margin-top: .2rem; padding-block: .25rem }
+  .guide-leaf ul { margin: .5rem 0 }
+  .guide-leaf p { margin-block: .7rem }
+  .guide-leaf h3 { font-size: 1.35rem }
+  .note-bar { margin-bottom: .15rem }
+}
+@media (max-height: 575px) {
+  .guide-preview .note-bar { position: sticky; top: 0; z-index: 8; background: #302433 }
+}

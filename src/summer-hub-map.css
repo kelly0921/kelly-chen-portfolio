@@ -1,0 +1,14 @@
+.nyc-drawing { width: 61%; left: 0; top: 57cqw; transform: rotate(-2deg) }
+.nyc-area {
+  font: 600 36px 'Caveat', cursive;
+  text-anchor: middle;
+  fill: #573246;
+  stroke: #fffcf7;
+  stroke-width: 8;
+  paint-order: stroke;
+}
+.nyc-rivers { font: 600 28px 'Caveat', cursive }
+@container (max-width: 430px) {
+  .nyc-area { font-size: 43px }
+  .nyc-rivers { display: none }
+}

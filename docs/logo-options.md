@@ -1,6 +1,6 @@
 # Logo Options
 
-These are alternate logo directions for Kelly's portfolio. The active website logo is `public/assets/kelly-logo.svg`, using the original Cream Refined text-based `KC` direction.
+These are alternate monogram directions for Kelly's portfolio. The browser tab uses the original Cream Refined `KC` artwork at `public/favicon.svg`.
 
 ## Options
 
@@ -31,4 +31,4 @@ These are alternate logo directions for Kelly's portfolio. The active website lo
 
 Kelly selected the Cream Refined direction from Option C. Keep the overlapping `KC` concept fashionable, warm, minimal, and integrated with the site's cream/pastel branding. Avoid unexplained decorative lines, busy tech diagrams, and generic app-badge styling.
 
-Keep `public/assets/kelly-logo.svg` as the active website logo for the navbar, favicon, and small brand placements. Do not replace it with path-drawn variants unless intentionally redesigning the logo.
+Reserve the KC monogram for the browser tab. The navigation uses centered text links, and the footer uses Kelly’s name.

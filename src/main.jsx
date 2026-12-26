@@ -4,13 +4,14 @@ import { flushSync } from 'react-dom';
 import './styles.css';
 import { preloadProjectPreview, ProjectPreviewDialog, ProjectPreviewMedia } from './ProjectPreviewMedia';
 import { CommunityStories } from './CommunityStories';
+import { CommunityNotes } from './CommunityNotes';
+import { InvitationStamp } from './InvitationStamp';
+import { GatheringExperiences } from './GatheringSketch';
 import { SpeakingTopics } from './SpeakingTopics';
 import { collaborationEmail, CreatorPortfolio } from './CreatorPortfolio';
 import { getSectionAnchor, getSiteRoute, isAcceleratorRoute, isProjectRoute, rememberSectionLink } from './siteRouting';
 import {
   audiencePathways,
-  communityExperiences,
-  conferencePlannerProduct,
   experiences,
   currentFocusNotes,
   navItems,
@@ -28,9 +29,16 @@ function getRoute() {
 }
 
 function scrollToPortfolioSection(anchor, behavior = 'smooth') {
-  const scroll = () => {
+  const scroll = async () => {
     // The Home navigation is sticky, so use its stationary parent for the scroll position.
     const target = document.getElementById(anchor === 'explore' ? 'root' : anchor);
+    // On a cold visit, wrapping above the notebook can change when the
+    // fonts arrive. Respect anyone who has already moved on in the meantime.
+    if (target?.closest('.community-notes')) {
+      const start = window.scrollY;
+      await document.fonts.ready;
+      if (!target.isConnected || window.scrollY !== start || getSectionAnchor(location.hash) !== anchor) return;
+    }
     target?.scrollIntoView({
       behavior,
       block: 'start',
@@ -463,7 +471,6 @@ function ExperiencePage() {
       <PageHero
         artwork="/assets/header-work-history.webp"
         title="Engineering experience"
-        body="Software engineering at Bloomberg, with earlier work in digital currency research, event onboarding, and billing systems."
       >
         <a className="chapter-header-link" href="/Kelly-Chen-Resume.pdf" target="_blank" rel="noreferrer">
           View résumé <span aria-hidden="true">↗</span>
@@ -553,7 +560,6 @@ function ProjectsPage() {
       <PageHero
         artwork="/assets/header-projects.webp"
         title="Projects & Prototypes"
-        body="I’ve built a checkout for street sellers, a way to follow programs between application cycles, and tools for working with AI. These are the decisions behind each one."
       />
       <div className="section-shell project-collection">
         <section aria-labelledby="featured-projects-title">
@@ -597,8 +603,7 @@ function SpeakingPage() {
 
   return (
     <div className="speaking-page">
-      <PageHero artwork="/assets/header-speaking-wings.webp" focus="87% 45%" title="Speaking & Events"
-        body="I speak about navigating a changing technology industry, building with AI, turning ideas into products, and creating opportunities through people and communities.">
+      <PageHero artwork="/assets/header-speaking-wings.webp" focus="87% 45%" title="Speaking & Events">
         <a className="chapter-header-link speaking-invite" href={speakingInquiry}>Invite me to speak <span aria-hidden="true">↗</span></a>
         <a className="chapter-header-link speaking-history-link" href="#past-sessions">Browse past sessions <span aria-hidden="true">↓</span></a>
       </PageHero>
@@ -673,40 +678,32 @@ function SpeakingPage() {
   );
 }
 
-function CommunityInitiative() {
+function CommunityInterest() {
   const interestForm = import.meta.env.VITE_COMMUNITY_2027_NOTION_FORM_URL?.trim();
   const interestEmail = 'mailto:kellychenmeiyi@gmail.com?subject=Interest%20in%20the%202027%20community';
-  const collaborationEmail = 'mailto:kellychenmeiyi@gmail.com?subject=Collaborating%20on%20the%202027%20community';
+  return <a className="initiative-interest" href={interestForm || interestEmail}
+    aria-label={interestForm ? undefined : "Be part of what's next by email"}>
+    Be part of what's next <span aria-hidden="true">↗</span>
+  </a>;
+}
+
+function CommunityInitiative() {
   return <section id="community-2027" tabIndex={-1} className="section-shell community-initiative" aria-labelledby="initiative-title">
-    <header className="community-section-intro">
-      <div>
-        <p className="community-credit">NYC &amp; virtual · In development for 2027</p>
-        <h2 id="initiative-title">There's more than one way forward.</h2>
-      </div>
-      <p>I want to build a community people can grow with throughout their careers. I’m starting with early-career professionals figuring out where to go next as AI changes their work. Some get to try new tools on the job. Others need a place to learn together.</p>
+    <header className="initiative-intro">
+      <p className="initiative-date">
+        <span>NYC &amp; virtual</span> <span>In development for 2027</span>
+      </p>
+      <InvitationStamp />
+      <h2 id="initiative-title">There's more than <span>one way forward.
+        <svg viewBox="0 0 300 22" aria-hidden="true" preserveAspectRatio="none" fill="none">
+          <path pathLength="1" d="M3 13Q118 -4 280 10Q195 8 123 19" stroke="#c97e3b"
+            strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" />
+        </svg>
+      </span></h2>
+      <p className="initiative-lead">I’m exploring small gatherings for students, early-career professionals, and builders across industries. Bring a career question, a side project, or just your curiosity.</p>
+      <CommunityInterest />
     </header>
-    <ol className="initiative-stages" aria-label="How members could grow with the community">
-      <li>Discover</li><li><strong>Develop</strong> <small>our starting point</small></li><li>Expand</li><li>Give back</li>
-    </ol>
-    <ul className="initiative-experiences" aria-label="Experiences under consideration">
-      {communityExperiences.map(({ name, lead, description, image, alt, credit, focus }) => (
-        <li key={name}>
-          <div>
-            <h3>{name}</h3>
-            <p><strong>{lead}</strong> {description}</p>
-          </div>
-          <figure>
-            <img src={image} alt={alt} loading="lazy" style={{ objectPosition: focus }} />
-            <figcaption>{credit}</figcaption>
-          </figure>
-        </li>
-      ))}
-    </ul>
-    <div className="initiative-invitation">
-      <a className="initiative-interest" href={interestForm || interestEmail}
-        aria-label={interestForm ? undefined : "Be part of what's next by email"}>Be part of what's next</a>
-      <p>Want to speak, host, or collaborate? <a className="speaking-text-link" href={collaborationEmail}>Get in touch</a>.</p>
-    </div>
+    <GatheringExperiences />
   </section>;
 }
 
@@ -714,73 +711,25 @@ function CommunityPage() {
   return (
     <div className="community-page">
       <PageHero artwork="/assets/header-community.webp" focus="86% 58%" title="Community Building"
-        body="At Lehigh, I saw what changed when students could get into the room and take on a real role. In New York, I’m exploring how that kind of access can grow with us throughout our careers." />
-      <nav className="section-shell community-contents" aria-label="On the Community page">
-        <a href="#community-2027">Looking to 2027</a>
-        <a href="#lehigh-loop">Lehigh</a>
-        <a href="#nyc-tech-hub">NYC meetups</a>
-        <a href="#community-mentoring">Mentoring</a>
-        <a href="#community-resources">Resources</a>
-      </nav>
+        body={<>I’ve brought people together over code at <a href="#lehigh-loop">Lehigh</a> and board games in <a href="#nyc-tech-hub">New York</a>.</>}>
+        <nav className="community-contents" aria-label="On the Community page">
+          <a href="#community-2027">The idea for 2027 <span aria-hidden="true">↓</span></a>
+          <a href="#community-resources"><span>ApplyFirst<span className="student-audience"> for students</span></span> <span aria-hidden="true">↓</span></a>
+        </nav>
+      </PageHero>
       <CommunityInitiative />
       <CommunityStories />
-
-      <section id="community-mentoring" tabIndex={-1} className="section-shell community-notebook" aria-labelledby="mentoring-title">
-        <div className="community-section-intro">
-          <h2 id="mentoring-title">Mentoring</h2>
-        </div>
-        <div className="community-notebook-entries">
-          <article>
-            <h3>CodePath</h3>
-            <p className="community-credit">Tech Fellow · Sep 2024 – May 2025</p>
-            <p>Coached students in data structures and algorithms, from solving interview problems to explaining why a solution works.</p>
-          </article>
-          <article>
-            <h3>Recruiting Season Accelerator</h3>
-            <p className="community-credit">Mentor and organizer · Fall 2026</p>
-            <p>I tested a more personal approach to recruiting support. I reviewed 26 applications for eight spots and structured the cohort around individual résumé feedback, one-on-one sessions, and a 60-day plan.</p>
-            <a className="speaking-text-link" href="https://recruiting-accelerator-apply.pages.dev/" target="_blank" rel="noreferrer">Visit the Accelerator <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-        <details className="campus-affiliations"><summary>Earlier campus involvement · 2023–2025</summary>
-          <p>I shared opportunities as a Visa campus ambassador and took part in LehighSiliconValley in 2024. Through CSBA, NCWIT, AnitaB.org, and MLH, I met other students trying out ideas in tech and entrepreneurship.</p>
-        </details>
-      </section>
-
-      <section id="community-resources" tabIndex={-1} className="section-shell community-access" aria-labelledby="community-resource-title">
-        <div className="community-section-intro">
-          <h2 id="community-resource-title">For students finding their way</h2>
-          <p>Students kept asking me how to afford a conference and how to catch programs before they close. Those questions led to two different tools.</p>
-        </div>
-        <div className="community-resource-rows">
-          <article>
-            <h3>Conference Playbook</h3>
-            <p>Plan what to do before, during, and after a conference. The worksheet turns funding options, people to meet, and follow-up steps into a plan you can take with you.</p>
-            <a href="/assets/conference-leverage-planner/06-one-page-final-plan.png">Open the worksheet <span aria-hidden="true">→</span></a>
-            <a href={conferencePlannerProduct.secondaryCta.href}>Request the free lite kit <span aria-hidden="true">↗</span></a>
-            <a href={conferencePlannerProduct.primaryCta.href}>Request the full planner <span aria-hidden="true">↗</span></a>
-          </article>
-          <article>
-            <h3>Find programs with ApplyFirst</h3>
-            <p>Follow selective career-launch programs across application cycles. The private beta checks official sources and emails students when an opening matches their preferences.</p>
-            <a href="https://applyfirst-careers.pages.dev/#waitlist">Join the beta waitlist <span aria-hidden="true">↗</span></a>
-            <a href="#applyfirst">Read the project story <span aria-hidden="true">→</span></a>
-          </article>
-          <article>
-            <h3>Hear about future mentorship cohorts</h3>
-            <p>The Accelerator’s founding cohort has closed applications. You can leave your interest for a future cohort.</p>
-            <a href="https://recruiting-accelerator-apply.pages.dev/interest">Join the future-cohort list <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-      </section>
-      <div className="section-shell community-invitation">
+      <CommunityNotes />
+      <section className="section-shell community-invitation" aria-labelledby="community-invite-title">
         <div>
-          <h2>Let's create more possibilities together.</h2>
-          <p>I'm interested in connecting with people and organizations exploring new ways to help others learn, grow, and access opportunities.</p>
-          <p>Whether you have an idea, an experience to share, or something you'd like to build together, I'd love to hear from you.</p>
+          <h2 id="community-invite-title">What would you bring to <span>the table?</span></h2>
+          <p>As I shape the community for 2027, I’d love to hear what you’d like to learn, build or share.</p>
         </div>
-        <a href="mailto:kellychenmeiyi@gmail.com?subject=Community%20collaboration">Let's collaborate <span aria-hidden="true">→</span></a>
-      </div>
+        <div>
+          <CommunityInterest />
+          <p>Want to speak, host, or collaborate? <a href="mailto:kellychenmeiyi@gmail.com?subject=Collaborating%20on%20the%202027%20community">Get in touch</a>.</p>
+        </div>
+      </section>
     </div>
   );
 }
@@ -1216,7 +1165,7 @@ function MediaPage() {
   return (
     <div className="creator-page">
       <PageHero title="Content Creation" artwork="/assets/header-content-video.webp" focus="81% 46%"
-        body="I’m an engineer who builds products and organizes meetups. I share what I learn from testing an idea, digging into how a company works, or talking with someone whose path is different from mine.">
+        body="I write about the products I build and the people who change how I think.">
         <div className="creator-header-actions">
           <a className="chapter-header-link" href={collaborationEmail}>Discuss a collaboration <span aria-hidden="true">↗</span></a>
           <a className="chapter-header-link" href="#selected-writing">Explore my work <span aria-hidden="true">↓</span></a>
@@ -1242,7 +1191,7 @@ function PageHero({ artwork, focus = '76% 52%', title, body, children }) {
       <img className="chapter-header-art" src={artwork} alt="" fetchPriority="high" style={{ objectPosition: focus }} />
       <div className="chapter-header-copy">
         <h1>{title}</h1>
-        <p>{body}</p>
+        {body && <p>{body}</p>}
         {children}
       </div>
     </section>

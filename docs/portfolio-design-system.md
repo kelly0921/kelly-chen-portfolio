@@ -18,7 +18,7 @@ Use these public sections as the long-term information architecture:
 
 The homepage should introduce Kelly first, then make the breadth legible:
 
-- Personal hero with "Hi, I'm Kelly Chen." The first screen should feel authored and warm, not resume-like: keep the content concise, use the Option H heading treatment for Kelly's name (clean bold type with a confident rose underline tilt), and include a compressed version of Kelly's story that connects engineering, fintech/product curiosity, and access-minded community work. Avoid adding extra hero chips or thesis lines that crowd the first screen.
+- “Hi, I’m Kelly.” appears in the sky as Kelly releases the lantern. After Community, the sky fades into the centered navigation and Current Focus.
 - "What I do" cards for the five main pillars.
 - Featured highlights that show evidence across multiple areas.
 - A compact Field Notes section can add personal authorship through polished pinned-note cards, restrained tabs, and small technical annotations.
@@ -29,11 +29,13 @@ The homepage should introduce Kelly first, then make the breadth legible:
 ## Visual Rules
 
 - Keep the overall style editorial, organized, and personal.
-- Personal logo direction: use a refined overlapping `KC` monogram that feels editorial, fashionable, warm, and personal rather than like a software product icon. Favor warm ink, rose, cream, and soft canvas tones over harsh black/blue contrast. Avoid unexplained accent lines, busy frames, dots, rails, or startup-style icon systems. Keep it readable at small sizes for the navbar, favicon, and future social cards.
-- Navbar direction: keep the desktop navigation visually centered on the page, with the brand anchored left. A full-width header divider is helpful for structure, but avoid a separate short underline beneath the nav rail. Use a clean editorial floating rail with subtle hover/active underline motion, not dots, sticky-note/tape details, or a heavy scrapbook treatment. On smaller screens, fall back to a horizontal scroll row.
+- Reserve the cream overlapping `KC` monogram for the browser tab. Home is the first text link in the navigation.
+- Set navigation, portfolio headings, and body copy in DM Sans. Use medium weight for the menu and reserve Georgia for the greeting and chapter captions in the lantern story.
+- Let the final lantern sky fade into the paper behind six centered links. Keep the navigation borderless, with one row on desktop, two on phones, and a fine underline for the current section.
+- Extend section backgrounds and illustrated mastheads to both edges of the viewport. Align text and cards to a shared reading column up to 1160px wide, with comfortable side padding on smaller screens.
 - Page headers should be concise mastheads, not long marketing headlines. Use one- to three-word titles with supporting context in the body copy.
 - Avoid making the site feel like a SaaS, fintech startup, or product dashboard.
-- Favor a bright pastel color system with confident contrast. Avoid gradient-heavy styling and avoid using every pastel as a full-card fill at the same time.
+- Draw the palette from the lantern illustrations. Use plum ink, warm paper and amber light, with quiet section tints behind related content.
 - Favor restrained technical accents with a signature feel: subtle networks, proof strips, timelines, soft color blocks, clear metadata, and confident pastel signals.
 - Homepage pillar cards should be clean category tiles, not sticky notes. Use the original compact abstract signature marks, a restrained accent line, and clear descriptions. Avoid wordy badges, tape tabs, folded corners, or heavy paper treatment here.
 - Use scrapbook influence only as a controlled personal layer: hero board notes, page-level field notes, tiny connector marks, and occasional annotations. Sticky-note treatments should feel realistic and polished through subtle paper texture, translucent tape, folded corners, and soft lifted shadows. Avoid applying tape/folded-corner styling to every card; professional cards should usually use clean borders, accent lines, and strong hierarchy instead.
@@ -87,20 +89,11 @@ Tone rule for mixed audiences: the main spine should read like a product story f
 
 ## Custom Color System
 
-This palette should feel confident, approachable, ambitious, responsible, technical, and bright. Use color as a signal, not as decoration everywhere.
+Use the dusk sky for dark navigation, the footer and primary actions (`#302638`). Lantern amber (`#ffd195`) marks the active destination on dark surfaces.
 
-- Warm Canvas: `#fff8ef` for the page background.
-- Clean Paper: `#fffdf9` for cards and readable surfaces.
-- Soft Paper: `#fff4df` for gentle section contrast.
-- Crisp Ink: `#1f2430` for primary text.
-- Soft Ink: `#364052` for tags, small labels, and icon lines.
-- Practical Gray: `#606977` for supporting copy.
-- Confident Periwinkle: `#5a78ff` for primary actions, engineering, and technical signals.
-- Capable Mint: `#2fb8a8` for building, systems, and helpful organizing energy.
-- Idea Lilac: `#8775f6` for speaking, creativity, and public voice.
-- Warm Rose: `#e58aa4` for community and people-centered work.
-- Opportunity Honey: `#efbd58` for media, learning, and momentum.
-- Sky Wash: `#edf3ff`, Mint Wash: `#e8faf3`, Lilac Wash: `#f2efff`, Peach Wash: `#fff0e6`, Butter Wash: `#fff6d8` for icon backplates, badges, and small accent areas.
+- Warm canvas `#f7f1e8`, ivory paper `#fffaf3`, and soft paper `#f2e6d9` carry the portfolio from the opening into full-width reading sections.
+- Plum ink `#332b37` and muted ink `#655b64` keep headings and supporting copy readable on paper.
+- Use dusky violet `#62506e` for experience, sage `#50665b` for projects, mauve `#735775` for speaking, clay `#985d57` for community, and bronze `#946028` for content.
 
 Usage rules:
 

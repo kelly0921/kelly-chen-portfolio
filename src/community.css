@@ -1,0 +1,424 @@
+.community-page {
+  --gathering-night: #302433;
+  --warm-ink: #ffdaa7;
+  --gathering-paper: #fcf0dc;
+  --gathering-accent: #813e32;
+  --album-paper: #f7eddf;
+  --spread-gap: clamp(1.75rem, 5vw, 4.5rem);
+  color: var(--ink);
+  background: var(--paper);
+}
+.community-page :is(h2, h3) {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 550;
+  line-height: 1.13;
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+.community-page h2 { font-size: clamp(1.8rem, 2.8vw, 2.8rem) }
+.community-page h3 { font-size: clamp(1.18rem, 1.55vw, 1.45rem) }
+.community-page :is(article, details) p {
+  margin: .55rem 0 0;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.community-page .community-credit {
+  margin: .45rem 0 0;
+  color: var(--gold);
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.community-page :is(a, summary, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.community-page :is(section,article)[id] { scroll-margin-top: 7rem }
+.community-page :is(article, section)[tabindex]:focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+
+/* Keep the café in the header, with a clean edge above the invitation. */
+.community-page .chapter-header {
+  background: var(--night);
+  padding-bottom: clamp(2.2rem, 3vw, 3.5rem);
+}
+.community-page .chapter-header::after {
+  background: linear-gradient(0deg, #20152370, transparent 38%),
+    linear-gradient(90deg, #251c2afc, #251c2ad9 29%, #251c2a45 59%, transparent 86%);
+}
+.community-page .chapter-header p a { color: #ffdfb6; text-decoration: underline #ffdaabac; text-underline-offset: .2em }
+.community-contents {
+  container: community-nav / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(.95rem, 2vw, 2rem);
+  margin-top: .6rem;
+}
+.community-contents a, .community-notes a, .community-invitation p a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  color: var(--warm-ink);
+  font-weight: 600;
+  font-size: .94rem;
+  text-decoration: underline;
+  text-decoration-color: #ffdaab80;
+  text-underline-offset: .25em;
+}
+.community-page a:hover { text-decoration-color: currentColor }
+.community-page #community-2027 {
+  scroll-margin-top: var(--nav-edge, 7rem);
+}
+.community-page .community-initiative {
+  background: var(--gathering-paper);
+  color: var(--ink);
+  padding-block: clamp(1.8rem, 3vw, 3rem) 1.6rem;
+}
+.initiative-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27%;
+  column-gap: clamp(1.25rem, 2.8vw, 3rem);
+  justify-items: start;
+  width: min(100%, 67rem);
+  margin-inline: auto;
+  view-timeline-name: --invitation;
+}
+.invitation-stamp {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  width: 100%;
+  align-self: center;
+  filter: drop-shadow(0 2px 2px #41243132);
+  pointer-events: none;
+}
+.invitation-stamp text { font-family: Caveat, cursive; font-weight: 600 }
+.invitation-postmark { opacity: .82 }
+.initiative-date {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 0 0 .8rem;
+  color: var(--gathering-accent);
+  font-size: .94rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.initiative-date span + span::before { content: '·'; margin-right: .8rem }
+.initiative-intro h2 {
+  font-size: clamp(1.88rem, 3.1vw, 2.9rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+.initiative-intro h2 span {
+  display: inline-block;
+  max-width: 100%;
+  position: relative;
+  font: 600 1.27em/.91 Caveat, cursive;
+  color: #873e35;
+  letter-spacing: -.032em;
+  transform: rotate(-2deg);
+}
+.initiative-intro h2 svg {
+  position: absolute;
+  left: 0;
+  bottom: -.24em;
+  width: 100%;
+  height: .32em;
+}
+.initiative-lead, .initiative-experiences p, .community-invitation p {
+  max-width: 54ch;
+  margin: .85rem 0 0;
+  color: #513946;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.initiative-lead {
+  max-width: 44rem;
+  margin-top: 1.48rem;
+  font-size: clamp(1rem, 1.17vw, 1.12rem);
+  text-wrap: balance;
+}
+@keyframes invitation-press {
+  from { opacity: 0; transform: scale(1.14) rotate(-5deg) }
+  to { opacity: .82; transform: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: --invitation) {
+    .invitation-postmark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: invitation-press ease-out both;
+      animation-timeline: --invitation;
+      animation-range: entry 8% cover 14%;
+    }
+    .initiative-intro h2 path {
+      stroke-dasharray: 1;
+      animation: note-line ease-out both;
+      animation-timeline: --invitation;
+      animation-range: entry 12% cover 23%;
+    }
+  }
+}
+.initiative-interest {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 44px;
+  padding: .65rem 1.1rem;
+  border-radius: 2rem;
+  background: var(--warm-ink);
+  color: var(--gathering-night);
+  font-weight: 600;
+}
+.initiative-interest:hover { background: #fff0d7 }
+.community-page .initiative-interest:focus-visible { outline-color: var(--warm-ink) }
+.initiative-intro .initiative-interest {
+  margin-top: 1.2rem;
+  background: var(--night);
+  color: var(--paper);
+}
+.initiative-intro .initiative-interest:hover { background: #533347 }
+.initiative-intro .initiative-interest:focus-visible { outline-color: var(--night) }
+.initiative-experiences {
+  --sketch-width: clamp(8rem, 12vw, 11.5rem);
+  --scene-gap: clamp(1.5rem, 4vw, 4rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--scene-gap);
+  margin: clamp(1.9rem, 2.75vw, 2.8rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.initiative-experiences li { margin: 0; position: relative; text-align: center }
+.initiative-experiences h3 { margin-inline: auto }
+.gathering-sketch { display: block; width: var(--sketch-width); height: auto; margin: 0 auto .75rem }
+.gathering-thread {
+  position: absolute;
+  pointer-events: none;
+  top: calc(var(--sketch-width) * .18);
+  left: calc(50% + var(--sketch-width) / 2);
+  width: calc(100% + var(--scene-gap) - var(--sketch-width));
+  height: calc(var(--sketch-width) * .23);
+}
+.initiative-experiences li:last-child .gathering-thread, .gathering-thread path:last-child { display: none }
+.initiative-experiences li:nth-child(even) .gathering-thread { transform: scaleY(-1) }
+.initiative-experiences p { margin-top: .4rem; text-wrap: balance }
+
+/* The photographs cross the edge of the paper. Keep the organization
+   names and their captions together below each set of prints. */
+.community-stories, .community-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spread-gap);
+  align-items: start;
+}
+.community-stories {
+  position: relative;
+  isolation: isolate;
+  padding-top: 1.6rem;
+  padding-bottom: clamp(2.2rem, 4vw, 4.2rem);
+  background: var(--album-paper);
+}
+.community-stories::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -2px 0 auto;
+  height: clamp(11rem, 18vw, 17rem);
+  background: var(--gathering-paper);
+  clip-path: polygon(0 100%, 100% 88%, 100% 0, 0 0);
+}
+.community-page #memories-title {
+  grid-column: 1 / -1;
+  justify-self: center;
+  position: relative;
+  margin: 0 0 .32em;
+  transform: rotate(-3deg);
+  font: 600 clamp(1.75rem, 2.55vw, 2.6rem)/1.15 Caveat, cursive;
+  letter-spacing: 0;
+  color: var(--gathering-accent);
+}
+#memories-title svg {
+  position: absolute;
+  top: .64em;
+  left: calc(100% + .2em);
+  width: 2.25em;
+  transform: rotate(13deg);
+}
+#memories-title path { stroke-dasharray: 1; stroke-dashoffset: var(--cue, 0) }
+.community-story { min-width: 0 }
+.community-story-copy { margin-bottom: .7rem }
+.community-story h3 { font-size: clamp(1.55rem, 2.35vw, 2.2rem) }
+
+.community-notes {
+  align-items: stretch;
+  column-gap: clamp(1.65rem, 3.5vw, 3rem);
+  background: var(--album-paper);
+  padding-block: .5rem clamp(2.8rem, 5vw, 5rem);
+}
+/* Only the paper tilts. Body text, focus rings and link targets stay level. */
+.community-notes section {
+  --tilt: -.85deg;
+  --sheet: repeating-linear-gradient(transparent 0 calc(1.65rem - 1px), #7098a017 calc(1.65rem - 1px) 1.65rem);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: clamp(1.4rem, 2.1vw, 2.1rem) clamp(1.3rem, 2.6vw, 2.5rem);
+}
+.community-notes section[id] { scroll-margin-top: calc(var(--nav-edge, 7rem) + 2rem) }
+#community-resources {
+  --tilt: .85deg;
+  --sheet: radial-gradient(#96785329 .8px, transparent 1px) 0 0 / 1rem 1rem;
+}
+.community-notes section::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform: rotate(var(--tilt));
+  background: var(--sheet), linear-gradient(115deg, #fffef8, #fff9ee);
+  box-shadow: 0 1px 2px #472a3521, 0 5px 11px #472a3512, 0 16px 24px -18px #472a3540;
+}
+.community-notes section::after {
+  width: clamp(5.5rem, 9vw, 8rem);
+  height: clamp(1.2rem, 2vw, 1.7rem);
+  left: 32%;
+  top: -.78rem;
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+#community-resources::after {
+  left: 48%;
+  transform: rotate(4deg);
+  background-color: #b6cabcdb;
+}
+.community-notes header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+.community-notes header h2 {
+  font: 600 clamp(1.8rem, 2.9vw, 2.7rem)/1.35 Caveat, cursive;
+  letter-spacing: 0;
+  color: #764350;
+}
+.community-notes header h2, .community-invitation h2 span { position: relative; display: inline-block }
+.community-notes header h2::after, .community-invitation h2 span::after {
+  content: '';
+  position: absolute;
+  inset: 100% -2% auto;
+  height: .16em;
+  background: #c88b45;
+  clip-path: polygon(0 45%, 10% 21%, 41% 4%, 72% 0, 94% 12%, 100% 38%, 95% 43%, 65% 44%, 30% 52%, 2% 95%);
+  transform-origin: left;
+}
+.community-invitation h2 span::after { background: var(--warm-ink) }
+@keyframes community-ink {
+  from { transform: scaleX(0) }
+  to { transform: scaleX(1) }
+}
+@keyframes note-line {
+  from { stroke-dashoffset: 1 }
+  to { stroke-dashoffset: 0 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .community-notes header h2::after, .community-invitation h2 span::after {
+      animation: community-ink linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+.community-notes article { margin-top: 1.25rem }
+.community-notes header + article { margin-top: .85rem }
+.community-notes a { margin-right: .9rem; color: var(--gold); text-decoration-color: var(--border-strong) }
+.community-notes a:last-child { margin-right: 0 }
+.campus-affiliations summary { min-height: 44px; padding-block: .7rem; color: var(--gold); cursor: pointer; font-weight: 600; font-size: .94rem }
+.campus-affiliations summary span { white-space: nowrap }
+.community-notes .community-mentor-link { display: none }
+.community-invitation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem 2rem;
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+  color: var(--paper);
+  background: radial-gradient(ellipse at 78% 155%, #744343 0, transparent 64%), var(--gathering-night);
+}
+.community-invitation h2 { max-width: 23ch }
+.community-invitation p { max-width: 45ch; color: #f0e0e3 }
+.community-invitation div:last-child p { font-size: .94rem; margin-top: .3rem }
+
+@media (max-width: 760px) {
+  .community-page .community-initiative { padding-top: 1.65rem }
+  .initiative-intro {
+    grid-template-columns: minmax(0, 1fr) min(28%, 7.1rem);
+    column-gap: .5rem;
+    align-items: center;
+  }
+  .initiative-date { display: block; margin: 0; font-size: clamp(.84rem, 3.6vw, .94rem) }
+  .initiative-date span { display: block }
+  .initiative-date span + span::before { content: none }
+  .invitation-stamp { grid-row: 1; margin-block: -.8rem -.6rem }
+  .initiative-intro > :is(h2, .initiative-lead, .initiative-interest) { grid-column: 1 / -1 }
+  .initiative-intro h2 { font-size: clamp(1.75rem, 7.8vw, 2.25rem); margin-top: .65rem; line-height: 1.14 }
+  .initiative-intro h2 span { display: block; width: fit-content; margin-top: .12em }
+  .initiative-lead { margin-top: 1.15rem; line-height: 1.5; text-wrap: pretty }
+  .initiative-intro .initiative-interest { margin-top: 1rem }
+  .initiative-experiences {
+    --sketch-width: clamp(5rem, 25vw, 8rem);
+    --scene-gap: 1.35rem;
+    grid-template-columns: 1fr;
+    margin-top: 1.9rem;
+  }
+  .initiative-experiences li {
+    display: grid;
+    grid-template-columns: var(--sketch-width) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.75rem, 4vw, 1.5rem);
+    text-align: left;
+  }
+  .gathering-sketch { margin: 0 }
+  .gathering-thread {
+    left: calc(var(--sketch-width) / 2 - 10px);
+    top: calc(50% + var(--sketch-width) * .31);
+    width: 20px;
+    height: calc(100% + var(--scene-gap) - var(--sketch-width) * .62);
+  }
+  .gathering-thread path:first-child { display: none }
+  .gathering-thread path:last-child { display: initial }
+  .initiative-experiences li:nth-child(even) .gathering-thread { transform: scaleX(-1) }
+  .initiative-experiences h3 { font-size: 1.32rem; margin-inline: 0 }
+  .initiative-experiences p { text-wrap: pretty }
+  .community-stories, .community-notes { grid-template-columns: minmax(0, 1fr) }
+  .community-story + .community-story { margin-top: 2rem }
+  .community-notes { row-gap: 2.5rem }
+  .community-notes section { padding-inline: clamp(1rem, 4.8vw, 2rem) }
+  .community-notes .community-mentor-link { display: inline-flex }
+  .community-contents a { font-size: .88rem }
+  .community-invitation div:last-child p a { margin-block: -.35rem }
+  #memories-title svg { width: min(2em, 13vw) }
+}
+@container community-nav (max-width: 22rem) {
+  .community-contents .student-audience { display: none }
+}
+@media (max-width: 370px) {
+  .community-notes header h2 { font-size: 1.6rem }
+}
+@media (max-width: 650px) {
+  .community-page .chapter-header {
+    --cafe-height: clamp(13rem, 58vw, 14.5rem);
+    min-height: 20rem;
+    padding-block: 8.2rem .9rem;
+  }
+  .community-page .chapter-header h1 { max-width: 11ch }
+  .community-page .chapter-header-art { height: var(--cafe-height) }
+  .community-page .chapter-header::after {
+    background: linear-gradient(transparent calc(var(--cafe-height) * .67), var(--night) var(--cafe-height)),
+      radial-gradient(ellipse 20rem 8rem at 4.5rem 11rem, #281b2a 18%, #281b2aad 50%, transparent 88%);
+  }
+  .community-contents { margin-top: .35rem }
+}

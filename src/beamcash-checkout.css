@@ -1,0 +1,402 @@
+/* One buyer, one vendor and one amount throughout the scroll. */
+.beam-scene {
+  /* The original scan through review takes the first unit of travel. */
+  --p: calc(var(--walkthrough-progress) * 1.6);
+  --approach: clamp(0, var(--p) / .20, 1);
+  --aim: calc(var(--approach) * var(--approach) * (3 - 2 * var(--approach)));
+  --scan: clamp(0, (var(--p) - .21) / .12, 1);
+  --open: clamp(0, (var(--p) - .335) * 9, 1);
+  --choose: clamp(0, (var(--p) - .435) * 10, 1);
+  --tap: clamp(0, (var(--p) - .52) * 7, 1);
+  --continue: clamp(0, (var(--p) - .69) * 12, 1);
+  --review: clamp(0, (var(--p) - .75) * 7, 1);
+  --confirm: clamp(0, (var(--p) - .99) / .11, 1);
+  --paid: clamp(0, (var(--p) - 1.07) / .12, 1);
+  --arrive: clamp(0, (var(--p) - 1.30) / .16, 1);
+  --receipt-focus: calc(clamp(0, (var(--p) - 1.03) / .16, 1) - var(--arrive));
+  --settled: clamp(0, (var(--p) - 1.43) / .09, 1);
+  --lift: clamp(0, (var(--p) - .32) * 2, 1);
+  --teal: #08544c;
+  flex: 1 0 auto;
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: min(24rem, 64dvh);
+  overflow: hidden;
+  border-radius: .65rem;
+  color: #253434;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 15% 22%, #fff9e6, transparent 56%),
+    linear-gradient(155deg, #e9d3af, #eed5b7 53%, #efd9bf 53.3%, #fbeedb 95%);
+}
+.beam-scene::before, .beam-scene::after {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+}
+.beam-scene::before {
+  transform: translateX(calc(-5% * var(--p)));
+  background: linear-gradient(122deg, #9a663418 9%, transparent 9.4% 28%, #b8854d1f 28.4% 30%, transparent 30.4% 62%, #85583015 62.6% 78%, transparent 78.6%);
+  filter: blur(9px);
+}
+.beam-scene::after {
+  opacity: var(--lift);
+  background: radial-gradient(ellipse at 55% 56%, #fbfff7 0%, #d5f1e6de 55%, #bdddd19c 95%);
+}
+.beam-steps, .beam-caption { display: grid; place-items: center; z-index: 1 }
+.beam-steps > span, .beam-caption > span { grid-area: 1 / 1 }
+.beam-steps {
+  --amount-title: clamp(0, (var(--open) - .48) * 24, 1);
+  --review-title: clamp(0, (var(--review) - .06) * 24, 1);
+  --paid-title: clamp(0, (var(--paid) - .55) * 12, 1);
+  --seller-title: clamp(0, (var(--arrive) - .5) * 12, 1);
+  margin: clamp(.9rem, 3.5dvh, 2rem) .5rem .4rem;
+  font: 600 clamp(1.25rem, 2.25vw, 2rem)/1.14 var(--font-heading);
+  letter-spacing: -.035em;
+}
+.beam-steps > span:first-child { opacity: calc(1 - 2 * var(--amount-title)) }
+.beam-steps > span:nth-child(2) { opacity: calc(2 * (var(--amount-title) - var(--review-title)) - 1) }
+.beam-steps > span:nth-child(3) { opacity: calc(2 * (var(--review-title) - var(--paid-title)) - 1) }
+.beam-steps > span:nth-child(4) { opacity: calc(2 * (var(--paid-title) - var(--seller-title)) - 1) }
+.beam-steps > span:last-child { opacity: calc(2 * var(--seller-title) - 1) }
+.beam-caption {
+  --disclaimer: clamp(0, var(--confirm) * 4, 1);
+  color: #654321;
+  font-size: .91rem;
+  font-weight: 550;
+  margin: .4rem 0 clamp(.85rem, 2.6dvh, 1.5rem);
+}
+.beam-caption > span:first-child { opacity: clamp(0, 1 - var(--open) * 2, 1) }
+.beam-caption > span:nth-child(2) { color: var(--teal); opacity: calc(2 * (var(--open) - var(--disclaimer)) - 1) }
+.beam-caption > span:last-child { color: var(--teal); opacity: calc(var(--disclaimer) * 2 - 1) }
+
+/* The handset is the reference unit. Its scale follows the usable space in
+   the dialog, including in landscape and when the browser chrome changes. */
+.beam-desk {
+  position: absolute;
+  inset: max(3.15rem, 12%) 0 max(2.6rem, 9%);
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.beam-model {
+  --opening: 76%;
+  --sign-x: -61%;
+  /* The viewfinder pans by the actual remaining distance to the sign. */
+  --offset: calc((var(--opening) - var(--sign-x)) * (1 - var(--aim)));
+  --pan: calc(var(--sign-x) * (1 - var(--aim) * var(--aim) * .38));
+  --checkout-x: -84%;
+  --size: .84;
+  position: relative;
+  width: min(44cqh, 50cqw);
+  aspect-ratio: 1 / 2.08;
+  container-type: inline-size;
+  user-select: none;
+  pointer-events: none;
+}
+.beam-sign {
+  position: absolute;
+  inset: 0;
+  opacity: calc(1 - var(--open));
+  transform: perspective(1800px)
+    translate(calc(var(--pan) - var(--open) * 65%), calc(-5% * var(--aim)))
+    rotateY(calc(15deg * (1 - var(--aim)))) rotateZ(calc(-3deg * (1 - var(--aim))))
+    scale(calc(var(--size) + .13 - var(--open) * .17));
+}
+.beam-placard {
+  position: absolute;
+  top: 16%;
+  left: -12%;
+  width: 124%;
+  height: 75%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9cqw;
+  overflow: hidden;
+  border-radius: 4cqw;
+  background: linear-gradient(135deg, #fff 15%, #fffcf7 85%);
+  box-shadow: -1cqw .8cqw #d5be9e, -2cqw 4cqw 7cqw #79493138, inset 0 0 0 1px #ffffffab;
+  color: #133f3a;
+  font-size: 8.9cqw;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+.beam-placard::before, .beam-placard::after {
+  content: '';
+  position: absolute;
+  width: 58%;
+  height: 32%;
+  border-radius: 50%;
+  transform: rotate(-30deg);
+}
+.beam-placard::before { top: -22%; left: -23%; background: #2b6b63 }
+.beam-placard::after { bottom: -25%; right: -29%; background: #f1a184 }
+.beam-placard strong { font-size: 14cqw; letter-spacing: -.05em }
+.beam-stand {
+  position: absolute;
+  top: 88%;
+  left: -17%;
+  width: 134%;
+  height: 8%;
+  background: repeating-linear-gradient(-2deg, #84532f12 0 .65cqw, transparent .8cqw 1.7cqw),
+    linear-gradient(120deg, #daa96a, #edc68b, #be8955);
+  border-top: 2.7cqw solid #efcb98;
+  border-radius: 1.5cqw;
+  box-shadow: -1.2cqw 0 #986b41, -.5cqw 1.9cqw 1.8cqw #66391538, -3cqw 3.6cqw 4cqw #6a3f2245;
+}
+/* The sign and the camera both use the QR from the seller’s 390 × 844 screen. */
+.beam-code {
+  display: block;
+  width: 71%;
+  aspect-ratio: 1;
+  background: white 50% 37.76% / 214.29% auto no-repeat;
+}
+.beam-phone {
+  position: absolute;
+  inset: 0;
+  padding: 3.4cqw;
+  border-radius: 15cqw;
+  background: linear-gradient(110deg, #eeeae5, #423e3b 10%, #151d1f 23%, #958e81 47%, #262a29 72%, #bbbdbd 89%, #383c39);
+  box-shadow: inset 0 0 0 .7cqw #33363a, inset 0 0 0 1.35cqw #ffffff69,
+    1.4cqw .6cqw .2cqw #545151, 3cqw 7cqw 10cqw -2cqw #4436273a;
+  transform: perspective(1200px)
+    translate(calc(var(--offset) + var(--pan) * (1 - var(--open)) + var(--checkout-x) * (var(--open) - var(--receipt-focus))), calc((1 - var(--aim)) * 5%))
+    rotateY(calc((var(--aim) - 1) * 23deg)) rotateZ(calc((1 - var(--aim)) * 9deg))
+    scale(calc(var(--size) + (.91 - var(--size)) * var(--aim) + .09 * var(--open)));
+}
+.beam-phone::before {
+  content: '';
+  position: absolute;
+  width: 1.5cqw;
+  height: 21cqw;
+  left: -1.25cqw;
+  top: 24%;
+  background: linear-gradient(#c5beb2, #58524c 85%, #9b958d);
+  border-radius: 1cqw;
+  box-shadow: 0 26cqw #494641;
+}
+.beam-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #151819;
+  border-radius: 12cqw;
+  box-shadow: 0 0 0 1.35cqw #111413;
+}
+.beam-camera {
+  isolation: isolate;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(130deg, #f5dfb9 18%, #c6a481 48%, #d7b894 50%, #ffe8ca 53%, #edd4b4) calc(100% * var(--aim)) 50% / 170% 105%;
+  display: grid;
+  place-items: center;
+}
+.beam-camera::before {
+  content: '';
+  position: absolute;
+  inset: 3% 36% auto;
+  height: 6.4cqw;
+  border-radius: 10cqw;
+  background: #101111;
+}
+.beam-camera-card {
+  position: absolute;
+  width: 100cqw;
+  aspect-ratio: 1 / 2.08;
+  transform: translate(calc(-1.16 * var(--offset)), calc(-4% - (1 - var(--aim)) * 5%))
+    rotate(calc(-12deg * (1 - var(--aim)))) scale(calc(.61 + var(--aim) * .14));
+  filter: blur(calc(2cqw * (1 - var(--aim))));
+}
+.beam-camera::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg,#fff2,transparent 40%);
+  box-shadow: inset 0 0 0 60cqw #1028275c;
+  clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 0,10% 31.5%,10% 68.5%,90% 68.5%,90% 31.5%,10% 31.5%);
+}
+.beam-target {
+  position: absolute;
+  z-index: 1;
+  width: 80%;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(white,white) top left, linear-gradient(white,white) top right,
+    linear-gradient(white,white) bottom left, linear-gradient(white,white) bottom right;
+  background-size: 17% 2.2cqw;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 1cqw #193b31c9);
+}
+.beam-target::before { content:''; position:absolute; inset:0; background:inherit; transform:rotate(90deg) }
+.beam-laser {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.7cqw;
+  top: calc(96% * var(--scan));
+  border-radius: 1cqw;
+  background: #13ffbb;
+  box-shadow: 0 0 5cqw 1cqw #10deb2;
+  opacity: clamp(0, min(var(--scan), 1 - var(--scan)) * 9, 1);
+}
+.beam-checkout {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc((1 - var(--open)) * 101%));
+}
+.beam-checkout img, .beam-review img, .beam-receipt { display: block; width: 100%; height: 100% }
+.beam-checkout .beam-selected { position: absolute; inset: 0 }
+.beam-selected { opacity: clamp(0, (var(--tap) - .28) * 12, 1) }
+.beam-review {
+  position: absolute;
+  inset: 0;
+  background: white;
+  transform: translateX(calc((1 - var(--review)) * 101%));
+  box-shadow: -2cqw 0 5cqw #182c251e;
+}
+.beam-review img { object-fit: contain }
+.beam-receipt {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc((1 - var(--paid)) * 101%));
+}
+.beam-continue {
+  position: absolute;
+  inset: 69.55% 5.13% 25%;
+  border-radius: 4cqw;
+  background: #004d3a66;
+  opacity: clamp(0, min(var(--continue), 1 - var(--continue)) * 2, 1);
+}
+
+/* Enlarge the actual amount row before the touch lands on the $10 option. */
+.beam-options, .beam-summary {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: #fff;
+  box-shadow: 0 2cqw 3cqw #142d2714, 0 8cqw 16cqw -3cqw #21493d38;
+}
+.beam-options {
+  --pop: calc(var(--choose) - var(--continue));
+  width: 173%;
+  margin-left: -86.5%;
+  aspect-ratio: 322 / 72;
+  opacity: var(--pop);
+  transform: translate(calc(-84cqw + var(--pop) * 161cqw), calc(22% - 72% * var(--pop))) scale(calc(.45 + var(--pop) * .55));
+  border-radius: 5cqw;
+  overflow: hidden;
+}
+.beam-options img {
+  position: absolute;
+  display: block;
+  width: 121.12%;
+  height: auto;
+  max-width: none;
+  top: -695.83%;
+  left: -1.55%;
+}
+.beam-tap {
+  --press: var(--tap);
+  z-index: 1;
+  position: absolute;
+  left: 36.65%;
+  top: 50%;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0c63521c;
+  border: 1.2cqw solid #096856;
+  box-shadow: 0 0 0 3cqw #0b685424;
+  opacity: clamp(0, min(var(--press), 1 - var(--press)) * 4, 1);
+  transform: translate(-50%, -50%) scale(calc(.35 + var(--press) * 1.2));
+}
+.beam-review .beam-tap {
+  --press: var(--confirm);
+  top: 92.5%;
+  left: 50%;
+  width: 20%;
+}
+.beam-summary {
+  --detail: calc(clamp(0, (var(--review) - .45) / .55, 1) - var(--confirm));
+  width: 158%;
+  margin-left: -79%;
+  aspect-ratio: 364 / 244;
+  overflow: hidden;
+  border-radius: 5cqw;
+  opacity: var(--detail);
+  transform: translate(calc(-84cqw + var(--detail) * 161cqw), calc(-100% + var(--detail) * 50%)) scale(calc(.55 + var(--detail) * .45));
+}
+/* The desktop close-up is the seller and total from the same review screen. */
+.beam-summary img {
+  position: absolute;
+  width: 107.14%;
+  height: auto;
+  max-width: none;
+  top: -28.28%;
+  left: -3.57%;
+}
+/* The receipt and the dashboard are two views of the same test payment. */
+.beam-transfer {
+  position: absolute;
+  top: 50%;
+  left: 23%;
+  width: 43%;
+  color: var(--teal);
+  transform: translateY(-50%);
+  clip-path: inset(0 calc(100% * (1 - var(--settled))) 0 0);
+}
+.beam-check { stroke-dasharray: 1; stroke-dashoffset: clamp(0, (1 - var(--settled)) * 2, 1) }
+.beam-seller {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132%;
+  aspect-ratio: 390 / 556;
+  overflow: hidden;
+  border-radius: 5cqw;
+  box-shadow: 0 2cqw 3cqw #142d2714, 0 8cqw 16cqw -3cqw #21493d38;
+  opacity: var(--arrive);
+  transform: translate(calc(-50% + 89cqw), calc(-30% - 20% * var(--arrive))) scale(calc(.88 + .12 * var(--arrive)));
+}
+/* Frame the shop name, daily totals and recent payment in the 390 × 844 capture. */
+.beam-seller img {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  left: 0;
+  top: -39.03%;
+}
+.beam-payment-row {
+  position: absolute;
+  inset: 73.38% 4.1% 2.88%;
+  border-radius: 2cqw;
+  box-shadow: inset 0 0 0 .9cqw #098976;
+  opacity: var(--settled);
+}
+@container (aspect-ratio < 17 / 10) {
+  .beam-model { --size: .64; --opening: 52%; --sign-x: -42%; --checkout-x: 0% }
+  .beam-options { transform: translateY(22%) scale(calc(.45 + var(--pop) * .55)) }
+  .beam-summary, .beam-transfer { display: none }
+  .beam-phone { translate: calc(-123% * var(--arrive)) 0; opacity: calc(1 - var(--arrive)) }
+  .beam-seller {
+    width: min(164%, 62cqh);
+    transform: translate(calc(-50% + 88% * (1 - var(--arrive))), -50%);
+  }
+}
+@media (max-height: 650px) {
+  .beam-steps, .beam-caption { margin: .5rem 0 }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .beam-desk { inset: 2.2rem 0 2rem }
+  .beam-steps { font-size: 1rem }
+  .beam-caption { font-size: .75rem }
+}

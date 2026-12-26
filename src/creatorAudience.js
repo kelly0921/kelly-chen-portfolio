@@ -27,4 +27,7 @@ export const selectedPostEvidence = {
   'https://www.linkedin.com/posts/kellychen0921_resumetips-softwareengineering-earlycareer-share-7510171993921495041-WlZF': {
     count: 64940, metric: 'impressions', start: '2026-09-05', end: '2026-12-03',
   },
+  'https://www.linkedin.com/posts/kellychen0921_applyfirstfinds-internships-earlycareers-share-7501712366179393536-tzRY': {
+    count: 1278, metric: 'engagements', start: '2026-09-05', end: '2026-12-03',
+  },
 };

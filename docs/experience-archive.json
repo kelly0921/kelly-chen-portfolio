@@ -1,0 +1,80 @@
+{
+  "note": "Earlier Experience records preserved for reference. Oracle is identified as an academic capstone. MLH remains archived.",
+  "formerTimelineEntries": [
+    {
+      "organization": "Oracle",
+      "logo": "/assets/company-oracle.png",
+      "role": "Software Engineer Intern",
+      "context": "Central Bank Digital Currency (CBDC) Capstone Project",
+      "type": "Academic capstone",
+      "dates": "Jan – Dec 2024",
+      "contributions": [
+        "I developed PL/SQL transaction procedures and REST APIs for a digital currency prototype built on Oracle Database Blockchain Tables.",
+        "I created workload profiles and stress tests to benchmark transaction processing and measure how the prototype performed after sharding."
+      ],
+      "skills": [
+        "Blockchain",
+        "Oracle Database",
+        "PL/SQL",
+        "REST APIs",
+        "Performance testing"
+      ]
+    },
+    {
+      "organization": "MLH Fellowship",
+      "logo": "/assets/company-mlh.png",
+      "role": "Production Engineering Fellow (Meta)",
+      "context": "Production engineering",
+      "type": "Fellowship",
+      "dates": "Jun – Aug 2022",
+      "location": "Remote",
+      "contributions": [
+        "I completed a 12-week production engineering curriculum with workshops and events led by industry practitioners.",
+        "I built an open-source personal portfolio template with Python, Flask, Jinja, MySQL, and Nginx. I used unittest for testing and automated the test and deployment workflow with CI/CD.",
+        "I set up monitoring and alerting for the system and its containers, using Prometheus and Grafana to visualize how they were running."
+      ],
+      "skills": [
+        "Python",
+        "CI/CD",
+        "MySQL"
+      ]
+    }
+  ],
+  "formerTechnicalToolkit": [
+    {
+      "title": "Languages",
+      "items": [
+        "C++",
+        "Java",
+        "Python",
+        "JavaScript",
+        "SQL"
+      ]
+    },
+    {
+      "title": "Systems & data",
+      "items": [
+        "API design",
+        "Event processing",
+        "Data modeling",
+        "Benchmarking"
+      ]
+    },
+    {
+      "title": "Product interfaces",
+      "items": [
+        "React",
+        "Angular",
+        "Workflow visualization"
+      ]
+    },
+    {
+      "title": "Production engineering",
+      "items": [
+        "CI/CD",
+        "Automated testing",
+        "Monitoring & alerting"
+      ]
+    }
+  ]
+}
