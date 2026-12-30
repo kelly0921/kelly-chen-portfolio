@@ -3,7 +3,7 @@
 Detailed context behind the short [AGENTS.md](../../AGENTS.md). This repository is
 public: keep business, patent, contact and credential details out of this file.
 
-## Migration plan (2026-12-30)
+## Migration plan (2026-12-29, America/Chicago)
 
 Goal: let either assistant continue this portfolio from a fresh clone, with no change
 to the site, its dependencies or its hosting.
@@ -29,7 +29,7 @@ upgrades, and reconciling backup branches.
 | [Cloudflare Pages build image](https://developers.cloudflare.com/pages/configuration/build-image/) | Hosting picks its Node version from root version files, so no root runtime pin is added. |
 | [Cloudflare Pages GitHub integration](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) | A `[CF-Pages-Skip]` commit prefix skips the deployment for that push. |
 
-## Source and branch map (read 2026-12-30)
+## Source and branch map (read 2026-12-29)
 
 | Ref | Commit | Meaning |
 | --- | --- | --- |
@@ -49,6 +49,9 @@ homepage and editorial pages after the snapshot. The snapshot commit changes 199
 It stays unreconciled on purpose. Do not merge it. If a file from it is wanted, review
 that one file for public suitability and copy it over in its own PR.
 
+Open follow-up: the operator is handling one unresolved question about this branch
+separately. Until it is closed, do not delete or rewrite the branch.
+
 ## Hosting facts
 
 - Cloudflare Pages is connected to this repository. Its check succeeded on `main`, and the
@@ -65,7 +68,7 @@ that one file for public suitability and copy it over in its own PR.
 
 ## Verified results
 
-Linux cloud container, Node 22.24.0, npm 10.9.9, 2026-12-30:
+Linux cloud container, Node 22.24.0, npm 10.9.9, 2026-12-29 (2026-12-30 UTC):
 
 | Command | Result |
 | --- | --- |
