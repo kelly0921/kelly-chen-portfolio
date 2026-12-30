@@ -48,3 +48,46 @@ homepage and editorial pages after the snapshot. The snapshot commit changes 199
 
 It stays unreconciled on purpose. Do not merge it. If a file from it is wanted, review
 that one file for public suitability and copy it over in its own PR.
+
+## Hosting facts
+
+- Cloudflare Pages is connected to this repository. Its check succeeded on `main`, and the
+  November backup branch received its own public preview URL, so any branch push can
+  publish a preview.
+- Commits in this migration start with `[CF-Pages-Skip]`. Merging without that prefix is
+  expected to rebuild production. The built output is the same, as recorded below.
+- `wrangler.toml` sets the Pages output to `dist/client`. The README still says `dist`, and
+  it lists `docs/shared-tools-and-services.md`, which is not on `main`. Both are left
+  for a later documentation fix.
+- The build also copies `worker/index.js` to `dist/server/`, outside the Pages output. The
+  tests cover that worker, but whether anything still hosts it was not checked.
+- The Pages dashboard (build command, Node version, variables) was not inspected.
+
+## Verified results
+
+Linux cloud container, Node 22.24.0, npm 10.9.9, 2026-12-30:
+
+| Command | Result |
+| --- | --- |
+| `bash scripts/agent-setup.sh` | Passed in a clean clone, lockfile unchanged. |
+| `bash scripts/agent-check.sh` | Passed in a clean clone: 35 tests, build, home page and 117 local files served. |
+| Same check with a deliberately broken image path (then reverted) | Failed as intended; `npm test` alone did not notice. |
+| `diff -r` of `dist/` built from `main` and from this branch | Identical. |
+| `npm run dev` | Home page returned 200 on localhost. |
+| One-off headless Chromium pass, all 15 hash routes at 1280 and 390 px wide | Rendered with no console or page errors. Not part of the check script. |
+
+The check finds literal `/assets`, `/fonts` and `/lanterns` paths. It does not see paths
+assembled at runtime, such as the small project previews.
+
+Not verified: Windows, Safari or Firefox, animation quality, external links, linked forms,
+the optional `VITE_*` settings in `.env.example`, and the live site.
+
+## Continue from here
+
+1. `git fetch origin`, then branch from current `main`. Confirm nobody else is writing to
+   the branch you pick.
+2. Run `bash scripts/agent-setup.sh`, then `bash scripts/agent-check.sh`.
+3. Remaining work is mostly project copy and case studies. Read the matching file in
+   `docs/` first, then edit the content files. Preview with `npm run dev`.
+4. Run the check again, look at the changed pages, and open a PR against `main`.
+5. Update this file only when a branch, check or hosting fact changes.
